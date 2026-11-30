@@ -271,10 +271,7 @@ permalink: /podcast.html
       border-color: #bcd4c4;
     }
 
-    .ctrl-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .play-pause-btn {
       width: 52px;
@@ -289,13 +286,7 @@ permalink: /podcast.html
       place-items: center;
     }
 
-    .status-msg {
-      text-align: center;
-      font-size: 14px;
-      margin: 18px 0;
-      color: var(--muted);
-    }
-
+    .status-msg { text-align: center; font-size: 14px; margin: 18px 0; color: var(--muted); }
     .status-msg[data-state="error"] { color: #b91c1c; font-weight: 500; }
 
     .notes-section { border-top: 1px solid var(--border); padding-top: 24px; }
@@ -336,7 +327,7 @@ permalink: /podcast.html
       color: var(--muted);
     }
 
-    /* AKADEMİK ESERLER & OKUYUCU */
+    /* AKADEMİK ESERLER & KOPYALANAMAZ KİTAP OKUYUCU */
     .works-grid { display: grid; gap: 16px; }
 
     .work-card {
@@ -369,6 +360,7 @@ permalink: /podcast.html
     }
 
     .work-tag.protected { background: #fef3c7; color: #92400e; }
+    .work-tag.poetry { background: #fce7f3; color: #9d174d; }
     .work-tag.demo { background: #e0e7ff; color: #3730a3; }
 
     .work-card h3 { font-size: 16.5px; margin: 0 0 6px; color: var(--ink); line-height: 1.4; }
@@ -444,7 +436,7 @@ permalink: /podcast.html
     .reader-stage {
       position: relative;
       min-height: 440px;
-      max-height: 75vh;
+      max-height: 78vh;
       overflow-y: auto;
       padding: 24px 16px;
       display: flex;
@@ -456,8 +448,9 @@ permalink: /podcast.html
     .canvas-wrapper {
       position: relative;
       box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
-      background: white;
+      background: #fcfbf7;
       max-width: 100%;
+      border-radius: 4px;
     }
 
     #pdf-canvas { display: block; max-width: 100%; height: auto; pointer-events: none; }
@@ -513,34 +506,9 @@ permalink: /podcast.html
     .spec-item span { font-size: 12px; color: var(--muted); line-height: 1.45; display: block; }
 
     .quiz-runner { display: none; }
-
-    .quiz-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .skill-tag {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      color: var(--green);
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
-    .quiz-progress-track {
-      width: 100%;
-      height: 7px;
-      background: #e7ece8;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 22px;
-    }
-
+    .quiz-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; font-weight: 600; }
+    .skill-tag { padding: 4px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green); font-size: 11.5px; font-weight: 700; }
+    .quiz-progress-track { width: 100%; height: 7px; background: #e7ece8; border-radius: 999px; overflow: hidden; margin-bottom: 22px; }
     .quiz-progress-fill { height: 100%; width: 4%; background: var(--green); transition: width 0.25s ease; }
 
     .passage-box {
@@ -555,16 +523,7 @@ permalink: /podcast.html
       color: #26352d;
     }
 
-    .passage-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--green);
-      margin-bottom: 6px;
-    }
-
+    .passage-label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--green); margin-bottom: 6px; }
     .question-stem { font-size: 17px; font-weight: 650; line-height: 1.55; margin: 0 0 18px; }
     .options-list { display: grid; gap: 10px; margin-bottom: 24px; }
 
@@ -603,74 +562,15 @@ permalink: /podcast.html
 
     .option-btn.selected .option-letter { background: var(--green); border-color: var(--green); color: white; }
 
-    .quiz-nav-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .q-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 20px;
-      padding: 14px;
-      background: #fafaf7;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .q-dot {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: white;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-
+    .quiz-nav-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .q-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; padding: 14px; background: #fafaf7; border: 1px solid var(--border); border-radius: 12px; }
+    .q-dot { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); background: white; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
     .q-dot.answered { background: var(--green-soft); color: var(--green); border-color: #b7d3c2; }
     .q-dot.current { outline: 2px solid var(--green); outline-offset: 1px; font-weight: 700; }
 
-    .result-panel {
-      display: none;
-      background: #fbfbf9;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-      margin-bottom: 24px;
-    }
-
-    .result-hero {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
-    }
-
-    .cefr-badge-large {
-      width: 74px;
-      height: 74px;
-      flex-shrink: 0;
-      border-radius: 20px;
-      background: var(--green);
-      color: white;
-      font-size: 28px;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-    }
-
+    .result-panel { display: none; background: #fbfbf9; border: 1px solid var(--border); border-radius: 20px; padding: 26px; margin-bottom: 24px; }
+    .result-hero { display: flex; align-items: center; gap: 18px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+    .cefr-badge-large { width: 74px; height: 74px; flex-shrink: 0; border-radius: 20px; background: var(--green); color: white; font-size: 28px; font-weight: 800; display: grid; place-items: center; }
     .result-hero h3 { margin: 0 0 6px; font-size: 19px; }
     .result-hero p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
 
@@ -679,126 +579,26 @@ permalink: /podcast.html
     .skill-track { height: 9px; background: #e6ebe7; border-radius: 999px; overflow: hidden; }
     .skill-fill { height: 100%; background: var(--green); border-radius: 999px; }
 
-    .band-pills {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-
-    .band-pill {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-
+    .band-pills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 22px; }
+    .band-pill { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px; text-align: center; }
     .band-pill strong { display: block; font-size: 13px; color: var(--green); }
     .band-pill span { font-size: 12px; color: var(--muted); }
 
-    /* YANLIŞ YAPILAN SORULAR KARTLARI */
-    .mistakes-section {
-      margin-top: 26px;
-      padding: 20px;
-      background: #ffffff;
-      border: 2px solid #fecaca;
-      border-radius: 16px;
-    }
-
-    .mistakes-section.all-correct {
-      border-color: #b7d4c2;
-      background: #f4faf6;
-    }
-
-    .mistakes-title {
-      font-size: 16px;
-      font-weight: 750;
-      margin: 0 0 14px;
-      color: #991b1b;
-    }
-
-    .mistakes-section.all-correct .mistakes-title {
-      color: var(--green);
-      margin: 0;
-    }
-
-    .mistake-card {
-      background: #fcfcfc;
-      border: 1px solid var(--border);
-      border-left: 4px solid #dc2626;
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-    }
-
+    .mistakes-section { margin-top: 26px; padding: 20px; background: #ffffff; border: 2px solid #fecaca; border-radius: 16px; }
+    .mistakes-section.all-correct { border-color: #b7d4c2; background: #f4faf6; }
+    .mistakes-title { font-size: 16px; font-weight: 750; margin: 0 0 14px; color: #991b1b; }
+    .mistakes-section.all-correct .mistakes-title { color: var(--green); margin: 0; }
+    .mistake-card { background: #fcfcfc; border: 1px solid var(--border); border-left: 4px solid #dc2626; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
     .mistake-card:last-child { margin-bottom: 0; }
-
-    .mistake-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .mistake-q {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-      margin: 0 0 10px;
-      line-height: 1.5;
-    }
-
-    .mistake-ans-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      font-size: 12.5px;
-    }
-
-    .ans-wrong {
-      background: var(--red-soft);
-      border: 1px solid var(--red-border);
-      color: var(--red-ink);
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-weight: 600;
-    }
-
-    .ans-right {
-      background: var(--green-soft);
-      border: 1px solid #b7d4c2;
-      color: var(--green-dark);
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-weight: 700;
-    }
+    .mistake-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .mistake-q { font-size: 14px; font-weight: 600; color: var(--ink); margin: 0 0 10px; line-height: 1.5; }
+    .mistake-ans-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12.5px; }
+    .ans-wrong { background: var(--red-soft); border: 1px solid var(--red-border); color: var(--red-ink); padding: 8px 10px; border-radius: 8px; font-weight: 600; }
+    .ans-right { background: var(--green-soft); border: 1px solid #b7d4c2; color: var(--green-dark); padding: 8px 10px; border-radius: 8px; font-weight: 700; }
 
     .history-box { margin-top: 22px; border-top: 1px solid var(--border); padding-top: 20px; }
-    .history-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: white;
-      margin-bottom: 8px;
-      font-size: 13px;
-    }
-    .history-cefr {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: var(--green-soft);
-      color: var(--green);
-      font-weight: 700;
-      margin-right: 8px;
-    }
+    .history-item { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px; background: white; margin-bottom: 8px; font-size: 13px; }
+    .history-cefr { display: inline-block; padding: 3px 9px; border-radius: 6px; background: var(--green-soft); color: var(--green); font-weight: 700; margin-right: 8px; }
 
     @media (max-width: 720px) {
       body { padding: 12px 8px; }
@@ -822,14 +622,14 @@ permalink: /podcast.html
     </div>
 
     <div class="portal-hero">
-      <span class="portal-badge">Özel Akademik Erişim Portalı · v2</span>
+      <span class="portal-badge">Özel Akademik Erişim Portalı · v3</span>
       <h1>Eserler, Atölye Kayıtları & Seviye Tespit Merkezi</h1>
-      <p>Yetkilendirilmiş oturumunuz üzerinden akademik metin incelemelerine, sesli eğitimlere ve tanı sınavına erişebilirsiniz.</p>
+      <p>Yetkilendirilmiş oturumunuz üzerinden telif korumalı metinlere, sesli eğitimlere ve tanı sınavına erişebilirsiniz.</p>
     </div>
 
     <div class="tab-bar" role="tablist">
       <button type="button" class="tab-btn active" data-target="panel-works" role="tab" aria-selected="true">
-        📚 Akademik Eserler & Kütüphane
+        📚 Akademik & Edebi Eserler
       </button>
       <button type="button" class="tab-btn" data-target="panel-podcast" role="tab" aria-selected="false">
         🎧 Podcast & Altyazı Eğitimi
@@ -839,17 +639,18 @@ permalink: /podcast.html
       </button>
     </div>
 
-    <!-- 1. SEKME: AKADEMİK ESERLER -->
+    <!-- 1. SEKME: ESERLER & KOPYALANAMAZ OKUYUCU -->
     <section id="panel-works" class="tab-panel active" role="tabpanel">
       <div class="module-header">
         <div class="icon-badge">📚</div>
         <div>
-          <h2>Akademik Çalışmalar & Korumalı Önizleme</h2>
-          <p>Açık erişim tez bağlantısı ve kopyalama korumalı eser okuyucusu</p>
+          <h2>Akademik Çalışmalar, Saha Günlüğü & Özgün Eserler</h2>
+          <p>Üyelere özel kopyalama korumalı dijital okuma salonu</p>
         </div>
       </div>
 
       <div class="works-grid">
+        <!-- 1. YÜKSEK LİSANS TEZİ -->
         <article class="work-card">
           <div class="work-meta-row">
             <span class="work-tag">Yüksek Lisans Tezi · Açık Erişim (YÖK Tez)</span>
@@ -858,39 +659,52 @@ permalink: /podcast.html
           <h3>Ecofeminism and Dystopia in <em>The Handmaid's Tale</em> and <em>Brave New World</em></h3>
           <div class="work-author">Yazar: Enver Adalı · İngiliz Dili ve Edebiyatı Anabilim Dalı</div>
           <p class="work-desc">
-            Margaret Atwood ve Aldous Huxley’nin distopik evrenlerini ekofeminist edebiyat eleştirisi çerçevesinde karşılaştırmalı olarak inceleyen yüksek lisans tez çalışması. Tam metin YÖK Ulusal Tez Merkezi üzerinden resmî olarak erişime açıktır.
+            Margaret Atwood ve Aldous Huxley’nin distopik evrenlerini ekofeminist edebiyat eleştirisi çerçevesinde karşılaştırmalı olarak inceleyen yüksek lisans tez çalışması.
           </p>
           <div class="work-actions">
             <a id="yok-tez-link" href="https://tez.yok.gov.tr/UlusalTezMerkezi/" target="_blank" rel="noopener noreferrer" class="primary-btn">
-              YÖK Ulusal Tez Merkezi'nden İndir / Görüntüle ↗
+              YÖK Ulusal Tez Merkezi'nden Görüntüle ↗
             </a>
           </div>
         </article>
 
+        <!-- 2. MARMARA PENITENTIARY GÜNLÜĞÜ (SUPABASE KİLİTLİ + CANVAS KOPYA KORUMALI) -->
         <article class="work-card">
           <div class="work-meta-row">
-            <span class="work-tag protected">🔒 Salt-Okunur Korumalı Metin · Kopyalanamaz</span>
-            <span style="font-size: 12px; color: var(--muted);">Kurumsal Eğitim & Saha Çalışması</span>
+            <span class="work-tag protected">🔒 Üyelere Özel · Salt-Okunur Korumalı Metin</span>
+            <span style="font-size: 12px; color: var(--muted);">Eğitim Günlüğü & Saha Gözlemi</span>
           </div>
-          <h3>Marmara Penitentiaries Administration — Yetişkin Dil Eğitimi & Saha Notları</h3>
-          <div class="work-author">Yazar: Enver Adalı · Silivri Marmara Ceza İnfaz Kurumu İngilizce Öğretmenliği Çalışması</div>
+          <h3>Notes from Marmara Penitentiary: An English Teacher’s Diary</h3>
+          <div class="work-author">Yazar: Enver Adalı · Silivri Marmara Ceza İnfaz Kurumu İngilizce Öğretmenliği Notları</div>
           <p class="work-desc">
-            Silivri Marmara Ceza İnfaz Kurumu bünyesinde yürütülen yetişkin yabancı dil öğretimi sürecine, pedagojik materyal uyarlamalarına ve kurumsal eğitim gözlemlerine odaklanan özgün çalışma. Fikrî mülkiyet koruması kapsamında yalnızca portal içi güvenli okuyucuda görüntülenir; metin kopyalama ve indirme kapalıdır.
+            <em>"All this happened, more or less..."</em> — Silivri'deki Marmara Ceza İnfaz Kurumu'nda yetişkin hükümlülere İngilizce öğretirken kaleme alınan edebi gözlem ve öğretmenlik günlüğü. Yalnızca üyelere özel kopyalanamaz sayfa modunda açılır.
           </p>
           <div class="work-actions">
-            <button
-              type="button"
-              class="primary-btn open-reader-btn"
-              data-bucket="akademik-eserler"
-              data-file="marmara-penitentiaries.pdf"
-              data-title="Marmara Penitentiaries — Eğitim Çalışması (Salt-Okunur)"
-              data-max-pages="0"
-            >
-              📖 Güvenli Okuyucuda Aç (Kopya Korumalı)
+            <button type="button" class="primary-btn open-writing-btn" data-slug="marmara-diary">
+              📖 Günlüğü Korumalı Okuyucuda Aç
             </button>
           </div>
         </article>
 
+        <!-- 3. CREATIVE WRITING: LOVE POEM (SUPABASE KİLİTLİ + CANVAS KOPYA KORUMALI) -->
+        <article class="work-card">
+          <div class="work-meta-row">
+            <span class="work-tag poetry">✒️ Creative Writing · Üyelere Özel Şiir</span>
+            <span style="font-size: 12px; color: var(--muted);">Original English Lyric</span>
+          </div>
+          <h3>Unrequited — Original English Poem</h3>
+          <div class="work-author">Şair: Enver Adalı · Özgün İngilizce Şiir Seçkisi</div>
+          <p class="work-desc">
+            Klasik lirik imgelem ve modern monolog öğelerini bir araya getiren özgün İngilizce şiir çalışması. Kaynak kodda yer almaz; yalnızca oturum açmış üyeler için filigranlı kitap sayfası görünümünde çizilir.
+          </p>
+          <div class="work-actions">
+            <button type="button" class="ctrl-btn open-writing-btn" data-slug="love-poem">
+              ✒️ Şiiri Korumalı Okuyucuda Aç
+            </button>
+          </div>
+        </article>
+
+        <!-- 4. HOCA KİTAPLARI İÇİN ARCHIVE.ORG 10 SAYFA DEMO -->
         <article class="work-card">
           <div class="work-meta-row">
             <span class="work-tag demo">🏛️ Archive.org Modeli · 10 Sayfa Telifli Önizleme</span>
@@ -899,23 +713,24 @@ permalink: /podcast.html
           <h3>Akademik Kitap & Monografi Önizleme Modülü (10 Sayfa Demo)</h3>
           <div class="work-author">Telif Korumalı Dijital İnceleme Nüshası</div>
           <p class="work-desc">
-            Yazar ve yayınevi telif haklarını korumak amacıyla bu modüldeki kitaplar <em>Internet Archive</em> ödünç/önizleme standartlarında sunulmaktadır. Okuyucu yalnızca ilk <strong>10 sayfayı</strong> filigranlı olarak çizer; dosya indirme, yazdırma ve metin kopyalama devre dışıdır.
+            Yazar ve yayınevi telif haklarını korumak amacıyla bu modüldeki kitaplar <em>Internet Archive</em> standartlarında yalnızca ilk <strong>10 sayfa</strong> ile sınırlandırılmış, indirme ve kopyalamaya kapatılmıştır.
           </p>
           <div class="work-actions">
             <button
               type="button"
-              class="ctrl-btn open-reader-btn"
+              class="ctrl-btn open-pdf-btn"
               data-bucket="akademik-eserler"
               data-file="profesor-kitap-demo.pdf"
               data-title="Akademik Yayın Önizlemesi (10 Sayfa Sınırlı Demo)"
               data-max-pages="10"
             >
-              🔍 10 Sayfalık Korumalı Demoyu İncele
+              🔍 10 Sayfalık PDF Demosunu İncele
             </button>
           </div>
         </article>
       </div>
 
+      <!-- KOPYA KORUMALI ORTAK OKUYUCU SAHNESİ (HEM METİN HEM PDF ÇİZER) -->
       <div id="reader-shell" class="reader-shell" aria-live="polite">
         <div class="reader-toolbar">
           <div>
@@ -931,14 +746,14 @@ permalink: /podcast.html
         </div>
 
         <div class="reader-stage">
-          <div id="reader-status" class="reader-status">Güvenli belge hazırlanıyor…</div>
+          <div id="reader-status" class="reader-status">Güvenli sayfa çiziliyor…</div>
           <div id="canvas-wrapper" class="canvas-wrapper" style="display: none;">
             <canvas id="pdf-canvas"></canvas>
-            <div class="canvas-shield" title="Bu içerik telif korumalıdır, kopyalanamaz."></div>
+            <div class="canvas-shield" title="Bu eser telif korumalıdır, kopyalanamaz ve indirilemez."></div>
           </div>
           <div id="demo-limit-banner" class="demo-limit-banner">
             <strong>10 Sayfalık Önizleme Sınırına Ulaştınız</strong><br>
-            Telif hakları gereği bu eserin yalnızca ilk 10 sayfası dijital önizlemeye açıktır. Tam metin için basılı nüshaya veya resmî yayınevi edisyonuna başvurunuz.
+            Telif hakları gereği bu eserin yalnızca ilk 10 sayfası dijital önizlemeye açıktır.
           </div>
         </div>
       </div>
@@ -1009,7 +824,7 @@ permalink: /podcast.html
       </div>
     </section>
 
-    <!-- 3. SEKME: SEVİYE BELİRLEME TESTİ + YANLIŞLAR -->
+    <!-- 3. SEKME: SEVİYE TESTİ -->
     <section id="panel-test" class="tab-panel" role="tabpanel">
       <div class="module-header">
         <div class="icon-badge">📊</div>
@@ -1119,7 +934,6 @@ permalink: /podcast.html
           <button type="button" id="retake-btn" class="ctrl-btn">Testi Yeniden Çöz</button>
         </div>
 
-        <!-- YANLIŞ VE BOŞ BIRAKILAN SORULAR KUTUSU -->
         <div id="mistakes-section" class="mistakes-section">
           <h4 id="mistakes-title" class="mistakes-title">Yanlış ve Boş Bırakılan Sorular</h4>
           <div id="mistakes-list"></div>
@@ -1152,7 +966,7 @@ permalink: /podcast.html
       ? window.supabase.createClient(PROJECT_URL, PUBLISHABLE_KEY)
       : null;
 
-    let currentUserEmail = "Yetkili Okuyucu";
+    let currentUserEmail = "Yetkili Üye";
 
     document.addEventListener("keydown", function (e) {
       const key = e.key.toLowerCase();
@@ -1267,7 +1081,9 @@ permalink: /podcast.html
       speedBtn.textContent = `${speed.toFixed(speed === 1 ? 1 : 2)}x`;
     });
 
-    // PDF OKUYUCU
+    // =====================================================
+    // KOPYALANAMAZ KİTAP SAYFASI (CANVAS METİN + PDF MOTORU)
+    // =====================================================
     const readerShell = document.getElementById("reader-shell");
     const readerDocTitle = document.getElementById("reader-doc-title");
     const readerDocSub = document.getElementById("reader-doc-sub");
@@ -1281,28 +1097,185 @@ permalink: /podcast.html
     const pdfPageInfo = document.getElementById("pdf-page-info");
     const demoLimitBanner = document.getElementById("demo-limit-banner");
 
+    let readerMode = null; // "text" veya "pdf"
     let activePdf = null;
+    let textPages = [];
+    let activeWritingMeta = { title: "", isPoem: false };
     let currentPage = 1;
     let allowedPages = 1;
     let isDemoLimited = false;
 
-    document.querySelectorAll(".open-reader-btn").forEach((btn) => {
+    function drawWatermark() {
+      pdfCtx.save();
+      pdfCtx.translate(pdfCanvas.width / 2, pdfCanvas.height / 2);
+      pdfCtx.rotate(-Math.PI / 6);
+      pdfCtx.font = "600 19px system-ui, sans-serif";
+      pdfCtx.fillStyle = "rgba(33, 89, 67, 0.065)";
+      pdfCtx.textAlign = "center";
+      pdfCtx.fillText(`ÜYELERE ÖZEL SALT-OKUNUR · ${currentUserEmail}`, 0, 0);
+      pdfCtx.restore();
+    }
+
+    // Metni Kitap Sayfalarına Bölme (Canvas Pixel Çizimi - Asla Kopyalanamaz)
+    function paginateWritingToCanvas(title, bodyText, isPoem) {
+      const pageW = 680;
+      const marginX = 64;
+      const maxW = pageW - marginX * 2;
+      pdfCtx.font = isPoem ? "italic 18px Georgia, serif" : "17px Georgia, serif";
+
+      const rawParagraphs = bodyText.split("\n");
+      const allLines = [];
+
+      rawParagraphs.forEach((para) => {
+        if (para.trim() === "") {
+          allLines.push("");
+          return;
+        }
+        const words = para.split(" ");
+        let line = "";
+        words.forEach((word) => {
+          const testLine = line ? line + " " + word : word;
+          if (pdfCtx.measureText(testLine).width > maxW && line) {
+            allLines.push(line);
+            line = word;
+          } else {
+            line = testLine;
+          }
+        });
+        if (line) allLines.push(line);
+      });
+
+      const linesPerPage = isPoem ? 20 : 21;
+      const pages = [];
+      for (let i = 0; i < allLines.length; i += linesPerPage) {
+        pages.push(allLines.slice(i, i + linesPerPage));
+      }
+      return pages.length ? pages : [[""]];
+    }
+
+    function renderTextCanvasPage(pageNum) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const logicalW = 680;
+      const logicalH = 840;
+
+      pdfCanvas.width = logicalW * dpr;
+      pdfCanvas.height = logicalH * dpr;
+      pdfCanvas.style.width = logicalW + "px";
+
+      pdfCtx.save();
+      pdfCtx.scale(dpr, dpr);
+
+      // Kitap Kağıdı Zemini
+      pdfCtx.fillStyle = "#fcfbf7";
+      pdfCtx.fillRect(0, 0, logicalW, logicalH);
+
+      // Üst İnce Başlık Çizgisi
+      pdfCtx.strokeStyle = "#dce3dd";
+      pdfCtx.lineWidth = 1;
+      pdfCtx.beginPath();
+      pdfCtx.moveTo(64, 62);
+      pdfCtx.lineTo(logicalW - 64, 62);
+      pdfCtx.stroke();
+
+      pdfCtx.fillStyle = "#6b7770";
+      pdfCtx.font = "600 11.5px system-ui, sans-serif";
+      pdfCtx.fillText(activeWritingMeta.title.toUpperCase(), 64, 48);
+
+      let startY = 104;
+      if (pageNum === 1) {
+        pdfCtx.fillStyle = "#192620";
+        pdfCtx.font = "bold 22px Georgia, serif";
+        pdfCtx.fillText(activeWritingMeta.title.slice(0, 48), 64, 104);
+        startY = 150;
+      }
+
+      pdfCtx.fillStyle = "#1f2d26";
+      pdfCtx.font = activeWritingMeta.isPoem ? "italic 18px Georgia, serif" : "17px Georgia, serif";
+
+      const lines = textPages[pageNum - 1] || [];
+      const lineHeight = activeWritingMeta.isPoem ? 31 : 30;
+
+      lines.forEach((ln, idx) => {
+        pdfCtx.fillText(ln, 64, startY + idx * lineHeight);
+      });
+
+      // Alt Sayfa Numarası
+      pdfCtx.fillStyle = "#7b8780";
+      pdfCtx.font = "12px Georgia, serif";
+      pdfCtx.textAlign = "center";
+      pdfCtx.fillText(`— ${pageNum} / ${allowedPages} —`, logicalW / 2, logicalH - 36);
+      pdfCtx.textAlign = "left";
+
+      pdfCtx.restore();
+      drawWatermark();
+
+      readerStatus.style.display = "none";
+      canvasWrapper.style.display = "block";
+      demoLimitBanner.style.display = "none";
+
+      pdfPageInfo.textContent = `${pageNum} / ${allowedPages}`;
+      pdfPrevBtn.disabled = pageNum <= 1;
+      pdfNextBtn.disabled = pageNum >= allowedPages;
+    }
+
+    // 1) Üyelere Özel Metinleri (Günlük & Şiir) Supabase'den Çekip Çiz
+    document.querySelectorAll(".open-writing-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const slug = btn.dataset.slug;
+        readerMode = "text";
+        activePdf = null;
+        isDemoLimited = false;
+
+        readerShell.classList.add("open");
+        canvasWrapper.style.display = "none";
+        demoLimitBanner.style.display = "none";
+        readerStatus.style.display = "block";
+        readerStatus.textContent = "Üyelere özel metin güvenli sunucudan yükleniyor…";
+        readerShell.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        try {
+          const { data, error } = await sbClient
+            .from("portal_writings")
+            .select("title, subtitle, body")
+            .eq("slug", slug)
+            .single();
+
+          if (error || !data) {
+            throw new Error("Metin bulunamadı. Lütfen Supabase SQL kodunu çalıştırdığınızdan emin olun.");
+          }
+
+          const isPoem = slug === "love-poem";
+          activeWritingMeta = { title: data.title, isPoem: isPoem };
+          readerDocTitle.textContent = data.title;
+          readerDocSub.textContent = data.subtitle || "Salt-Okunur Korumalı Görünüm";
+
+          textPages = paginateWritingToCanvas(data.title, data.body, isPoem);
+          allowedPages = textPages.length;
+          currentPage = 1;
+          renderTextCanvasPage(currentPage);
+        } catch (err) {
+          readerStatus.textContent = "Açılış hatası: " + err.message;
+        }
+      });
+    });
+
+    // 2) Hoca Kitapları İçin 10 Sayfa Sınırlı PDF Okuyucu
+    document.querySelectorAll(".open-pdf-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const bucket = btn.dataset.bucket;
         const file = btn.dataset.file;
         const title = btn.dataset.title;
-        const maxLimit = parseInt(btn.dataset.maxPages || "0", 10);
+        const maxLimit = parseInt(btn.dataset.maxPages || "10", 10);
 
+        readerMode = "pdf";
         readerShell.classList.add("open");
         readerDocTitle.textContent = title;
-        readerDocSub.textContent = maxLimit > 0
-          ? `Archive.org Önizleme Modu · Maksimum ${maxLimit} Sayfa · Kopyalanamaz`
-          : "Salt-Okunur Korumalı Mod · Metin Kopyalama ve İndirme Kapalı";
+        readerDocSub.textContent = `Archive.org Önizleme Modu · Maksimum ${maxLimit} Sayfa · Kopyalanamaz`;
 
         canvasWrapper.style.display = "none";
         demoLimitBanner.style.display = "none";
         readerStatus.style.display = "block";
-        readerStatus.textContent = "Güvenli belge imzalanıyor ve çiziliyor…";
+        readerStatus.textContent = "Güvenli PDF önizlemesi hazırlanıyor…";
         readerShell.scrollIntoView({ behavior: "smooth", block: "start" });
 
         try {
@@ -1312,7 +1285,7 @@ permalink: /podcast.html
             .createSignedUrl(file, 900);
 
           if (error || !data || !data.signedUrl) {
-            throw new Error("Belge henüz Supabase '" + bucket + "' klasörüne yüklenmemiş veya erişim izni yok.");
+            throw new Error(`Kitap demosunu görmek için Supabase Storage'da '${bucket}' klasörü açıp '${file}' dosyasını yükleyebilirsiniz.`);
           }
 
           const loadingTask = window.pdfjsLib.getDocument(data.signedUrl);
@@ -1327,34 +1300,27 @@ permalink: /podcast.html
           }
 
           currentPage = 1;
-          await renderProtectedPage(currentPage);
+          await renderPdfPage(currentPage);
         } catch (err) {
-          readerStatus.textContent = "Belge açılamadı: " + err.message;
+          readerStatus.textContent = err.message;
         }
       });
     });
 
-    async function renderProtectedPage(pageNum) {
+    async function renderPdfPage(pageNum) {
       if (!activePdf) return;
       readerStatus.style.display = "block";
-      readerStatus.textContent = `Sayfa ${pageNum} hazırlanıyor…`;
+      readerStatus.textContent = `Sayfa ${pageNum} çiziliyor…`;
 
       const page = await activePdf.getPage(pageNum);
       const viewport = page.getViewport({ scale: 1.45 });
 
+      pdfCanvas.style.width = "";
       pdfCanvas.width = viewport.width;
       pdfCanvas.height = viewport.height;
 
       await page.render({ canvasContext: pdfCtx, viewport: viewport }).promise;
-
-      pdfCtx.save();
-      pdfCtx.translate(pdfCanvas.width / 2, pdfCanvas.height / 2);
-      pdfCtx.rotate(-Math.PI / 6);
-      pdfCtx.font = "600 20px system-ui, sans-serif";
-      pdfCtx.fillStyle = "rgba(33, 89, 67, 0.08)";
-      pdfCtx.textAlign = "center";
-      pdfCtx.fillText(`SALT-OKUNUR ÖNİZLEME · ${currentUserEmail}`, 0, 0);
-      pdfCtx.restore();
+      drawWatermark();
 
       readerStatus.style.display = "none";
       canvasWrapper.style.display = "block";
@@ -1362,19 +1328,32 @@ permalink: /podcast.html
       pdfPageInfo.textContent = `${pageNum} / ${allowedPages}`;
       pdfPrevBtn.disabled = pageNum <= 1;
       pdfNextBtn.disabled = pageNum >= allowedPages;
-
       demoLimitBanner.style.display = (isDemoLimited && pageNum === allowedPages) ? "block" : "none";
     }
 
-    pdfPrevBtn.addEventListener("click", () => { if (currentPage > 1) { currentPage--; renderProtectedPage(currentPage); } });
-    pdfNextBtn.addEventListener("click", () => { if (currentPage < allowedPages) { currentPage++; renderProtectedPage(currentPage); } });
+    pdfPrevBtn.addEventListener("click", () => {
+      if (currentPage <= 1) return;
+      currentPage--;
+      if (readerMode === "text") renderTextCanvasPage(currentPage);
+      else renderPdfPage(currentPage);
+    });
+
+    pdfNextBtn.addEventListener("click", () => {
+      if (currentPage >= allowedPages) return;
+      currentPage++;
+      if (readerMode === "text") renderTextCanvasPage(currentPage);
+      else renderPdfPage(currentPage);
+    });
+
     pdfCloseBtn.addEventListener("click", () => {
       readerShell.classList.remove("open");
       activePdf = null;
       pdfCtx.clearRect(0, 0, pdfCanvas.width, pdfCanvas.height);
     });
 
-    // SEVİYE TESTİ + YANLIŞLAR (v2)
+    // =====================================================
+    // İNGİLİZCE SEVİYE TESTİ + YANLIŞ SORULAR (_v2)
+    // =====================================================
     const startTestBtn = document.getElementById("start-test-btn");
     const testIntroCard = document.getElementById("test-intro-card");
     const testErrorMsg = document.getElementById("test-error-msg");
@@ -1519,7 +1498,6 @@ permalink: /podcast.html
       submitTestBtn.textContent = "Değerlendiriliyor…";
 
       try {
-        // YENİ _v2 FONKSİYONUNU ÇAĞIRIR (Önbellek sorununu sıfırlar)
         const { data, error } = await sbClient.rpc("submit_placement_test_v2", {
           p_answers: userAnswers
         });
@@ -1528,7 +1506,7 @@ permalink: /podcast.html
         showResult(data);
         loadAttemptHistory();
       } catch (err) {
-        window.alert("Değerlendirme hatası (SQL v2 kodunu çalıştırdığınızdan emin olun): " + err.message);
+        window.alert("Değerlendirme hatası: " + err.message);
       } finally {
         submitTestBtn.disabled = false;
         submitTestBtn.textContent = "Testi Bitir & Değerlendir";
@@ -1540,7 +1518,7 @@ permalink: /podcast.html
 
       if (!Array.isArray(mistakes)) {
         mistakesSection.classList.remove("all-correct");
-        mistakesTitle.textContent = "Yanlış listesi bu eski kayıtta bulunmuyor (Yeni test çözerek görebilirsiniz).";
+        mistakesTitle.textContent = "Bu eski kayıtta soru detayı bulunmuyor (Yeni test çözerek görebilirsiniz).";
         return;
       }
 
