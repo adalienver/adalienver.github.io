@@ -8,7 +8,7 @@ permalink: /podcast.html
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Öğrenci Portalı · Çeviri Teknolojileri & Seviye Tespit Merkezi</title>
+  <title>Akademik Portal · Eserler, Atölye & Seviye Tespit Merkezi</title>
 
   <style>
     :root {
@@ -23,6 +23,9 @@ permalink: /podcast.html
       --amber-bg: #fffbeb;
       --amber-border: #fef3c7;
       --amber-text: #92400e;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --red-ink: #991b1b;
     }
 
     * { box-sizing: border-box; }
@@ -33,7 +36,7 @@ permalink: /podcast.html
       background: var(--background);
       color: var(--ink);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 32px 16px;
+      padding: 28px 16px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
@@ -41,9 +44,13 @@ permalink: /podcast.html
 
     button { font: inherit; }
 
+    @media print {
+      body { display: none !important; }
+    }
+
     .container {
       width: 100%;
-      max-width: 780px;
+      max-width: 860px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
@@ -56,7 +63,7 @@ permalink: /podcast.html
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 18px 28px;
+      padding: 16px 28px;
       border-bottom: 1px solid var(--border);
       background: #fafaf7;
     }
@@ -106,7 +113,7 @@ permalink: /podcast.html
     }
 
     .portal-hero {
-      padding: 28px 28px 20px;
+      padding: 26px 28px 18px;
       text-align: center;
       border-bottom: 1px solid var(--border);
       background: linear-gradient(180deg, #ffffff 0%, #fbfbf8 100%);
@@ -122,11 +129,11 @@ permalink: /podcast.html
       font-weight: 700;
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .portal-hero h1 {
-      font-size: 25px;
+      font-size: 24px;
       margin: 0 0 6px;
       letter-spacing: -0.5px;
     }
@@ -137,12 +144,11 @@ permalink: /podcast.html
       color: var(--muted);
     }
 
-    /* Sekme Çubuğu */
     .tab-bar {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding: 14px 28px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 14px 24px;
       background: #fafaf7;
       border-bottom: 1px solid var(--border);
     }
@@ -151,16 +157,17 @@ permalink: /podcast.html
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 16px;
+      gap: 7px;
+      padding: 11px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: white;
       color: var(--muted);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 650;
       cursor: pointer;
       transition: all 0.2s;
+      text-align: center;
     }
 
     .tab-btn:hover {
@@ -177,14 +184,11 @@ permalink: /podcast.html
 
     .tab-panel {
       display: none;
-      padding: 32px 28px;
+      padding: 30px 28px;
     }
 
-    .tab-panel.active {
-      display: block;
-    }
+    .tab-panel.active { display: block; }
 
-    /* PODCAST BÖLÜMÜ */
     .module-header {
       display: flex;
       align-items: center;
@@ -193,20 +197,20 @@ permalink: /podcast.html
     }
 
     .icon-badge {
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       flex-shrink: 0;
       border-radius: 14px;
       background: var(--green-soft);
       color: var(--green);
-      font-size: 23px;
+      font-size: 22px;
       display: grid;
       place-items: center;
     }
 
     .module-header h2 {
-      font-size: 20px;
-      margin: 0 0 4px;
+      font-size: 19px;
+      margin: 0 0 3px;
       letter-spacing: -0.3px;
     }
 
@@ -216,25 +220,18 @@ permalink: /podcast.html
       color: var(--muted);
     }
 
+    /* PODCAST */
     .custom-player {
       display: none;
       background: #fbfbf9;
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 24px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
-    .progress-wrap {
-      margin-bottom: 10px;
-    }
-
-    .progress-slider {
-      width: 100%;
-      height: 6px;
-      accent-color: var(--green);
-      cursor: pointer;
-    }
+    .progress-wrap { margin-bottom: 10px; }
+    .progress-slider { width: 100%; height: 6px; accent-color: var(--green); cursor: pointer; }
 
     .time-labels {
       display: flex;
@@ -256,14 +253,16 @@ permalink: /podcast.html
       background: white;
       border: 1px solid var(--border);
       color: var(--ink);
-      border-radius: 12px;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
-      padding: 10px 14px;
+      padding: 9px 14px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
+      text-decoration: none;
       transition: all 0.15s;
     }
 
@@ -272,126 +271,222 @@ permalink: /podcast.html
       border-color: #bcd4c4;
     }
 
+    .ctrl-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     .play-pause-btn {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: var(--green);
       color: white;
       border: none;
-      font-size: 20px;
+      font-size: 19px;
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: transform 0.1s, background 0.2s;
-    }
-
-    .play-pause-btn:hover {
-      background: var(--green-dark);
-      transform: scale(1.04);
     }
 
     .status-msg {
       text-align: center;
       font-size: 14px;
-      margin: 20px 0;
+      margin: 18px 0;
       color: var(--muted);
     }
 
-    .status-msg[data-state="error"] {
-      color: #b91c1c;
-      font-weight: 500;
-    }
+    .status-msg[data-state="error"] { color: #b91c1c; font-weight: 500; }
 
-    .notes-section {
-      border-top: 1px solid var(--border);
-      padding-top: 26px;
-    }
-
-    .section-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 0 0 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .notes-content p {
-      font-size: 14px;
-      line-height: 1.7;
-      color: #374151;
-      margin: 0 0 16px;
-    }
-
-    .step-list {
-      margin: 0 0 20px;
-      padding-left: 20px;
-      font-size: 14px;
-      line-height: 1.7;
-      color: #374151;
-    }
-
+    .notes-section { border-top: 1px solid var(--border); padding-top: 24px; }
+    .section-title { font-size: 15.5px; font-weight: 700; margin: 0 0 12px; }
+    .notes-content p, .step-list { font-size: 14px; line-height: 1.7; color: #374151; }
     .step-list li { margin-bottom: 8px; }
 
     .notice-box {
       background: var(--amber-bg);
       border: 1px solid var(--amber-border);
       border-radius: 12px;
-      padding: 16px;
-      margin: 20px 0;
+      padding: 15px;
+      margin: 18px 0;
       font-size: 13px;
       line-height: 1.6;
       color: var(--amber-text);
     }
 
     .links-box {
-      margin: 20px 0;
+      margin: 18px 0;
       padding: 16px;
       background: #fafaf7;
       border: 1px solid var(--border);
       border-radius: 12px;
     }
 
-    .links-box-title {
-      display: block;
-      font-weight: 700;
-      font-size: 13px;
-      margin-bottom: 10px;
-      color: var(--green);
-    }
-
-    .links-box ul {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 13px;
-      line-height: 1.8;
-      color: #374151;
-    }
-
-    .links-box a {
-      color: var(--green);
-      text-decoration: underline;
-    }
+    .links-box ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.8; }
+    .links-box a { color: var(--green); text-decoration: underline; }
 
     .signature {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 24px;
-      padding-top: 16px;
+      margin-top: 22px;
+      padding-top: 14px;
       border-top: 1px dashed var(--border);
       font-size: 13px;
       color: var(--muted);
     }
 
-    .signature-badge {
-      font-weight: 700;
-      color: var(--green);
-      letter-spacing: 0.5px;
+    /* AKADEMİK ESERLER & OKUYUCU */
+    .works-grid { display: grid; gap: 16px; }
+
+    .work-card {
+      background: #fbfbf9;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      transition: border-color 0.2s;
     }
 
-    /* SEVİYE BELİRLEME TESTİ BÖLÜMÜ */
+    .work-card:hover { border-color: #b7cfc0; }
+
+    .work-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .work-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .work-tag.protected { background: #fef3c7; color: #92400e; }
+    .work-tag.demo { background: #e0e7ff; color: #3730a3; }
+
+    .work-card h3 { font-size: 16.5px; margin: 0 0 6px; color: var(--ink); line-height: 1.4; }
+    .work-author { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+    .work-desc { font-size: 13.5px; line-height: 1.62; color: #374151; margin: 0 0 16px; }
+    .work-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .primary-btn:hover { background: var(--green-dark); }
+    .primary-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .reader-shell {
+      display: none;
+      margin-top: 22px;
+      background: #1e2421;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #2e3833;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .reader-shell.open { display: block; }
+
+    .reader-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 18px;
+      background: #141917;
+      color: #e5ebe7;
+      border-bottom: 1px solid #2c3530;
+    }
+
+    .reader-doc-title { font-size: 13.5px; font-weight: 650; color: #ffffff; }
+    .reader-doc-sub { font-size: 11.5px; color: #9ca9a1; display: block; }
+    .reader-controls { display: flex; align-items: center; gap: 8px; }
+
+    .reader-btn {
+      background: #252e2a;
+      color: #f1f5f2;
+      border: 1px solid #394640;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reader-btn:hover:not(:disabled) { background: #313d38; }
+    .reader-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .reader-close-btn { background: #7f1d1d; border-color: #991b1b; }
+    .reader-page-indicator { font-size: 12.5px; font-family: monospace; padding: 0 6px; color: #cfe0d6; }
+
+    .reader-stage {
+      position: relative;
+      min-height: 440px;
+      max-height: 75vh;
+      overflow-y: auto;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      background: white;
+      max-width: 100%;
+    }
+
+    #pdf-canvas { display: block; max-width: 100%; height: auto; pointer-events: none; }
+
+    .canvas-shield {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: transparent;
+      cursor: default;
+    }
+
+    .demo-limit-banner {
+      display: none;
+      margin-top: 16px;
+      max-width: 560px;
+      background: #2b2312;
+      border: 1px solid #785716;
+      color: #fde68a;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .reader-status { color: #cbd5cf; font-size: 13.5px; padding: 40px 20px; text-align: center; }
+
+    /* SEVİYE TESTİ & YANLIŞLAR */
     .test-intro-card {
       background: #fbfbf9;
       border: 1px solid var(--border);
@@ -414,40 +509,9 @@ permalink: /podcast.html
       padding: 14px;
     }
 
-    .spec-item strong {
-      display: block;
-      font-size: 13.5px;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
+    .spec-item strong { display: block; font-size: 13.5px; margin-bottom: 4px; }
+    .spec-item span { font-size: 12px; color: var(--muted); line-height: 1.45; display: block; }
 
-    .spec-item span {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.45;
-      display: block;
-    }
-
-    .primary-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--green);
-      color: white;
-      border: none;
-      border-radius: 12px;
-      padding: 13px 22px;
-      font-size: 14px;
-      font-weight: 650;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .primary-btn:hover { background: var(--green-dark); }
-    .primary-btn:disabled { opacity: 0.6; cursor: wait; }
-
-    /* Soru Ekranı */
     .quiz-runner { display: none; }
 
     .quiz-topbar {
@@ -477,12 +541,7 @@ permalink: /podcast.html
       margin-bottom: 22px;
     }
 
-    .quiz-progress-fill {
-      height: 100%;
-      width: 4%;
-      background: var(--green);
-      transition: width 0.25s ease;
-    }
+    .quiz-progress-fill { height: 100%; width: 4%; background: var(--green); transition: width 0.25s ease; }
 
     .passage-box {
       display: none;
@@ -506,19 +565,8 @@ permalink: /podcast.html
       margin-bottom: 6px;
     }
 
-    .question-stem {
-      font-size: 17px;
-      font-weight: 650;
-      line-height: 1.55;
-      color: var(--ink);
-      margin: 0 0 18px;
-    }
-
-    .options-list {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
+    .question-stem { font-size: 17px; font-weight: 650; line-height: 1.55; margin: 0 0 18px; }
+    .options-list { display: grid; gap: 10px; margin-bottom: 24px; }
 
     .option-btn {
       width: 100%;
@@ -532,21 +580,12 @@ permalink: /podcast.html
       background: white;
       color: var(--ink);
       font-size: 14.5px;
-      line-height: 1.45;
       cursor: pointer;
       transition: all 0.15s;
     }
 
-    .option-btn:hover {
-      border-color: #9fc0ad;
-      background: #fafcfb;
-    }
-
-    .option-btn.selected {
-      border-color: var(--green);
-      background: var(--green-soft);
-      font-weight: 600;
-    }
+    .option-btn:hover { border-color: #9fc0ad; background: #fafcfb; }
+    .option-btn.selected { border-color: var(--green); background: var(--green-soft); font-weight: 600; }
 
     .option-letter {
       width: 28px;
@@ -562,11 +601,7 @@ permalink: /podcast.html
       color: var(--muted);
     }
 
-    .option-btn.selected .option-letter {
-      background: var(--green);
-      border-color: var(--green);
-      color: white;
-    }
+    .option-btn.selected .option-letter { background: var(--green); border-color: var(--green); color: white; }
 
     .quiz-nav-row {
       display: flex;
@@ -602,19 +637,9 @@ permalink: /podcast.html
       place-items: center;
     }
 
-    .q-dot.answered {
-      background: var(--green-soft);
-      color: var(--green);
-      border-color: #b7d3c2;
-    }
+    .q-dot.answered { background: var(--green-soft); color: var(--green); border-color: #b7d3c2; }
+    .q-dot.current { outline: 2px solid var(--green); outline-offset: 1px; font-weight: 700; }
 
-    .q-dot.current {
-      outline: 2px solid var(--green);
-      outline-offset: 1px;
-      font-weight: 700;
-    }
-
-    /* Sonuç Karnesi */
     .result-panel {
       display: none;
       background: #fbfbf9;
@@ -634,57 +659,25 @@ permalink: /podcast.html
     }
 
     .cefr-badge-large {
-      width: 76px;
-      height: 76px;
+      width: 74px;
+      height: 74px;
       flex-shrink: 0;
       border-radius: 20px;
       background: var(--green);
       color: white;
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 800;
       display: grid;
       place-items: center;
-      letter-spacing: -0.5px;
     }
 
-    .result-hero h3 {
-      margin: 0 0 6px;
-      font-size: 20px;
-    }
+    .result-hero h3 { margin: 0 0 6px; font-size: 19px; }
+    .result-hero p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
 
-    .result-hero p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .skill-bars {
-      display: grid;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .skill-row-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .skill-track {
-      height: 9px;
-      background: #e6ebe7;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .skill-fill {
-      height: 100%;
-      background: var(--green);
-      border-radius: 999px;
-    }
+    .skill-bars { display: grid; gap: 14px; margin-bottom: 22px; }
+    .skill-row-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .skill-track { height: 9px; background: #e6ebe7; border-radius: 999px; overflow: hidden; }
+    .skill-fill { height: 100%; background: var(--green); border-radius: 999px; }
 
     .band-pills {
       display: grid;
@@ -701,28 +694,95 @@ permalink: /podcast.html
       text-align: center;
     }
 
-    .band-pill strong {
-      display: block;
-      font-size: 13px;
+    .band-pill strong { display: block; font-size: 13px; color: var(--green); }
+    .band-pill span { font-size: 12px; color: var(--muted); }
+
+    /* YANLIŞ YAPILAN SORULAR KARTLARI */
+    .mistakes-section {
+      margin-top: 26px;
+      padding: 20px;
+      background: #ffffff;
+      border: 2px solid #fecaca;
+      border-radius: 16px;
+    }
+
+    .mistakes-section.all-correct {
+      border-color: #b7d4c2;
+      background: #f4faf6;
+    }
+
+    .mistakes-title {
+      font-size: 16px;
+      font-weight: 750;
+      margin: 0 0 14px;
+      color: #991b1b;
+    }
+
+    .mistakes-section.all-correct .mistakes-title {
       color: var(--green);
+      margin: 0;
     }
 
-    .band-pill span {
-      font-size: 12px;
+    .mistake-card {
+      background: #fcfcfc;
+      border: 1px solid var(--border);
+      border-left: 4px solid #dc2626;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .mistake-card:last-child { margin-bottom: 0; }
+
+    .mistake-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
       color: var(--muted);
+      margin-bottom: 6px;
     }
 
-    /* Geçmiş Sonuçlar */
-    .history-box {
-      margin-top: 22px;
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
+    .mistake-q {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 10px;
+      line-height: 1.5;
     }
 
+    .mistake-ans-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .ans-wrong {
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: var(--red-ink);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .ans-right {
+      background: var(--green-soft);
+      border: 1px solid #b7d4c2;
+      color: var(--green-dark);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .history-box { margin-top: 22px; border-top: 1px solid var(--border); padding-top: 20px; }
     .history-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
       padding: 11px 14px;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -730,7 +790,6 @@ permalink: /podcast.html
       margin-bottom: 8px;
       font-size: 13px;
     }
-
     .history-cefr {
       display: inline-block;
       padding: 3px 9px;
@@ -741,11 +800,11 @@ permalink: /podcast.html
       margin-right: 8px;
     }
 
-    @media (max-width: 640px) {
-      body { padding: 14px 10px; }
-      .top-bar, .portal-hero, .tab-bar, .tab-panel { padding-left: 18px; padding-right: 18px; }
+    @media (max-width: 720px) {
+      body { padding: 12px 8px; }
+      .top-bar, .portal-hero, .tab-bar, .tab-panel { padding-left: 16px; padding-right: 16px; }
       .tab-bar { grid-template-columns: 1fr; }
-      .spec-grid { grid-template-columns: 1fr; }
+      .spec-grid, .mistake-ans-row { grid-template-columns: 1fr; }
       .band-pills { grid-template-columns: repeat(3, 1fr); }
       .result-hero { flex-direction: column; text-align: center; }
     }
@@ -754,7 +813,6 @@ permalink: /podcast.html
 <body oncontextmenu="return false;">
 
   <div class="container">
-    <!-- Üst Gezinme Çubuğu -->
     <div class="top-bar">
       <span id="user-greeting" class="user-pill">Oturum doğrulanıyor…</span>
       <div class="top-actions">
@@ -763,25 +821,131 @@ permalink: /podcast.html
       </div>
     </div>
 
-    <!-- Portal Başlığı -->
     <div class="portal-hero">
-      <span class="portal-badge">Öğrenci Eğitim Portalı</span>
-      <h1>Atölye Kayıtları & Seviye Tespit Merkezi</h1>
-      <p>Aşağıdaki sekmelerden sesli ders arşivine veya akademik seviye belirleme sınavına geçebilirsiniz.</p>
+      <span class="portal-badge">Özel Akademik Erişim Portalı · v2</span>
+      <h1>Eserler, Atölye Kayıtları & Seviye Tespit Merkezi</h1>
+      <p>Yetkilendirilmiş oturumunuz üzerinden akademik metin incelemelerine, sesli eğitimlere ve tanı sınavına erişebilirsiniz.</p>
     </div>
 
-    <!-- Sekme Seçici -->
     <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" id="tab-btn-podcast" data-target="panel-podcast" role="tab" aria-selected="true">
+      <button type="button" class="tab-btn active" data-target="panel-works" role="tab" aria-selected="true">
+        📚 Akademik Eserler & Kütüphane
+      </button>
+      <button type="button" class="tab-btn" data-target="panel-podcast" role="tab" aria-selected="false">
         🎧 Podcast & Altyazı Eğitimi
       </button>
-      <button type="button" class="tab-btn" id="tab-btn-test" data-target="panel-test" role="tab" aria-selected="false">
+      <button type="button" class="tab-btn" data-target="panel-test" role="tab" aria-selected="false">
         📊 İngilizce Seviye Testi (A1–C1)
       </button>
     </div>
 
-    <!-- 1. SEKME: PODCAST & DERS NOTLARI -->
-    <section id="panel-podcast" class="tab-panel active" role="tabpanel">
+    <!-- 1. SEKME: AKADEMİK ESERLER -->
+    <section id="panel-works" class="tab-panel active" role="tabpanel">
+      <div class="module-header">
+        <div class="icon-badge">📚</div>
+        <div>
+          <h2>Akademik Çalışmalar & Korumalı Önizleme</h2>
+          <p>Açık erişim tez bağlantısı ve kopyalama korumalı eser okuyucusu</p>
+        </div>
+      </div>
+
+      <div class="works-grid">
+        <article class="work-card">
+          <div class="work-meta-row">
+            <span class="work-tag">Yüksek Lisans Tezi · Açık Erişim (YÖK Tez)</span>
+            <span style="font-size: 12px; color: var(--muted);">2026 · İstanbul Beykent Üniversitesi</span>
+          </div>
+          <h3>Ecofeminism and Dystopia in <em>The Handmaid's Tale</em> and <em>Brave New World</em></h3>
+          <div class="work-author">Yazar: Enver Adalı · İngiliz Dili ve Edebiyatı Anabilim Dalı</div>
+          <p class="work-desc">
+            Margaret Atwood ve Aldous Huxley’nin distopik evrenlerini ekofeminist edebiyat eleştirisi çerçevesinde karşılaştırmalı olarak inceleyen yüksek lisans tez çalışması. Tam metin YÖK Ulusal Tez Merkezi üzerinden resmî olarak erişime açıktır.
+          </p>
+          <div class="work-actions">
+            <a id="yok-tez-link" href="https://tez.yok.gov.tr/UlusalTezMerkezi/" target="_blank" rel="noopener noreferrer" class="primary-btn">
+              YÖK Ulusal Tez Merkezi'nden İndir / Görüntüle ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-meta-row">
+            <span class="work-tag protected">🔒 Salt-Okunur Korumalı Metin · Kopyalanamaz</span>
+            <span style="font-size: 12px; color: var(--muted);">Kurumsal Eğitim & Saha Çalışması</span>
+          </div>
+          <h3>Marmara Penitentiaries Administration — Yetişkin Dil Eğitimi & Saha Notları</h3>
+          <div class="work-author">Yazar: Enver Adalı · Silivri Marmara Ceza İnfaz Kurumu İngilizce Öğretmenliği Çalışması</div>
+          <p class="work-desc">
+            Silivri Marmara Ceza İnfaz Kurumu bünyesinde yürütülen yetişkin yabancı dil öğretimi sürecine, pedagojik materyal uyarlamalarına ve kurumsal eğitim gözlemlerine odaklanan özgün çalışma. Fikrî mülkiyet koruması kapsamında yalnızca portal içi güvenli okuyucuda görüntülenir; metin kopyalama ve indirme kapalıdır.
+          </p>
+          <div class="work-actions">
+            <button
+              type="button"
+              class="primary-btn open-reader-btn"
+              data-bucket="akademik-eserler"
+              data-file="marmara-penitentiaries.pdf"
+              data-title="Marmara Penitentiaries — Eğitim Çalışması (Salt-Okunur)"
+              data-max-pages="0"
+            >
+              📖 Güvenli Okuyucuda Aç (Kopya Korumalı)
+            </button>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-meta-row">
+            <span class="work-tag demo">🏛️ Archive.org Modeli · 10 Sayfa Telifli Önizleme</span>
+            <span style="font-size: 12px; color: var(--muted);">Akademik Yayın Koleksiyonu</span>
+          </div>
+          <h3>Akademik Kitap & Monografi Önizleme Modülü (10 Sayfa Demo)</h3>
+          <div class="work-author">Telif Korumalı Dijital İnceleme Nüshası</div>
+          <p class="work-desc">
+            Yazar ve yayınevi telif haklarını korumak amacıyla bu modüldeki kitaplar <em>Internet Archive</em> ödünç/önizleme standartlarında sunulmaktadır. Okuyucu yalnızca ilk <strong>10 sayfayı</strong> filigranlı olarak çizer; dosya indirme, yazdırma ve metin kopyalama devre dışıdır.
+          </p>
+          <div class="work-actions">
+            <button
+              type="button"
+              class="ctrl-btn open-reader-btn"
+              data-bucket="akademik-eserler"
+              data-file="profesor-kitap-demo.pdf"
+              data-title="Akademik Yayın Önizlemesi (10 Sayfa Sınırlı Demo)"
+              data-max-pages="10"
+            >
+              🔍 10 Sayfalık Korumalı Demoyu İncele
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div id="reader-shell" class="reader-shell" aria-live="polite">
+        <div class="reader-toolbar">
+          <div>
+            <span id="reader-doc-title" class="reader-doc-title">Belge Yükleniyor…</span>
+            <span id="reader-doc-sub" class="reader-doc-sub">Kopyalama ve indirme koruması aktif</span>
+          </div>
+          <div class="reader-controls">
+            <button type="button" id="pdf-prev" class="reader-btn">◀ Önceki</button>
+            <span id="pdf-page-info" class="reader-page-indicator">1 / 1</span>
+            <button type="button" id="pdf-next" class="reader-btn">Sonraki ▶</button>
+            <button type="button" id="pdf-close" class="reader-btn reader-close-btn">Kapat ✕</button>
+          </div>
+        </div>
+
+        <div class="reader-stage">
+          <div id="reader-status" class="reader-status">Güvenli belge hazırlanıyor…</div>
+          <div id="canvas-wrapper" class="canvas-wrapper" style="display: none;">
+            <canvas id="pdf-canvas"></canvas>
+            <div class="canvas-shield" title="Bu içerik telif korumalıdır, kopyalanamaz."></div>
+          </div>
+          <div id="demo-limit-banner" class="demo-limit-banner">
+            <strong>10 Sayfalık Önizleme Sınırına Ulaştınız</strong><br>
+            Telif hakları gereği bu eserin yalnızca ilk 10 sayfası dijital önizlemeye açıktır. Tam metin için basılı nüshaya veya resmî yayınevi edisyonuna başvurunuz.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SEKME: PODCAST -->
+    <section id="panel-podcast" class="tab-panel" role="tabpanel">
       <div class="module-header">
         <div class="icon-badge">♫</div>
         <div>
@@ -803,88 +967,61 @@ permalink: /podcast.html
         </div>
 
         <div class="controls-row">
-          <button id="speed-btn" class="ctrl-btn" type="button" title="Oynatma Hızı">1.0x</button>
-          <button id="rewind-btn" class="ctrl-btn" type="button" title="10 Saniye Geri">↺ 10s</button>
-          <button id="play-pause-btn" class="play-pause-btn" type="button" title="Oynat / Duraklat">▶</button>
-          <button id="forward-btn" class="ctrl-btn" type="button" title="10 Saniye İleri">10s ↻</button>
+          <button id="speed-btn" class="ctrl-btn" type="button">1.0x</button>
+          <button id="rewind-btn" class="ctrl-btn" type="button">↺ 10s</button>
+          <button id="play-pause-btn" class="play-pause-btn" type="button">▶</button>
+          <button id="forward-btn" class="ctrl-btn" type="button">10s ↻</button>
         </div>
       </div>
 
       <div class="notes-section">
-        <div class="section-title">
-          <span>Ders Notları & Rehber</span>
-        </div>
-
+        <div class="section-title">Ders Notları & Rehber</div>
         <div class="notes-content">
           <p>
             Bu podcast serimizde profesyonel çevirmenlerin ve yerelleştirme uzmanlarının temel araçlarından biri olan <strong>Subtitle Edit</strong> yazılımının kurulumunu, arayüz dinamiklerini ve altyazı senkronizasyon mantığını ele alıyoruz.
           </p>
-
           <ol class="step-list">
-            <li>
-              <strong>Yazılım Temini:</strong> Subtitle Edit tamamen ücretsiz ve açık kaynaklıdır. Resmî web sitesi üzerinden işletim sisteminize uygun sürümü (Windows, Linux, macOS) indirip güncel tutabilirsiniz.
-            </li>
-            <li>
-              <strong>Medya & Codec Hazırlığı:</strong> Altyazı çalışırken video önizlemesinde ses dalgası (waveform) ve senkron hataları yaşamamak için bilgisayarınızda VLC Media Player'ın ve güncel video codec paketlerinin yüklü olduğundan emin olunuz.
-            </li>
-            <li>
-              <strong>Kaynak Metinler:</strong> Pratik yapmak için internetteki güvenilir açık arşivlerden altyazı kaynaklarını araştırabilir ve çalışmaları doğrudan <code>.srt</code> uzantısı ile içe/dışa aktarabilirsiniz.
-            </li>
+            <li><strong>Yazılım Temini:</strong> Subtitle Edit tamamen ücretsiz ve açık kaynaklıdır. Resmî web sitesi üzerinden işletim sisteminize uygun sürümü indirip güncel tutabilirsiniz.</li>
+            <li><strong>Medya & Codec Hazırlığı:</strong> Ses dalgası (waveform) ve senkron hataları yaşamamak için VLC Media Player'ın yüklü olduğundan emin olunuz.</li>
+            <li><strong>Kaynak Metinler:</strong> Pratik yapmak için açık arşivlerden altyazı kaynaklarını araştırabilir ve çalışmaları <code>.srt</code> uzantısı ile aktarabilirsiniz.</li>
           </ol>
 
           <div class="notice-box">
             <strong>Etik Kullanım ve Lisans Hatırlatması:</strong><br>
-            Sektör standardı bilgisayar destekli çeviri (CAT) araçlarından biri olan <strong>SDL Trados Studio</strong> eğitimleri için yazılımı resmî lisansıyla veya deneme sürümüyle temin ediniz. Etik ve yasal açıdan korsan/private illegal yazılım kullanmaktan kaçınınız.
+            <strong>SDL Trados Studio</strong> eğitimleri için yazılımı resmî lisansıyla veya deneme sürümüyle temin ediniz. Etik ve yasal açıdan korsan yazılım kullanmaktan kaçınınız.
           </div>
-
-          <p>
-            Yakın zamanda yayınlanacak kapsamlı <strong>SDL Trados Studio Eğitimi</strong> serisi için portalı takipte kalabilirsiniz.
-          </p>
         </div>
 
         <div class="links-box">
-          <span class="links-box-title">Faydalı Bağlantılar & Kurulum Kaynakları:</span>
+          <strong style="font-size: 13px; color: var(--green);">Faydalı Bağlantılar & Kurulum Kaynakları:</strong>
           <ul>
-            <li>
-              <strong>Subtitle Edit:</strong>
-              <a href="https://www.nikse.dk/subtitleedit" target="_blank" rel="noopener noreferrer">Resmî İndirme Sayfası (nikse.dk)</a>
-            </li>
-            <li>
-              <strong>VLC Media Player:</strong>
-              <a href="https://www.videolan.org/vlc/" target="_blank" rel="noopener noreferrer">VideoLAN Resmî İndirme</a>
-            </li>
-            <li>
-              <strong>Kaynak Altyazı Arşivi:</strong>
-              <a href="https://www.opensubtitles.com" target="_blank" rel="noopener noreferrer">OpenSubtitles (.srt metinleri)</a>
-            </li>
-            <li>
-              <strong>SDL Trados Studio:</strong>
-              <a href="https://www.trados.com/product/studio/trial-studio-professional/" target="_blank" rel="noopener noreferrer">Resmî 30 Günlük Deneme Sürümü</a>
-            </li>
+            <li><strong>Subtitle Edit:</strong> <a href="https://www.nikse.dk/subtitleedit" target="_blank" rel="noopener noreferrer">Resmî İndirme Sayfası (nikse.dk)</a></li>
+            <li><strong>VLC Media Player:</strong> <a href="https://www.videolan.org/vlc/" target="_blank" rel="noopener noreferrer">VideoLAN Resmî İndirme</a></li>
+            <li><strong>Kaynak Altyazı Arşivi:</strong> <a href="https://www.opensubtitles.com" target="_blank" rel="noopener noreferrer">OpenSubtitles (.srt metinleri)</a></li>
+            <li><strong>SDL Trados Studio:</strong> <a href="https://www.trados.com/product/studio/trial-studio-professional/" target="_blank" rel="noopener noreferrer">Resmî 30 Günlük Deneme Sürümü</a></li>
           </ul>
         </div>
 
         <div class="signature">
           <span>İyi çalışmalar ve verimli dinlemeler dilerim.</span>
-          <span class="signature-badge">E.A.</span>
+          <strong style="color: var(--green);">E.A.</strong>
         </div>
       </div>
     </section>
 
-    <!-- 2. SEKME: İNGİLİZCE SEVİYE BELİRLEME TESTİ -->
+    <!-- 3. SEKME: SEVİYE BELİRLEME TESTİ + YANLIŞLAR -->
     <section id="panel-test" class="tab-panel" role="tabpanel">
       <div class="module-header">
         <div class="icon-badge">📊</div>
         <div>
           <h2>CEFR İngilizce Seviye Belirleme Testi</h2>
-          <p>A1 – C1 Kademeli Akademik Tanı Sınavı</p>
+          <p>A1 – C1 Kademeli Akademik Tanı Sınavı ve Hata Analizi</p>
         </div>
       </div>
 
-      <!-- Giriş & Bilgi Kartı -->
       <div id="test-intro-card" class="test-intro-card">
         <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #374151;">
-          Bu tanı testi Avrupa Dilleri Ortak Çerçeve Programı (<strong>CEFR A1–C1</strong>) ölçütlerine göre hazırlanmıştır. Sorular temel yapıdan ileri düzey akademik metin analizine doğru kademeli olarak zorlaşır ve barajlı ağırlık algoritmasıyla sunucu üzerinde değerlendirilir.
+          Bu tanı testi Avrupa Dilleri Ortak Çerçeve Programı (<strong>CEFR A1–C1</strong>) ölçütlerine göre hazırlanmıştır. Sınav sonunda hem dil becerisi dağılımınızı hem de <strong>yanlış veya boş bıraktığınız soruların doğru çözümlerini</strong> ayrıntılı olarak görebilirsiniz.
         </p>
 
         <div class="spec-grid">
@@ -897,8 +1034,8 @@ permalink: /podcast.html
             <span>Grammar, Academic Collocations ve Reading Discourse</span>
           </div>
           <div class="spec-item">
-            <strong>Barajlı Puanlama</strong>
-            <span>Şans faktörünü eleyen ağırlıklı CEFR hesaplaması</span>
+            <strong>Yanlış Soru Karnesi</strong>
+            <span>Sınav bitiminde hatalı şıkları doğru yanıtla karşılaştırma</span>
           </div>
         </div>
 
@@ -908,7 +1045,6 @@ permalink: /podcast.html
         <p id="test-error-msg" class="status-msg" data-state="error" style="display: none; text-align: left; margin: 14px 0 0;"></p>
       </div>
 
-      <!-- Aktif Sınav Alanı -->
       <div id="quiz-runner" class="quiz-runner">
         <div class="quiz-topbar">
           <span id="question-counter">Soru 1 / 25</span>
@@ -925,28 +1061,26 @@ permalink: /podcast.html
         </div>
 
         <h3 id="question-stem" class="question-stem"></h3>
-
         <div id="options-list" class="options-list"></div>
 
         <div class="quiz-nav-row">
           <button type="button" id="prev-q-btn" class="ctrl-btn">← Önceki</button>
           <div style="display: flex; gap: 8px;">
             <button type="button" id="next-q-btn" class="ctrl-btn">Sonraki →</button>
-            <button type="button" id="submit-test-btn" class="primary-btn" style="padding: 10px 18px; display: none;">
+            <button type="button" id="submit-test-btn" class="primary-btn" style="display: none;">
               Testi Bitir & Değerlendir
             </button>
           </div>
         </div>
 
-        <div id="q-grid" class="q-grid" aria-label="Soru gezgini"></div>
+        <div id="q-grid" class="q-grid"></div>
       </div>
 
-      <!-- Sonuç Karnesi -->
       <div id="result-panel" class="result-panel">
         <div class="result-hero">
           <div id="res-cefr-badge" class="cefr-badge-large">B1</div>
           <div>
-            <h3 id="res-cefr-title">Seviyeniz: B1 · Intermediate</h3>
+            <h3 id="res-cefr-title">Seviyeniz: B1</h3>
             <p id="res-cefr-desc"></p>
           </div>
         </div>
@@ -959,7 +1093,6 @@ permalink: /podcast.html
             </div>
             <div class="skill-track"><div id="res-gram-bar" class="skill-fill" style="width: 0%;"></div></div>
           </div>
-
           <div>
             <div class="skill-row-label">
               <span>Kelime Bilgisi ve Eşdizimlilik (Lexis & Collocations)</span>
@@ -967,7 +1100,6 @@ permalink: /podcast.html
             </div>
             <div class="skill-track"><div id="res-lex-bar" class="skill-fill" style="width: 0%;"></div></div>
           </div>
-
           <div>
             <div class="skill-row-label">
               <span>Söylem ve Okuduğunu Anlama (Discourse & Reading)</span>
@@ -978,7 +1110,7 @@ permalink: /podcast.html
         </div>
 
         <div style="font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 8px;">
-          KADEMELERE GÖRE DOĞRU DAĞILIMI (HER KADEMEDE 5 SORU):
+          KADEMELERE GÖRE DOĞRU DAĞILIMI:
         </div>
         <div id="res-bands" class="band-pills"></div>
 
@@ -986,28 +1118,70 @@ permalink: /podcast.html
           <span id="res-summary-meta" style="font-size: 13px; color: var(--muted);"></span>
           <button type="button" id="retake-btn" class="ctrl-btn">Testi Yeniden Çöz</button>
         </div>
+
+        <!-- YANLIŞ VE BOŞ BIRAKILAN SORULAR KUTUSU -->
+        <div id="mistakes-section" class="mistakes-section">
+          <h4 id="mistakes-title" class="mistakes-title">Yanlış ve Boş Bırakılan Sorular</h4>
+          <div id="mistakes-list"></div>
+        </div>
       </div>
 
-      <!-- Geçmiş Denemeler -->
       <div id="history-box" class="history-box" style="display: none;">
-        <div class="section-title" style="font-size: 14.5px; margin-bottom: 12px;">
-          Geçmiş Sınav Kayıtlarınız
-        </div>
+        <div class="section-title" style="font-size: 14.5px; margin-bottom: 12px;">Geçmiş Sınav Kayıtlarınız</div>
         <div id="history-list"></div>
       </div>
     </section>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
   <script>
     const PROJECT_URL = "https://kigjblhzauhyagrckkwj.supabase.co";
     const PUBLISHABLE_KEY = "sb_publishable_LsuTpgVDAANBu1VB0Qh69Q_ENRCJKy0";
+    const YOK_TEZ_URL = "https://tez.yok.gov.tr/UlusalTezMerkezi/";
+
+    document.getElementById("yok-tez-link").href = YOK_TEZ_URL;
+
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
 
     const sbClient = window.supabase
       ? window.supabase.createClient(PROJECT_URL, PUBLISHABLE_KEY)
       : null;
 
-    // Üst bar ve Podcast elemanları
+    let currentUserEmail = "Yetkili Okuyucu";
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && (key === "s" || key === "p" || key === "u")) {
+        e.preventDefault();
+      }
+      if (document.getElementById("reader-shell").classList.contains("open")) {
+        if ((e.ctrlKey || e.metaKey) && key === "c") {
+          e.preventDefault();
+        }
+      }
+    });
+
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        tabPanels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(btn.dataset.target).classList.add("active");
+      });
+    });
+
     const greeting = document.getElementById("user-greeting");
     const statusMsg = document.getElementById("status-msg");
     const customPlayer = document.getElementById("custom-player");
@@ -1021,24 +1195,6 @@ permalink: /podcast.html
     const forwardBtn = document.getElementById("forward-btn");
     const logoutBtn = document.getElementById("logout-btn");
 
-    // Sekme Geçişleri
-    const tabButtons = document.querySelectorAll(".tab-btn");
-    const tabPanels = document.querySelectorAll(".tab-panel");
-
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        tabButtons.forEach((b) => {
-          b.classList.remove("active");
-          b.setAttribute("aria-selected", "false");
-        });
-        tabPanels.forEach((p) => p.classList.remove("active"));
-
-        btn.classList.add("active");
-        btn.setAttribute("aria-selected", "true");
-        document.getElementById(btn.dataset.target).classList.add("active");
-      });
-    });
-
     function formatTime(seconds) {
       if (isNaN(seconds)) return "00:00";
       const m = Math.floor(seconds / 60);
@@ -1048,12 +1204,7 @@ permalink: /podcast.html
 
     async function initPortal() {
       try {
-        if (!sbClient) {
-          statusMsg.textContent = "Bağlantı kütüphanesi yüklenemedi.";
-          statusMsg.dataset.state = "error";
-          return;
-        }
-
+        if (!sbClient) return;
         const { data: { session }, error: sessionError } = await sbClient.auth.getSession();
 
         if (sessionError || !session) {
@@ -1061,27 +1212,23 @@ permalink: /podcast.html
           return;
         }
 
-        greeting.textContent = "Öğrenci: " + session.user.email;
+        currentUserEmail = session.user.email;
+        greeting.textContent = "Oturum: " + currentUserEmail;
 
-        // Geçmiş test sonuçlarını yükle
         loadAttemptHistory();
 
-        // Podcast imzalı URL üretimi (60 dakika)
         const { data, error } = await sbClient
           .storage
           .from("subtitle edit sunum")
           .createSignedUrl("sunum.mp3", 3600);
 
-        if (error) {
-          statusMsg.textContent = "Ses kaydı bulunamadı veya erişim izniniz yok.";
-          statusMsg.dataset.state = "error";
-          return;
-        }
-
-        if (data && data.signedUrl) {
+        if (!error && data && data.signedUrl) {
           audio.src = data.signedUrl;
           statusMsg.style.display = "none";
           customPlayer.style.display = "block";
+        } else {
+          statusMsg.textContent = "Ses kaydı bulunamadı veya erişim izniniz yok.";
+          statusMsg.dataset.state = "error";
         }
       } catch (err) {
         statusMsg.textContent = "Bağlantı hatası: " + err.message;
@@ -1094,47 +1241,25 @@ permalink: /podcast.html
       window.location.href = "{{ '/' | relative_url }}";
     });
 
-    // Podcast Oynatıcı Kontrolleri
     playPauseBtn.addEventListener("click", () => {
-      if (audio.paused) {
-        audio.play();
-        playPauseBtn.textContent = "❚❚";
-      } else {
-        audio.pause();
-        playPauseBtn.textContent = "▶";
-      }
+      if (audio.paused) { audio.play(); playPauseBtn.textContent = "❚❚"; }
+      else { audio.pause(); playPauseBtn.textContent = "▶"; }
     });
-
     audio.addEventListener("loadedmetadata", () => {
       seekSlider.max = Math.floor(audio.duration);
       totalDurationEl.textContent = formatTime(audio.duration);
     });
-
     audio.addEventListener("timeupdate", () => {
       seekSlider.value = Math.floor(audio.currentTime);
       currentTimeEl.textContent = formatTime(audio.currentTime);
     });
-
-    audio.addEventListener("ended", () => {
-      playPauseBtn.textContent = "▶";
-      seekSlider.value = 0;
-    });
-
-    seekSlider.addEventListener("input", () => {
-      audio.currentTime = seekSlider.value;
-    });
-
-    rewindBtn.addEventListener("click", () => {
-      audio.currentTime = Math.max(0, audio.currentTime - 10);
-    });
-
-    forwardBtn.addEventListener("click", () => {
-      audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
-    });
+    audio.addEventListener("ended", () => { playPauseBtn.textContent = "▶"; seekSlider.value = 0; });
+    seekSlider.addEventListener("input", () => { audio.currentTime = seekSlider.value; });
+    rewindBtn.addEventListener("click", () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
+    forwardBtn.addEventListener("click", () => { audio.currentTime = Math.min(audio.duration, audio.currentTime + 10); });
 
     const speeds = [1.0, 1.25, 1.5, 2.0];
     let currentSpeedIndex = 0;
-
     speedBtn.addEventListener("click", () => {
       currentSpeedIndex = (currentSpeedIndex + 1) % speeds.length;
       const speed = speeds[currentSpeedIndex];
@@ -1142,9 +1267,114 @@ permalink: /podcast.html
       speedBtn.textContent = `${speed.toFixed(speed === 1 ? 1 : 2)}x`;
     });
 
-    // ==========================================
-    // SEVİYE BELİRLEME TESTİ MOTORU
-    // ==========================================
+    // PDF OKUYUCU
+    const readerShell = document.getElementById("reader-shell");
+    const readerDocTitle = document.getElementById("reader-doc-title");
+    const readerDocSub = document.getElementById("reader-doc-sub");
+    const readerStatus = document.getElementById("reader-status");
+    const canvasWrapper = document.getElementById("canvas-wrapper");
+    const pdfCanvas = document.getElementById("pdf-canvas");
+    const pdfCtx = pdfCanvas.getContext("2d");
+    const pdfPrevBtn = document.getElementById("pdf-prev");
+    const pdfNextBtn = document.getElementById("pdf-next");
+    const pdfCloseBtn = document.getElementById("pdf-close");
+    const pdfPageInfo = document.getElementById("pdf-page-info");
+    const demoLimitBanner = document.getElementById("demo-limit-banner");
+
+    let activePdf = null;
+    let currentPage = 1;
+    let allowedPages = 1;
+    let isDemoLimited = false;
+
+    document.querySelectorAll(".open-reader-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const bucket = btn.dataset.bucket;
+        const file = btn.dataset.file;
+        const title = btn.dataset.title;
+        const maxLimit = parseInt(btn.dataset.maxPages || "0", 10);
+
+        readerShell.classList.add("open");
+        readerDocTitle.textContent = title;
+        readerDocSub.textContent = maxLimit > 0
+          ? `Archive.org Önizleme Modu · Maksimum ${maxLimit} Sayfa · Kopyalanamaz`
+          : "Salt-Okunur Korumalı Mod · Metin Kopyalama ve İndirme Kapalı";
+
+        canvasWrapper.style.display = "none";
+        demoLimitBanner.style.display = "none";
+        readerStatus.style.display = "block";
+        readerStatus.textContent = "Güvenli belge imzalanıyor ve çiziliyor…";
+        readerShell.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        try {
+          const { data, error } = await sbClient
+            .storage
+            .from(bucket)
+            .createSignedUrl(file, 900);
+
+          if (error || !data || !data.signedUrl) {
+            throw new Error("Belge henüz Supabase '" + bucket + "' klasörüne yüklenmemiş veya erişim izni yok.");
+          }
+
+          const loadingTask = window.pdfjsLib.getDocument(data.signedUrl);
+          activePdf = await loadingTask.promise;
+
+          if (maxLimit > 0 && activePdf.numPages > maxLimit) {
+            allowedPages = maxLimit;
+            isDemoLimited = true;
+          } else {
+            allowedPages = activePdf.numPages;
+            isDemoLimited = maxLimit > 0;
+          }
+
+          currentPage = 1;
+          await renderProtectedPage(currentPage);
+        } catch (err) {
+          readerStatus.textContent = "Belge açılamadı: " + err.message;
+        }
+      });
+    });
+
+    async function renderProtectedPage(pageNum) {
+      if (!activePdf) return;
+      readerStatus.style.display = "block";
+      readerStatus.textContent = `Sayfa ${pageNum} hazırlanıyor…`;
+
+      const page = await activePdf.getPage(pageNum);
+      const viewport = page.getViewport({ scale: 1.45 });
+
+      pdfCanvas.width = viewport.width;
+      pdfCanvas.height = viewport.height;
+
+      await page.render({ canvasContext: pdfCtx, viewport: viewport }).promise;
+
+      pdfCtx.save();
+      pdfCtx.translate(pdfCanvas.width / 2, pdfCanvas.height / 2);
+      pdfCtx.rotate(-Math.PI / 6);
+      pdfCtx.font = "600 20px system-ui, sans-serif";
+      pdfCtx.fillStyle = "rgba(33, 89, 67, 0.08)";
+      pdfCtx.textAlign = "center";
+      pdfCtx.fillText(`SALT-OKUNUR ÖNİZLEME · ${currentUserEmail}`, 0, 0);
+      pdfCtx.restore();
+
+      readerStatus.style.display = "none";
+      canvasWrapper.style.display = "block";
+
+      pdfPageInfo.textContent = `${pageNum} / ${allowedPages}`;
+      pdfPrevBtn.disabled = pageNum <= 1;
+      pdfNextBtn.disabled = pageNum >= allowedPages;
+
+      demoLimitBanner.style.display = (isDemoLimited && pageNum === allowedPages) ? "block" : "none";
+    }
+
+    pdfPrevBtn.addEventListener("click", () => { if (currentPage > 1) { currentPage--; renderProtectedPage(currentPage); } });
+    pdfNextBtn.addEventListener("click", () => { if (currentPage < allowedPages) { currentPage++; renderProtectedPage(currentPage); } });
+    pdfCloseBtn.addEventListener("click", () => {
+      readerShell.classList.remove("open");
+      activePdf = null;
+      pdfCtx.clearRect(0, 0, pdfCanvas.width, pdfCanvas.height);
+    });
+
+    // SEVİYE TESTİ + YANLIŞLAR (v2)
     const startTestBtn = document.getElementById("start-test-btn");
     const testIntroCard = document.getElementById("test-intro-card");
     const testErrorMsg = document.getElementById("test-error-msg");
@@ -1162,6 +1392,9 @@ permalink: /podcast.html
     const qGrid = document.getElementById("q-grid");
     const resultPanel = document.getElementById("result-panel");
     const retakeBtn = document.getElementById("retake-btn");
+    const mistakesSection = document.getElementById("mistakes-section");
+    const mistakesTitle = document.getElementById("mistakes-title");
+    const mistakesList = document.getElementById("mistakes-list");
     const historyBox = document.getElementById("history-box");
     const historyList = document.getElementById("history-list");
 
@@ -1176,34 +1409,14 @@ permalink: /podcast.html
     };
 
     const CEFR_DESCRIPTIONS = {
-      A1: {
-        title: "Seviyeniz: A1 · Beginner (Başlangıç)",
-        desc: "Günlük temel ifadeleri ve basit cümle yapılarını tanıyabiliyorsunuz. Önceliğiniz temel zamanları (Present Simple / Continuous / Past) ve çekirdek kelime dağarcığını sağlamlaştırmak olmalı."
-      },
-      A2: {
-        title: "Seviyeniz: A2 · Elementary (Temel)",
-        desc: "Günlük iletişim kalıplarına ve temel geçmiş/gelecek zaman bağlantılarına hâkimsiniz. Bağlaçlar, phrasal verb yapıları ve B1 geçiş grameri (Present Perfect / Conditionals) üzerine odaklanabilirsiniz."
-      },
-      B1: {
-        title: "Seviyeniz: B1 · Intermediate (Orta)",
-        desc: "Bağımsız kullanıcı düzeyindesiniz; kısa metinlerin ana fikrini ve standart gramer yapılarını kavrayabiliyorsunuz. Akademik eşdizimlilik (collocations) ve karmaşık yan cümleciklerle B2 düzeyine çıkabilirsiniz."
-      },
-      B2: {
-        title: "Seviyeniz: B2 · Upper-Intermediate (Orta-Üstü)",
-        desc: "Soyut metinleri, dolaylı anlatımları ve akademik bağlaçları yüksek doğrulukla çözümleyebiliyorsunuz. İleri düzey devrik yapılar (inversion) ve nüanslı akademik kelime seçimiyle C1 yetkinliğine ulaşabilirsiniz."
-      },
-      C1: {
-        title: "Seviyeniz: C1 · Advanced (İleri / Akademik)",
-        desc: "Üst düzey dilbilgisel yapılara, akademik söylem analizine ve örtük anlam çıkarımlarına güçlü biçimde hâkimsiniz. Akademik okuma, çeviri ve ileri düzey yazma çalışmalarını doğrudan yürütebilirsiniz."
-      }
+      A1: { title: "Seviyeniz: A1 · Beginner (Başlangıç)", desc: "Günlük temel ifadeleri ve basit cümle yapılarını tanıyabiliyorsunuz. Temel zamanlar ve çekirdek kelime dağarcığına odaklanabilirsiniz." },
+      A2: { title: "Seviyeniz: A2 · Elementary (Temel)", desc: "Günlük iletişim kalıplarına ve temel geçmiş/gelecek zaman bağlantılarına hâkimsiniz. Bağlaçlar ve B1 geçiş gramerine odaklanabilirsiniz." },
+      B1: { title: "Seviyeniz: B1 · Intermediate (Orta)", desc: "Bağımsız kullanıcı düzeyindesiniz; standart gramer yapılarını ve metin ana fikrini kavrayabiliyorsunuz." },
+      B2: { title: "Seviyeniz: B2 · Upper-Intermediate (Orta-Üstü)", desc: "Soyut metinleri, dolaylı anlatımları ve akademik bağlaçları yüksek doğrulukla çözümleyebiliyorsunuz." },
+      C1: { title: "Seviyeniz: C1 · Advanced (İleri / Akademik)", desc: "Üst düzey dilbilgisel yapılara, akademik söylem analizine ve örtük anlam çıkarımlarına güçlü biçimde hâkimsiniz." }
     };
 
     startTestBtn.addEventListener("click", async () => {
-      if (!audio.paused) {
-        audio.pause();
-        playPauseBtn.textContent = "▶";
-      }
-
       startTestBtn.disabled = true;
       startTestBtn.textContent = "Sorular yükleniyor…";
       testErrorMsg.style.display = "none";
@@ -1211,10 +1424,6 @@ permalink: /podcast.html
       try {
         const { data, error } = await sbClient.rpc("get_placement_questions");
         if (error) throw error;
-        if (!data || data.length === 0) {
-          throw new Error("Soru havuzu boş görünüyor.");
-        }
-
         questions = data;
         currentIndex = 0;
         userAnswers = {};
@@ -1224,7 +1433,7 @@ permalink: /podcast.html
         quizRunner.style.display = "block";
         renderQuestion();
       } catch (err) {
-        testErrorMsg.textContent = "Sınav başlatılamadı. Lütfen Supabase SQL kurulumunun yapıldığından emin olun. (" + err.message + ")";
+        testErrorMsg.textContent = "Sınav başlatılamadı: " + err.message;
         testErrorMsg.style.display = "block";
       } finally {
         startTestBtn.disabled = false;
@@ -1258,25 +1467,21 @@ permalink: /podcast.html
 
         const badge = document.createElement("span");
         badge.className = "option-letter";
-        badge.textContent = letters[idx] || String(idx + 1);
+        badge.textContent = letters[idx];
 
         const txt = document.createElement("span");
         txt.textContent = optText;
 
         btn.appendChild(badge);
         btn.appendChild(txt);
-
         btn.addEventListener("click", () => {
           userAnswers[q.id] = idx;
           renderQuestion();
         });
-
         optionsList.appendChild(btn);
       });
 
       prevQBtn.disabled = currentIndex === 0;
-      prevQBtn.style.opacity = currentIndex === 0 ? "0.45" : "1";
-
       if (currentIndex === total - 1) {
         nextQBtn.style.display = "none";
         submitTestBtn.style.display = "inline-flex";
@@ -1284,7 +1489,6 @@ permalink: /podcast.html
         nextQBtn.style.display = "inline-flex";
         submitTestBtn.style.display = "none";
       }
-
       renderQuestionGrid();
     }
 
@@ -1297,42 +1501,26 @@ permalink: /podcast.html
         if (userAnswers[q.id] !== undefined) dot.classList.add("answered");
         if (idx === currentIndex) dot.classList.add("current");
         dot.textContent = idx + 1;
-        dot.addEventListener("click", () => {
-          currentIndex = idx;
-          renderQuestion();
-        });
+        dot.addEventListener("click", () => { currentIndex = idx; renderQuestion(); });
         qGrid.appendChild(dot);
       });
     }
 
-    prevQBtn.addEventListener("click", () => {
-      if (currentIndex > 0) {
-        currentIndex--;
-        renderQuestion();
-      }
-    });
-
-    nextQBtn.addEventListener("click", () => {
-      if (currentIndex < questions.length - 1) {
-        currentIndex++;
-        renderQuestion();
-      }
-    });
+    prevQBtn.addEventListener("click", () => { if (currentIndex > 0) { currentIndex--; renderQuestion(); } });
+    nextQBtn.addEventListener("click", () => { if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(); } });
 
     submitTestBtn.addEventListener("click", async () => {
       const answeredCount = Object.keys(userAnswers).length;
       if (answeredCount < questions.length) {
-        const confirmEmpty = window.confirm(
-          `${questions.length - answeredCount} soruyu boş bıraktınız. Yine de testi bitirip değerlendirmek istiyor musunuz?`
-        );
-        if (!confirmEmpty) return;
+        if (!window.confirm(`${questions.length - answeredCount} soruyu boş bıraktınız. Yine de bitirmek istiyor musunuz?`)) return;
       }
 
       submitTestBtn.disabled = true;
       submitTestBtn.textContent = "Değerlendiriliyor…";
 
       try {
-        const { data, error } = await sbClient.rpc("submit_placement_test", {
+        // YENİ _v2 FONKSİYONUNU ÇAĞIRIR (Önbellek sorununu sıfırlar)
+        const { data, error } = await sbClient.rpc("submit_placement_test_v2", {
           p_answers: userAnswers
         });
         if (error) throw error;
@@ -1340,14 +1528,66 @@ permalink: /podcast.html
         showResult(data);
         loadAttemptHistory();
       } catch (err) {
-        window.alert("Değerlendirme sırasında hata oluştu: " + err.message);
+        window.alert("Değerlendirme hatası (SQL v2 kodunu çalıştırdığınızdan emin olun): " + err.message);
       } finally {
         submitTestBtn.disabled = false;
         submitTestBtn.textContent = "Testi Bitir & Değerlendir";
       }
     });
 
+    function renderMistakesBox(mistakes) {
+      mistakesList.innerHTML = "";
+
+      if (!Array.isArray(mistakes)) {
+        mistakesSection.classList.remove("all-correct");
+        mistakesTitle.textContent = "Yanlış listesi bu eski kayıtta bulunmuyor (Yeni test çözerek görebilirsiniz).";
+        return;
+      }
+
+      if (mistakes.length === 0) {
+        mistakesSection.classList.add("all-correct");
+        mistakesTitle.textContent = "🎉 Tebrikler! Hiç yanlışınız veya boş sorunuz yok (25 / 25 Doğru).";
+        return;
+      }
+
+      mistakesSection.classList.remove("all-correct");
+      mistakesTitle.textContent = `❌ Yanlış ve Boş Bırakılan Sorular (${mistakes.length} Soru)`;
+
+      mistakes.forEach((m) => {
+        const card = document.createElement("div");
+        card.className = "mistake-card";
+
+        const top = document.createElement("div");
+        top.className = "mistake-top";
+        top.textContent = `Soru ${m.order_num} · Seviye: ${m.cefr_level} · ${SKILL_LABELS[m.skill_category] || ""}`;
+
+        const qText = document.createElement("p");
+        qText.className = "mistake-q";
+        qText.textContent = m.question_text;
+
+        const ansRow = document.createElement("div");
+        ansRow.className = "mistake-ans-row";
+
+        const wrongDiv = document.createElement("div");
+        wrongDiv.className = "ans-wrong";
+        wrongDiv.textContent = "✗ Sizin Yanıtınız: " + m.selected_option;
+
+        const rightDiv = document.createElement("div");
+        rightDiv.className = "ans-right";
+        rightDiv.textContent = "✓ Doğru Yanıt: " + m.correct_option;
+
+        ansRow.appendChild(wrongDiv);
+        ansRow.appendChild(rightDiv);
+
+        card.appendChild(top);
+        card.appendChild(qText);
+        card.appendChild(ansRow);
+        mistakesList.appendChild(card);
+      });
+    }
+
     function showResult(res) {
+      testIntroCard.style.display = "none";
       quizRunner.style.display = "none";
       resultPanel.style.display = "block";
 
@@ -1358,10 +1598,8 @@ permalink: /podcast.html
 
       document.getElementById("res-gram-pct").textContent = res.grammar_pct + "%";
       document.getElementById("res-gram-bar").style.width = res.grammar_pct + "%";
-
       document.getElementById("res-lex-pct").textContent = res.lexis_pct + "%";
       document.getElementById("res-lex-bar").style.width = res.lexis_pct + "%";
-
       document.getElementById("res-disc-pct").textContent = res.discourse_pct + "%";
       document.getElementById("res-disc-bar").style.width = res.discourse_pct + "%";
 
@@ -1377,6 +1615,9 @@ permalink: /podcast.html
 
       document.getElementById("res-summary-meta").textContent =
         `Toplam Doğru: ${res.raw_correct} / ${res.total_questions} · Ağırlıklı Puan: %${res.weighted_pct}`;
+
+      renderMistakesBox(res.mistakes);
+      mistakesSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     retakeBtn.addEventListener("click", () => {
@@ -1391,7 +1632,7 @@ permalink: /podcast.html
       try {
         const { data, error } = await sbClient
           .from("placement_attempts")
-          .select("cefr_level, weighted_pct, raw_correct, total_questions, created_at")
+          .select("cefr_level, weighted_pct, raw_correct, total_questions, grammar_pct, lexis_pct, discourse_pct, band_breakdown, mistakes, created_at")
           .order("created_at", { ascending: false })
           .limit(5);
 
@@ -1403,25 +1644,44 @@ permalink: /podcast.html
         historyList.innerHTML = "";
         data.forEach((item) => {
           const dateStr = new Date(item.created_at).toLocaleDateString("tr-TR", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit"
+            day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
           });
-
           const row = document.createElement("div");
           row.className = "history-item";
-          row.innerHTML = `
-            <div>
-              <span class="history-cefr">${item.cefr_level}</span>
-              <span>${item.raw_correct}/${item.total_questions} Doğru (Ağırlıklı %${item.weighted_pct})</span>
-            </div>
-            <span style="color: var(--muted); font-size: 12px;">${dateStr}</span>
+
+          const left = document.createElement("div");
+          left.innerHTML = `
+            <span class="history-cefr">${item.cefr_level}</span>
+            <span>${item.raw_correct}/${item.total_questions} Doğru (Ağırlıklı %${item.weighted_pct})</span>
           `;
+
+          const right = document.createElement("div");
+          right.style.display = "flex";
+          right.style.alignItems = "center";
+          right.style.gap = "10px";
+
+          const dateSpan = document.createElement("span");
+          dateSpan.style.color = "var(--muted)";
+          dateSpan.style.fontSize = "12px";
+          dateSpan.textContent = dateStr;
+
+          const inspectBtn = document.createElement("button");
+          inspectBtn.type = "button";
+          inspectBtn.className = "ctrl-btn";
+          inspectBtn.style.padding = "5px 10px";
+          inspectBtn.style.fontSize = "12px";
+          inspectBtn.textContent = "Yanlışları Gör";
+          inspectBtn.addEventListener("click", () => {
+            showResult(item);
+          });
+
+          right.appendChild(dateSpan);
+          right.appendChild(inspectBtn);
+
+          row.appendChild(left);
+          row.appendChild(right);
           historyList.appendChild(row);
         });
-
         historyBox.style.display = "block";
       } catch (_) {
         historyBox.style.display = "none";
