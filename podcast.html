@@ -8,7 +8,7 @@ permalink: /podcast.html
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Akademik Portal · Eserler, Atölye & Seviye Tespit Merkezi</title>
+  <title>Akademik Portal · Seçki, Atölye & Seviye Tespit Merkezi</title>
 
   <style>
     :root {
@@ -327,7 +327,7 @@ permalink: /podcast.html
       color: var(--muted);
     }
 
-    /* AKADEMİK ESERLER & KOPYALANAMAZ KİTAP OKUYUCU */
+    /* EDEBİ YAZILAR & KİTAP OKUYUCU */
     .works-grid { display: grid; gap: 16px; }
 
     .work-card {
@@ -359,7 +359,7 @@ permalink: /podcast.html
       color: var(--green);
     }
 
-    .work-tag.protected { background: #fef3c7; color: #92400e; }
+    .work-tag.diary { background: #fef3c7; color: #92400e; }
     .work-tag.poetry { background: #fce7f3; color: #9d174d; }
     .work-tag.demo { background: #e0e7ff; color: #3730a3; }
 
@@ -622,14 +622,14 @@ permalink: /podcast.html
     </div>
 
     <div class="portal-hero">
-      <span class="portal-badge">Özel Akademik Erişim Portalı · v3</span>
-      <h1>Eserler, Atölye Kayıtları & Seviye Tespit Merkezi</h1>
-      <p>Yetkilendirilmiş oturumunuz üzerinden telif korumalı metinlere, sesli eğitimlere ve tanı sınavına erişebilirsiniz.</p>
+      <span class="portal-badge">Özel Okuma & Eğitim Portalı</span>
+      <h1>Yazılar, Atölye Kayıtları & Seviye Tespit Merkezi</h1>
+      <p>Üyelere özel okuma seçkisine, sesli eğitim kayıtlarına ve seviye belirleme sınavına buradan ulaşabilirsiniz.</p>
     </div>
 
     <div class="tab-bar" role="tablist">
       <button type="button" class="tab-btn active" data-target="panel-works" role="tab" aria-selected="true">
-        📚 Akademik & Edebi Eserler
+        📚 Yazılar & Kitap Önizleme
       </button>
       <button type="button" class="tab-btn" data-target="panel-podcast" role="tab" aria-selected="false">
         🎧 Podcast & Altyazı Eğitimi
@@ -639,81 +639,63 @@ permalink: /podcast.html
       </button>
     </div>
 
-    <!-- 1. SEKME: ESERLER & KOPYALANAMAZ OKUYUCU -->
+    <!-- 1. SEKME: ÖZGÜN YAZILAR & KİTAP ÖNİZLEME -->
     <section id="panel-works" class="tab-panel active" role="tabpanel">
       <div class="module-header">
         <div class="icon-badge">📚</div>
         <div>
-          <h2>Akademik Çalışmalar, Saha Günlüğü & Özgün Eserler</h2>
-          <p>Üyelere özel kopyalama korumalı dijital okuma salonu</p>
+          <h2>Edebi Günlük, Şiir & Kitap Önizleme</h2>
+          <p>Üyelere ayrılmış özel okuma salonu</p>
         </div>
       </div>
 
       <div class="works-grid">
-        <!-- 1. YÜKSEK LİSANS TEZİ -->
+        <!-- 1. MARMARA PENITENTIARY GÜNLÜĞÜ -->
         <article class="work-card">
           <div class="work-meta-row">
-            <span class="work-tag">Yüksek Lisans Tezi · Açık Erişim (YÖK Tez)</span>
-            <span style="font-size: 12px; color: var(--muted);">2026 · İstanbul Beykent Üniversitesi</span>
-          </div>
-          <h3>Ecofeminism and Dystopia in <em>The Handmaid's Tale</em> and <em>Brave New World</em></h3>
-          <div class="work-author">Yazar: Enver Adalı · İngiliz Dili ve Edebiyatı Anabilim Dalı</div>
-          <p class="work-desc">
-            Margaret Atwood ve Aldous Huxley’nin distopik evrenlerini ekofeminist edebiyat eleştirisi çerçevesinde karşılaştırmalı olarak inceleyen yüksek lisans tez çalışması.
-          </p>
-          <div class="work-actions">
-            <a id="yok-tez-link" href="https://tez.yok.gov.tr/UlusalTezMerkezi/" target="_blank" rel="noopener noreferrer" class="primary-btn">
-              YÖK Ulusal Tez Merkezi'nden Görüntüle ↗
-            </a>
-          </div>
-        </article>
-
-        <!-- 2. MARMARA PENITENTIARY GÜNLÜĞÜ (SUPABASE KİLİTLİ + CANVAS KOPYA KORUMALI) -->
-        <article class="work-card">
-          <div class="work-meta-row">
-            <span class="work-tag protected">🔒 Üyelere Özel · Salt-Okunur Korumalı Metin</span>
-            <span style="font-size: 12px; color: var(--muted);">Eğitim Günlüğü & Saha Gözlemi</span>
+            <span class="work-tag diary">📖 Öğretmenlik Günlüğü · Üyelere Özel</span>
+            <span style="font-size: 12px; color: var(--muted);">Deneme & Gözlem</span>
           </div>
           <h3>Notes from Marmara Penitentiary: An English Teacher’s Diary</h3>
-          <div class="work-author">Yazar: Enver Adalı · Silivri Marmara Ceza İnfaz Kurumu İngilizce Öğretmenliği Notları</div>
+          <div class="work-author">Enver Adalı</div>
           <p class="work-desc">
-            <em>"All this happened, more or less..."</em> — Silivri'deki Marmara Ceza İnfaz Kurumu'nda yetişkin hükümlülere İngilizce öğretirken kaleme alınan edebi gözlem ve öğretmenlik günlüğü. Yalnızca üyelere özel kopyalanamaz sayfa modunda açılır.
+            <em>"All this happened, more or less..."</em> — Silivri'deki Marmara Ceza İnfaz Kurumu'nda yetişkin hükümlülere İngilizce öğretirken kaleme alınan gözlem ve öğretmenlik notları.
           </p>
           <div class="work-actions">
             <button type="button" class="primary-btn open-writing-btn" data-slug="marmara-diary">
-              📖 Günlüğü Korumalı Okuyucuda Aç
+              📖 Günlüğü Oku
             </button>
           </div>
         </article>
 
-        <!-- 3. CREATIVE WRITING: LOVE POEM (SUPABASE KİLİTLİ + CANVAS KOPYA KORUMALI) -->
+        <!-- 2. LOVE POEM -->
         <article class="work-card">
           <div class="work-meta-row">
-            <span class="work-tag poetry">✒️ Creative Writing · Üyelere Özel Şiir</span>
-            <span style="font-size: 12px; color: var(--muted);">Original English Lyric</span>
+            <span class="work-tag poetry">✒️ Şiir · Creative Writing</span>
+            <span style="font-size: 12px; color: var(--muted);">Original English Verse</span>
           </div>
-          <h3>Unrequited — Original English Poem</h3>
-          <div class="work-author">Şair: Enver Adalı · Özgün İngilizce Şiir Seçkisi</div>
+          <h3>Unrequited</h3>
+          <div class="work-author">Enver Adalı</div>
           <p class="work-desc">
-            Klasik lirik imgelem ve modern monolog öğelerini bir araya getiren özgün İngilizce şiir çalışması. Kaynak kodda yer almaz; yalnızca oturum açmış üyeler için filigranlı kitap sayfası görünümünde çizilir.
+            Klasik lirik imgelem ile içten bir seslenişi buluşturan İngilizce şiir.
           </p>
           <div class="work-actions">
             <button type="button" class="ctrl-btn open-writing-btn" data-slug="love-poem">
-              ✒️ Şiiri Korumalı Okuyucuda Aç
+              ✒️ Şiiri Oku
             </button>
           </div>
         </article>
 
-        <!-- 4. HOCA KİTAPLARI İÇİN ARCHIVE.ORG 10 SAYFA DEMO -->
+        <!-- 3. KİTAP ÖNİZLEME MODÜLÜ (10 SAYFA DEMO) -->
         <article class="work-card">
           <div class="work-meta-row">
-            <span class="work-tag demo">🏛️ Archive.org Modeli · 10 Sayfa Telifli Önizleme</span>
-            <span style="font-size: 12px; color: var(--muted);">Akademik Yayın Koleksiyonu</span>
+            <span class="work-tag demo">🏛️ Kitap Önizleme · İlk 10 Sayfa</span>
+            <span style="font-size: 12px; color: var(--muted);">Akademik Yayın Seçkisi</span>
           </div>
-          <h3>Akademik Kitap & Monografi Önizleme Modülü (10 Sayfa Demo)</h3>
-          <div class="work-author">Telif Korumalı Dijital İnceleme Nüshası</div>
+          <h3>Akademik Kitap & Yayın İnceleme Nüshası</h3>
+          <div class="work-author">Sınırlı Dijital Önizleme</div>
           <p class="work-desc">
-            Yazar ve yayınevi telif haklarını korumak amacıyla bu modüldeki kitaplar <em>Internet Archive</em> standartlarında yalnızca ilk <strong>10 sayfa</strong> ile sınırlandırılmış, indirme ve kopyalamaya kapatılmıştır.
+            Yazar ve yayınevi telif haklarına saygı çerçevesinde eserin yalnızca ilk <strong>10 sayfası</strong> okuma erişimine sunulmaktadır.
           </p>
           <div class="work-actions">
             <button
@@ -721,21 +703,21 @@ permalink: /podcast.html
               class="ctrl-btn open-pdf-btn"
               data-bucket="akademik-eserler"
               data-file="profesor-kitap-demo.pdf"
-              data-title="Akademik Yayın Önizlemesi (10 Sayfa Sınırlı Demo)"
+              data-title="Kitap İnceleme Nüshası (İlk 10 Sayfa)"
               data-max-pages="10"
             >
-              🔍 10 Sayfalık PDF Demosunu İncele
+              🔍 Önizlemeyi Aç (10 Sayfa)
             </button>
           </div>
         </article>
       </div>
 
-      <!-- KOPYA KORUMALI ORTAK OKUYUCU SAHNESİ (HEM METİN HEM PDF ÇİZER) -->
+      <!-- OKUMA EKRANI -->
       <div id="reader-shell" class="reader-shell" aria-live="polite">
         <div class="reader-toolbar">
           <div>
-            <span id="reader-doc-title" class="reader-doc-title">Belge Yükleniyor…</span>
-            <span id="reader-doc-sub" class="reader-doc-sub">Kopyalama ve indirme koruması aktif</span>
+            <span id="reader-doc-title" class="reader-doc-title">Metin Hazırlanıyor…</span>
+            <span id="reader-doc-sub" class="reader-doc-sub">Okuma Görünümü</span>
           </div>
           <div class="reader-controls">
             <button type="button" id="pdf-prev" class="reader-btn">◀ Önceki</button>
@@ -746,14 +728,14 @@ permalink: /podcast.html
         </div>
 
         <div class="reader-stage">
-          <div id="reader-status" class="reader-status">Güvenli sayfa çiziliyor…</div>
+          <div id="reader-status" class="reader-status">Sayfa açılıyor…</div>
           <div id="canvas-wrapper" class="canvas-wrapper" style="display: none;">
             <canvas id="pdf-canvas"></canvas>
-            <div class="canvas-shield" title="Bu eser telif korumalıdır, kopyalanamaz ve indirilemez."></div>
+            <div class="canvas-shield"></div>
           </div>
           <div id="demo-limit-banner" class="demo-limit-banner">
-            <strong>10 Sayfalık Önizleme Sınırına Ulaştınız</strong><br>
-            Telif hakları gereği bu eserin yalnızca ilk 10 sayfası dijital önizlemeye açıktır.
+            <strong>Önizleme Sınırına Ulaştınız (10 Sayfa)</strong><br>
+            Telif hakları gereği bu eserin yalnızca ilk 10 sayfası dijital incelemeye açıktır. Eserin tamamı için basılı yayınevi nüshasına başvurabilirsiniz.
           </div>
         </div>
       </div>
@@ -953,9 +935,6 @@ permalink: /podcast.html
   <script>
     const PROJECT_URL = "https://kigjblhzauhyagrckkwj.supabase.co";
     const PUBLISHABLE_KEY = "sb_publishable_LsuTpgVDAANBu1VB0Qh69Q_ENRCJKy0";
-    const YOK_TEZ_URL = "https://tez.yok.gov.tr/UlusalTezMerkezi/";
-
-    document.getElementById("yok-tez-link").href = YOK_TEZ_URL;
 
     if (window.pdfjsLib) {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -966,7 +945,7 @@ permalink: /podcast.html
       ? window.supabase.createClient(PROJECT_URL, PUBLISHABLE_KEY)
       : null;
 
-    let currentUserEmail = "Yetkili Üye";
+    let currentUserEmail = "";
 
     document.addEventListener("keydown", function (e) {
       const key = e.key.toLowerCase();
@@ -1027,7 +1006,7 @@ permalink: /podcast.html
         }
 
         currentUserEmail = session.user.email;
-        greeting.textContent = "Oturum: " + currentUserEmail;
+        greeting.textContent = currentUserEmail;
 
         loadAttemptHistory();
 
@@ -1082,7 +1061,7 @@ permalink: /podcast.html
     });
 
     // =====================================================
-    // KOPYALANAMAZ KİTAP SAYFASI (CANVAS METİN + PDF MOTORU)
+    // KİTAP SAYFASI GÖRÜNÜMÜ (METİN + 10 SAYFA PDF ÖNİZLEME)
     // =====================================================
     const readerShell = document.getElementById("reader-shell");
     const readerDocTitle = document.getElementById("reader-doc-title");
@@ -1097,7 +1076,7 @@ permalink: /podcast.html
     const pdfPageInfo = document.getElementById("pdf-page-info");
     const demoLimitBanner = document.getElementById("demo-limit-banner");
 
-    let readerMode = null; // "text" veya "pdf"
+    let readerMode = null;
     let activePdf = null;
     let textPages = [];
     let activeWritingMeta = { title: "", isPoem: false };
@@ -1105,19 +1084,7 @@ permalink: /podcast.html
     let allowedPages = 1;
     let isDemoLimited = false;
 
-    function drawWatermark() {
-      pdfCtx.save();
-      pdfCtx.translate(pdfCanvas.width / 2, pdfCanvas.height / 2);
-      pdfCtx.rotate(-Math.PI / 6);
-      pdfCtx.font = "600 19px system-ui, sans-serif";
-      pdfCtx.fillStyle = "rgba(33, 89, 67, 0.065)";
-      pdfCtx.textAlign = "center";
-      pdfCtx.fillText(`ÜYELERE ÖZEL SALT-OKUNUR · ${currentUserEmail}`, 0, 0);
-      pdfCtx.restore();
-    }
-
-    // Metni Kitap Sayfalarına Bölme (Canvas Pixel Çizimi - Asla Kopyalanamaz)
-    function paginateWritingToCanvas(title, bodyText, isPoem) {
+    function paginateWritingToCanvas(bodyText, isPoem) {
       const pageW = 680;
       const marginX = 64;
       const maxW = pageW - marginX * 2;
@@ -1165,11 +1132,9 @@ permalink: /podcast.html
       pdfCtx.save();
       pdfCtx.scale(dpr, dpr);
 
-      // Kitap Kağıdı Zemini
       pdfCtx.fillStyle = "#fcfbf7";
       pdfCtx.fillRect(0, 0, logicalW, logicalH);
 
-      // Üst İnce Başlık Çizgisi
       pdfCtx.strokeStyle = "#dce3dd";
       pdfCtx.lineWidth = 1;
       pdfCtx.beginPath();
@@ -1178,15 +1143,15 @@ permalink: /podcast.html
       pdfCtx.stroke();
 
       pdfCtx.fillStyle = "#6b7770";
-      pdfCtx.font = "600 11.5px system-ui, sans-serif";
-      pdfCtx.fillText(activeWritingMeta.title.toUpperCase(), 64, 48);
+      pdfCtx.font = "600 11.5px Georgia, serif";
+      pdfCtx.fillText("ENVER ADALI · ÖZEL OKUMA SEÇKİSİ", 64, 46);
 
       let startY = 104;
       if (pageNum === 1) {
         pdfCtx.fillStyle = "#192620";
-        pdfCtx.font = "bold 22px Georgia, serif";
-        pdfCtx.fillText(activeWritingMeta.title.slice(0, 48), 64, 104);
-        startY = 150;
+        pdfCtx.font = "bold 21px Georgia, serif";
+        pdfCtx.fillText(activeWritingMeta.title, 64, 104);
+        startY = 152;
       }
 
       pdfCtx.fillStyle = "#1f2d26";
@@ -1199,7 +1164,6 @@ permalink: /podcast.html
         pdfCtx.fillText(ln, 64, startY + idx * lineHeight);
       });
 
-      // Alt Sayfa Numarası
       pdfCtx.fillStyle = "#7b8780";
       pdfCtx.font = "12px Georgia, serif";
       pdfCtx.textAlign = "center";
@@ -1207,7 +1171,6 @@ permalink: /podcast.html
       pdfCtx.textAlign = "left";
 
       pdfCtx.restore();
-      drawWatermark();
 
       readerStatus.style.display = "none";
       canvasWrapper.style.display = "block";
@@ -1218,7 +1181,6 @@ permalink: /podcast.html
       pdfNextBtn.disabled = pageNum >= allowedPages;
     }
 
-    // 1) Üyelere Özel Metinleri (Günlük & Şiir) Supabase'den Çekip Çiz
     document.querySelectorAll(".open-writing-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const slug = btn.dataset.slug;
@@ -1230,36 +1192,39 @@ permalink: /podcast.html
         canvasWrapper.style.display = "none";
         demoLimitBanner.style.display = "none";
         readerStatus.style.display = "block";
-        readerStatus.textContent = "Üyelere özel metin güvenli sunucudan yükleniyor…";
+        readerStatus.textContent = "Sayfa hazırlanıyor…";
         readerShell.scrollIntoView({ behavior: "smooth", block: "start" });
 
         try {
           const { data, error } = await sbClient
             .from("portal_writings")
-            .select("title, subtitle, body")
+            .select("title, body")
             .eq("slug", slug)
             .single();
 
           if (error || !data) {
-            throw new Error("Metin bulunamadı. Lütfen Supabase SQL kodunu çalıştırdığınızdan emin olun.");
+            throw new Error("Metin şu anda yüklenemedi.");
           }
 
           const isPoem = slug === "love-poem";
-          activeWritingMeta = { title: data.title, isPoem: isPoem };
-          readerDocTitle.textContent = data.title;
-          readerDocSub.textContent = data.subtitle || "Salt-Okunur Korumalı Görünüm";
+          const cleanTitle = isPoem
+            ? "Unrequited"
+            : "Notes from Marmara Penitentiary";
 
-          textPages = paginateWritingToCanvas(data.title, data.body, isPoem);
+          activeWritingMeta = { title: cleanTitle, isPoem: isPoem };
+          readerDocTitle.textContent = cleanTitle;
+          readerDocSub.textContent = "Enver Adalı · Okuma Görünümü";
+
+          textPages = paginateWritingToCanvas(data.body, isPoem);
           allowedPages = textPages.length;
           currentPage = 1;
           renderTextCanvasPage(currentPage);
         } catch (err) {
-          readerStatus.textContent = "Açılış hatası: " + err.message;
+          readerStatus.textContent = err.message;
         }
       });
     });
 
-    // 2) Hoca Kitapları İçin 10 Sayfa Sınırlı PDF Okuyucu
     document.querySelectorAll(".open-pdf-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const bucket = btn.dataset.bucket;
@@ -1270,12 +1235,12 @@ permalink: /podcast.html
         readerMode = "pdf";
         readerShell.classList.add("open");
         readerDocTitle.textContent = title;
-        readerDocSub.textContent = `Archive.org Önizleme Modu · Maksimum ${maxLimit} Sayfa · Kopyalanamaz`;
+        readerDocSub.textContent = `İlk ${maxLimit} Sayfa Önizleme`;
 
         canvasWrapper.style.display = "none";
         demoLimitBanner.style.display = "none";
         readerStatus.style.display = "block";
-        readerStatus.textContent = "Güvenli PDF önizlemesi hazırlanıyor…";
+        readerStatus.textContent = "Kitap önizlemesi hazırlanıyor…";
         readerShell.scrollIntoView({ behavior: "smooth", block: "start" });
 
         try {
@@ -1285,7 +1250,7 @@ permalink: /podcast.html
             .createSignedUrl(file, 900);
 
           if (error || !data || !data.signedUrl) {
-            throw new Error(`Kitap demosunu görmek için Supabase Storage'da '${bucket}' klasörü açıp '${file}' dosyasını yükleyebilirsiniz.`);
+            throw new Error("Önizleme nüshası henüz yüklenmemiş.");
           }
 
           const loadingTask = window.pdfjsLib.getDocument(data.signedUrl);
@@ -1310,7 +1275,7 @@ permalink: /podcast.html
     async function renderPdfPage(pageNum) {
       if (!activePdf) return;
       readerStatus.style.display = "block";
-      readerStatus.textContent = `Sayfa ${pageNum} çiziliyor…`;
+      readerStatus.textContent = `Sayfa ${pageNum} açılıyor…`;
 
       const page = await activePdf.getPage(pageNum);
       const viewport = page.getViewport({ scale: 1.45 });
@@ -1320,7 +1285,6 @@ permalink: /podcast.html
       pdfCanvas.height = viewport.height;
 
       await page.render({ canvasContext: pdfCtx, viewport: viewport }).promise;
-      drawWatermark();
 
       readerStatus.style.display = "none";
       canvasWrapper.style.display = "block";
@@ -1352,7 +1316,7 @@ permalink: /podcast.html
     });
 
     // =====================================================
-    // İNGİLİZCE SEVİYE TESTİ + YANLIŞ SORULAR (_v2)
+    // İNGİLİZCE SEVİYE TESTİ + YANLIŞ SORULAR
     // =====================================================
     const startTestBtn = document.getElementById("start-test-btn");
     const testIntroCard = document.getElementById("test-intro-card");
@@ -1524,12 +1488,12 @@ permalink: /podcast.html
 
       if (mistakes.length === 0) {
         mistakesSection.classList.add("all-correct");
-        mistakesTitle.textContent = "🎉 Tebrikler! Hiç yanlışınız veya boş sorunuz yok (25 / 25 Doğru).";
+        mistakesTitle.textContent = "Tebrikler! Hiç yanlışınız veya boş sorunuz yok (25 / 25 Doğru).";
         return;
       }
 
       mistakesSection.classList.remove("all-correct");
-      mistakesTitle.textContent = `❌ Yanlış ve Boş Bırakılan Sorular (${mistakes.length} Soru)`;
+      mistakesTitle.textContent = `Yanlış ve Boş Bırakılan Sorular (${mistakes.length} Soru)`;
 
       mistakes.forEach((m) => {
         const card = document.createElement("div");
