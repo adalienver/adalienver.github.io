@@ -708,7 +708,7 @@ layout: none
           <p>Çeviribilim eğitimi, çevirmeni teknolojinin pasif izleyicisi değil; CAT ve altyazı yazılımlarına hükmeden profesyonel aktör kılar.</p>
         </div>
       </div>
-    </section>
+
 
     <!-- SUBTITLE EDIT & SDL TRADOS STUDIO SUNUMLARI -->
     <section class="section success" id="ceviribilim-atolye">
