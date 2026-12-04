@@ -678,13 +678,17 @@ layout: none
       </div>
     </header>
 
-    <!-- ÇEVİRİBİLİM, MÜTERCİM TERCÜMANLIK & YAPAY ZEKÂ PERSPEKTİFİ -->
-    <section class="section" id="ceviribilim-perspektif">
-      <span class="section-label">Disiplinler Arası Bakış & Mesleki Savunu</span>
-      <h2>Yapay Zekâ Çağında Mütercim Tercümanlık ve Çeviribilim Neden Daha Kritik?</h2>
-      <p>Büyük Dil Modelleri ve makine çevirisi araçları teknik hız kazandırmış olsa da, <strong>yapay zekâ çevirmenliği bitirmemiş; aksine nitelikli insan uzmanlığına duyulan ihtiyacı derinleştirmiştir.</strong> Çeviri, kelimeleri istatistiksel olasılıklarla yan yana dizmek değil; metnin tarihsel arka planını, ideolojik katmanlarını, kültürel göndermelerini ve bağlamsal ağırlığını yeniden inşa etme eylemidir.</p>
-      <p>Bu nedenle <strong>Mütercim Tercümanlık ve Çeviribilim bölümleri</strong>, yalnızca yabancı dil bilen bireyler değil; teknolojiyi eleştirel akılla yöneten, metne müdahale sınırını bilen ve kültürler arası iletişimin sorumluluğunu üstlenen uzmanlar yetiştirdiği için her zamankinden daha fazla önem kazanmaktadır.</p>
+<!-- ÇEVİRİBİLİM, MÜTERCİM TERCÜMANLIK & YAPAY ZEKÂ PERSPEKTİFİ -->
 
+<section class="section" id="ceviribilim-perspektif">
+  <span class="section-label">Dil, Teknoloji ve Uzmanlık</span>
+
+  <h2>Yapay Zekâ Döneminde Çevirmenlik ve Çeviribilim Neden Hâlâ Önemli?</h2>
+
+  <p>Yapay zekâ ve makine çevirisi araçları işi gerçekten hızlandırdı. Ama çeviriyi tamamen insanın elinden almadı. Hatta tam tersi oldu; <strong>iyi çeviri yapan insanlara duyulan ihtiyaç arttı</strong>. Çünkü çeviri, kelimeleri rastgele yan yana koymakla olmuyor. Metnin geçmişini, taşıdığı anlamları, kültürel göndermeleri ve bağlamı doğru şekilde yakalamak gerekiyor.</p>
+
+  <p>İşte bu yüzden <strong>Mütercim Tercümanlık ve Çeviribilim bölümleri</strong> bugün daha fazla önem kazandı. Bu bölümler sadece yabancı dil öğretmiyor. Öğrencilere teknolojiyi akıllıca kullanmayı, ne zaman kendi kararlarını vermeleri gerektiğini ve kültürler arası iletişimin sorumluluğunu nasıl taşıyacaklarını öğretiyor.</p>
+</section>
       <div class="quote">
         "Yapay zekâ olası olanı üretir; çevirmen ise metnin <em>etik sorumluluğunu</em>, <em>kültürel sadakatini</em> ve <em>insani anlamını</em> kurar."
       </div>
