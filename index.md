@@ -864,60 +864,53 @@ layout: none
   </script>
 
   <!-- ARKA PLAN YAPISAL VERİ SCHEMA.ORG (JSON-LD) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": "https://adalienver.site/#person",
-        "name": "Enver Adalı",
-        "url": "https://adalienver.site/",
-        "email": "enveradali195@gmail.com",
-        "jobTitle": "Çeviribilimci, Mütercim Tercüman & İngilizce Eğitmeni",
-        "description": "Çeviribilim, çeviri etiği, Subtitle Edit ve SDL Trados Studio uygulamalı sunumları ile yüz yüze ve online İngilizce özel ders.",
-        "knowsAbout": [
-          "Çeviribilim",
-          "Mütercim Tercümanlık",
-          "Çeviri Etiği",
-          "Subtitle Edit",
-          "SDL Trados Studio",
-          "İngiliz Dili Eğitimi"
-        ],
-        "sameAs": [
-          "https://www.linkedin.com/in/enver-adalı/"
-        ]
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Person", "LocalBusiness"],
+      "@id": "https://adalienver.site/#person",
+      "name": "Enver Adalı",
+      "url": "https://adalienver.site/",
+      "email": "enveradali195@gmail.com",
+      "jobTitle": "Çeviribilimci, Mütercim Tercüman &amp; İngilizce Eğitmeni",
+      "description": "Silivri'de yüz yüze ve online İngilizce özel ders. Çeviribilim, çeviri etiği, Subtitle Edit ve SDL Trados Studio sunumları.",
+      "knowsAbout": ["Çeviribilim", "Mütercim Tercümanlık", "Çeviri Etiği", "Subtitle Edit", "SDL Trados Studio", "İngiliz Dili Eğitimi"],
+      "sameAs": ["https://www.linkedin.com/in/enver-adalı/"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Silivri",
+        "addressRegion": "İstanbul",
+        "addressCountry": "TR"
       },
-      {
-        "@type": "ItemList",
-        "name": "Sunum, Atölye ve Eğitim Alanları",
-        "itemListElement": [
-          {
-            "@type": "Course",
-            "position": 1,
-            "name": "Subtitle Edit Uygulamalı Altyazı Çevirisi Sunumu",
-            "description": "Mütercim Tercümanlık ve Çeviribilim öğrencilerine yönelik zaman kodlama, senkronizasyon ve altyazı çevirisi etiği sunumu.",
-            "provider": { "@id": "https://adalienver.site/#person" }
-          },
-          {
-            "@type": "Course",
-            "position": 2,
-            "name": "SDL Trados Studio Uygulamalı Eğitimi",
-            "description": "Çeviri belleği, terim yönetimi ve kalite kontrol süreçleri üzerine uygulamalı eğitim.",
-            "provider": { "@id": "https://adalienver.site/#person" }
-          },
-          {
-            "@type": "Course",
-            "position": 3,
-            "name": "Yüz Yüze & Online İngilizce Özel Ders",
-            "description": "YDS, YÖKDİL, TOEFL, LGS ve konuşma pratiğine yönelik birebir İngilizce eğitimi.",
-            "provider": { "@id": "https://adalienver.site/#person" }
-          }
-        ]
+      "areaServed": ["Silivri", "İstanbul"],
+      "serviceArea": {
+        "@type": "GeoCircle",
+        "geoMidpoint": {
+          "@type": "GeoCoordinates",
+          "latitude": 41.073,
+          "longitude": 28.227
+        },
+        "geoRadius": "25000"
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "ItemList",
+      "name": "Sunum, Atölye ve Eğitim Alanları",
+      "itemListElement": [
+        {
+          "@type": "Course",
+          "position": 1,
+          "name": "Silivri İngilizce Özel Ders",
+          "description": "YDS, YÖKDİL, TOEFL, LGS ve konuşma pratiğine yönelik yüz yüze ve online İngilizce dersi.",
+          "provider": { "@id": "https://adalienver.site/#person" }
+        }
+      ]
+    }
+  ]
+}
+</script>
 
 </body>
 </html>
