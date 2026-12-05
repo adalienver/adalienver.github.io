@@ -705,7 +705,7 @@ layout: none
         </div>
         <div class="feature-box">
           <strong>⚙️ Teknolojiyi Yöneten Çevirmen</strong>
-          <p>Çeviribilim eğitimi, çevirmeni teknolojinin pasif izleyicisi değil; CAT ve altyazı yazılımlarına hükmeden profesyonel aktör kılar.</p>
+          <p> Çeviribilim eğitimi, çevirmeni teknolojinin pasif bir kullanıcısı olmaktan çıkarıp CAT ve altyazı yazılımlarını etkin kullanan bir uzmana dönüştürür. </p>
         </div>
       </div>
 
