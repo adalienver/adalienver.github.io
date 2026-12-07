@@ -3,20 +3,22 @@ layout: null
 permalink: /login.html
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Student Portal · Learning & Assessment Hub</title>
+  <title>Öğrenci Portalı · Giriş</title>
 
   <style>
     :root {
-      --background: #f5f4ef;
-      --ink: #182921;
+      --background: #f8f5ee;
+      --surface: #ffffff;
+      --ink: #192620;
       --muted: #626b65;
-      --green: #225c45;
-      --green-dark: #174531;
-      --border: #d9ded8;
+      --green: #215943;
+      --green-dark: #164030;
+      --green-soft: #edf4ef;
+      --border: #dfe4df;
     }
 
     * {
@@ -27,12 +29,12 @@ permalink: /login.html
       margin: 0;
       min-height: 100vh;
       min-height: 100svh;
-      padding: 32px;
+      padding: 24px 16px;
       display: grid;
       place-items: center;
       background: var(--background);
       color: var(--ink);
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     button,
@@ -40,193 +42,73 @@ permalink: /login.html
       font: inherit;
     }
 
-    .page {
+    .login-card {
       width: 100%;
-      max-width: 1080px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      overflow: hidden;
+      max-width: 410px;
+      padding: 36px 32px 32px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      background: white;
-      box-shadow: 0 24px 70px rgba(24, 41, 33, 0.08);
+      border-radius: 18px;
+      box-shadow: 0 12px 36px rgba(25, 38, 32, 0.05);
     }
 
-    .intro {
-      padding: 52px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 40px;
-      background: linear-gradient(160deg, #225c45 0%, #184231 100%);
-      color: white;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 17px;
-      font-weight: 650;
-      letter-spacing: -0.2px;
-    }
-
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-    }
-
-    .brand-icon svg {
-      width: 20px;
-      height: 20px;
-      stroke: white;
-    }
-
-    .eyebrow {
-      font-size: 12px;
-      font-weight: 650;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #c7dfcf;
-    }
-
-    .intro h1 {
-      margin: 14px 0 12px;
-      font-size: clamp(30px, 3.6vw, 44px);
-      line-height: 1.12;
-      letter-spacing: -1.3px;
-    }
-
-    .intro-lead {
-      margin: 0 0 28px;
-      max-width: 400px;
-      color: #dce9df;
-      line-height: 1.65;
-      font-size: 15px;
-    }
-
-    .module-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .module-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .module-badge {
-      flex-shrink: 0;
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.14);
-      display: grid;
-      place-items: center;
-      font-size: 15px;
-    }
-
-    .module-card strong {
-      display: block;
-      font-size: 14px;
-      font-weight: 650;
-      margin-bottom: 3px;
-      color: #ffffff;
-    }
-
-    .module-card span {
-      display: block;
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: #cfe2d5;
-    }
-
-    .intro-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 12.5px;
-      color: #c7dfcf;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .login-panel {
-      padding: 52px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-    }
-
-    .panel-header {
+    .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 28px;
     }
 
-    .badge {
-      padding: 7px 12px;
-      border-radius: 30px;
-      background: #edf4ee;
+    .monogram {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--green-soft);
       color: var(--green);
-      font-size: 12px;
-      font-weight: 650;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
     }
 
-    .back-home-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .back-link {
       color: var(--muted);
       text-decoration: none;
       font-size: 13px;
-      font-weight: 600;
-      padding: 6px 12px;
+      font-weight: 500;
+      padding: 6px 10px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      transition: all 0.2s;
+      transition: background 0.15s, color 0.15s;
     }
 
-    .back-home-link:hover {
-      background: #edf4ee;
+    .back-link:hover {
+      background: var(--green-soft);
       color: var(--green);
-      border-color: #bad3c2;
     }
 
-    h2 {
-      margin: 20px 0 8px;
-      font-size: 30px;
-      letter-spacing: -0.8px;
+    h1 {
+      margin: 0 0 6px;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
     }
 
     .subtitle {
-      margin: 0 0 26px;
+      margin: 0 0 24px;
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
+      font-size: 13.5px;
+      line-height: 1.55;
     }
 
-    /* Aktif oturum kutusu */
+    /* Açık oturum bildirimi */
     .session-banner {
       display: none;
-      margin-bottom: 22px;
-      padding: 16px;
+      margin-bottom: 20px;
+      padding: 14px;
       border-radius: 12px;
-      background: #edf4ee;
-      border: 1px solid #c5dccb;
+      background: var(--green-soft);
+      border: 1px solid #c9ded0;
     }
 
     .session-banner.active {
@@ -234,28 +116,25 @@ permalink: /login.html
     }
 
     .session-banner p {
-      margin: 0 0 12px;
-      font-size: 13.5px;
+      margin: 0 0 10px;
+      font-size: 13px;
       color: var(--ink);
-      line-height: 1.5;
+      word-break: break-all;
     }
 
     .session-actions {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .btn-continue {
       flex: 1;
-      padding: 10px 14px;
-      border: none;
+      padding: 9px 12px;
       border-radius: 8px;
       background: var(--green);
       color: white;
-      font-size: 13.5px;
-      font-weight: 650;
-      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
       text-align: center;
       text-decoration: none;
     }
@@ -265,44 +144,50 @@ permalink: /login.html
     }
 
     .btn-signout {
-      padding: 10px 14px;
-      border: 1px solid #b7cec0;
+      padding: 9px 12px;
+      border: 1px solid #bfd3c6;
       border-radius: 8px;
       background: white;
       color: var(--ink);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
 
     .field {
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     label {
       display: block;
-      margin-bottom: 8px;
-      font-size: 14px;
+      margin-bottom: 6px;
+      font-size: 13px;
       font-weight: 600;
+      color: #2c3a33;
     }
 
     input {
       width: 100%;
-      min-width: 0;
-      padding: 14px;
+      padding: 12px 13px;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: #fcfcfa;
       color: var(--ink);
-      font-size: 16px;
-      transition: border-color 0.2s;
+      font-size: 15px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--green);
+      background: #ffffff;
     }
 
     input:focus-visible,
     button:focus-visible,
     a:focus-visible {
-      outline: 3px solid #91b6a1;
-      outline-offset: 3px;
+      outline: 2px solid #96baa6;
+      outline-offset: 2px;
     }
 
     .password-wrapper {
@@ -310,7 +195,7 @@ permalink: /login.html
     }
 
     .password-wrapper input {
-      padding-right: 74px;
+      padding-right: 68px;
     }
 
     .toggle-password {
@@ -318,26 +203,32 @@ permalink: /login.html
       right: 6px;
       top: 50%;
       transform: translateY(-50%);
-      padding: 10px;
+      padding: 6px 10px;
       border: none;
       border-radius: 6px;
       background: transparent;
-      color: var(--green);
+      color: var(--muted);
       cursor: pointer;
-      font-size: 13px;
-      font-weight: 650;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .toggle-password:hover {
+      color: var(--green);
     }
 
     .login-button {
       width: 100%;
-      padding: 15px;
+      margin-top: 6px;
+      padding: 13px;
       border: none;
       border-radius: 10px;
       background: var(--green);
       color: white;
       cursor: pointer;
-      font-weight: 650;
-      transition: background 0.2s;
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: background 0.15s;
     }
 
     .login-button:hover {
@@ -350,11 +241,11 @@ permalink: /login.html
     }
 
     .message {
-      min-height: 24px;
-      margin: 16px 0 0;
-      font-size: 14px;
-      line-height: 1.5;
-      overflow-wrap: anywhere;
+      min-height: 20px;
+      margin: 14px 0 0;
+      font-size: 13px;
+      line-height: 1.45;
+      text-align: center;
     }
 
     .message[data-state="error"] {
@@ -366,175 +257,95 @@ permalink: /login.html
     }
 
     .help {
-      margin-top: 24px;
-      padding-top: 22px;
+      margin-top: 20px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 13px;
-      line-height: 1.65;
+      font-size: 12.5px;
+      line-height: 1.6;
+      text-align: center;
     }
 
-    @media (max-width: 820px) {
-      body {
-        padding: 20px;
-      }
-
-      .page {
-        max-width: 520px;
-        grid-template-columns: 1fr;
-      }
-
-      .intro,
-      .login-panel {
-        padding: 32px;
-      }
-
-      .intro {
-        gap: 24px;
-      }
-
-      .intro h1 {
-        font-size: 32px;
-      }
-
-      .intro-footer {
-        display: none;
-      }
-    }
-
-    @media (max-width: 380px) {
-      body {
-        padding: 12px;
-      }
-
-      .intro,
-      .login-panel {
-        padding: 24px;
+    @media (max-width: 420px) {
+      .login-card {
+        padding: 28px 22px 24px;
       }
     }
   </style>
 </head>
 
 <body>
-  <main class="page">
-    <section class="intro" aria-labelledby="intro-title">
-      <div class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-          </svg>
-        </span>
-        <span>Student Learning Portal</span>
+  <main class="login-card">
+    <div class="card-top">
+      <span class="monogram" aria-hidden="true">EA</span>
+      <a href="{{ '/' | relative_url }}" class="back-link">← Ana Sayfa</a>
+    </div>
+
+    <h1>Öğrenci Portalı</h1>
+    <p class="subtitle">
+      Size tanımlanan e-posta ve şifre ile giriş yapabilirsiniz.
+    </p>
+
+    <div class="session-banner" id="session-banner" role="region" aria-label="Aktif oturum">
+      <p id="session-text">Açık oturum bulundu.</p>
+      <div class="session-actions">
+        <a href="{{ '/podcast.html' | relative_url }}" id="continue-link" class="btn-continue">Portala Devam Et →</a>
+        <button type="button" id="signout-btn" class="btn-signout">Çıkış</button>
+      </div>
+    </div>
+
+    <form id="login-form">
+      <div class="field">
+        <label for="email">E-posta</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="ornek@eposta.com"
+          autocomplete="username"
+          required
+        >
       </div>
 
-      <div>
-        <div class="eyebrow">Listen · Practice · Assess</div>
-        <h1 id="intro-title">Audio workshops &amp;<br>proficiency tools.</h1>
-        <p class="intro-lead">
-          Sign in to access private course audio sessions, subtitling training materials, and diagnostic English assessments.
-        </p>
-
-        <div class="module-list" aria-label="Included portal modules">
-          <div class="module-card">
-            <div class="module-badge" aria-hidden="true">🎧</div>
-            <div>
-              <strong>Podcast &amp; Subtitle Edit Library</strong>
-              <span>Stream workshop recordings, translation discussions, and subtitling walkthroughs.</span>
-            </div>
-          </div>
-
-          <div class="module-card">
-            <div class="module-badge" aria-hidden="true">📊</div>
-            <div>
-              <strong>CEFR Placement Diagnostic (A1–C1)</strong>
-              <span>Structured proficiency test measuring grammar, academic lexis, and discourse skills.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="intro-footer">
-        <span>Authorized student access only</span>
-        <span>Protected via Supabase Auth</span>
-      </div>
-    </section>
-
-    <section class="login-panel" aria-labelledby="login-title">
-      <div class="panel-header">
-        <span class="badge">Portal access</span>
-        <a href="{{ '/' | relative_url }}" class="back-home-link">← Ana Sayfa</a>
-      </div>
-
-      <h2 id="login-title">Welcome back</h2>
-      <p class="subtitle">
-        Sign in with your assigned credentials to open your dashboard.
-      </p>
-
-      <!-- Açık oturum varsa tek tıkla geçiş kutusu -->
-      <div class="session-banner" id="session-banner" role="region" aria-label="Active session">
-        <p id="session-text">Active session detected.</p>
-        <div class="session-actions">
-          <a href="{{ '/podcast.html' | relative_url }}" id="continue-link" class="btn-continue">Continue to Portal →</a>
-          <button type="button" id="signout-btn" class="btn-signout">Switch account</button>
-        </div>
-      </div>
-
-      <form id="login-form">
-        <div class="field">
-          <label for="email">Email address</label>
+      <div class="field">
+        <label for="password">Şifre</label>
+        <div class="password-wrapper">
           <input
-            id="email"
-            name="email"
-            type="email"
-            placeholder="Your student email"
-            autocomplete="username"
+            id="password"
+            name="password"
+            type="password"
+            placeholder="••••••••"
+            autocomplete="current-password"
             required
           >
+          <button
+            id="toggle-password"
+            class="toggle-password"
+            type="button"
+            aria-controls="password"
+            aria-label="Şifreyi göster"
+            aria-pressed="false"
+          >Göster</button>
         </div>
-
-        <div class="field">
-          <label for="password">Password</label>
-          <div class="password-wrapper">
-            <input
-              id="password"
-              name="password"
-              type="password"
-              placeholder="Enter your password"
-              autocomplete="current-password"
-              required
-            >
-            <button
-              id="toggle-password"
-              class="toggle-password"
-              type="button"
-              aria-controls="password"
-              aria-label="Show password"
-              aria-pressed="false"
-            >Show</button>
-          </div>
-        </div>
-
-        <button class="login-button" id="login-button" type="submit">
-          Sign in to Portal
-        </button>
-
-        <p class="message" id="message" role="status" aria-live="polite"></p>
-      </form>
-
-      <div class="help">
-        <strong>Need an account or password reset?</strong><br>
-        Contact your instructor to receive your portal credentials.
       </div>
-    </section>
+
+      <button class="login-button" id="login-button" type="submit">
+        Giriş Yap
+      </button>
+
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="help">
+      Erişim veya şifre desteği için eğitmeninizle iletişime geçebilirsiniz.
+    </div>
   </main>
 
-  <!-- Supabase JS Client -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
     const PROJECT_URL = "https://kigjblhzauhyagrckkwj.supabase.co";
     const PUBLISHABLE_KEY = "sb_publishable_LsuTpgVDAANBu1VB0Qh69Q_ENRCJKy0";
-    // Yeni portal sayfasını oluşturduğumuzda burayı '/portal.html' yapabiliriz:
     const PORTAL_URL = "{{ '/podcast.html' | relative_url }}";
 
     const form = document.getElementById("login-form");
@@ -552,7 +363,7 @@ permalink: /login.html
 
     function getClient() {
       if (!window.supabase) {
-        throw new Error("Supabase library not loaded.");
+        throw new Error("Bağlantı kütüphanesi yüklenemedi.");
       }
       if (!client) {
         client = window.supabase.createClient(PROJECT_URL, PUBLISHABLE_KEY);
@@ -565,18 +376,15 @@ permalink: /login.html
       message.dataset.state = state;
     }
 
-    // Sayfa açıldığında aktif oturum kontrolü
     async function checkExistingSession() {
       try {
         const sb = getClient();
         const { data } = await sb.auth.getSession();
         if (data && data.session && data.session.user) {
-          sessionText.textContent = "Signed in as " + data.session.user.email;
+          sessionText.textContent = "Açık oturum: " + data.session.user.email;
           sessionBanner.classList.add("active");
         }
-      } catch (_) {
-        // Sessiz geç; form normal çalışmaya devam eder
-      }
+      } catch (_) {}
     }
 
     checkExistingSession();
@@ -586,19 +394,19 @@ permalink: /login.html
         const sb = getClient();
         await sb.auth.signOut();
         sessionBanner.classList.remove("active");
-        showMessage("Signed out. You can sign in with another account.", "success");
+        showMessage("Oturum kapatıldı.", "success");
       } catch (_) {
-        showMessage("Could not sign out right now.", "error");
+        showMessage("Çıkış yapılırken bir sorun oluştu.", "error");
       }
     });
 
     toggleButton.addEventListener("click", function () {
       const show = passwordInput.type === "password";
       passwordInput.type = show ? "text" : "password";
-      toggleButton.textContent = show ? "Hide" : "Show";
+      toggleButton.textContent = show ? "Gizle" : "Göster";
       toggleButton.setAttribute("aria-pressed", String(show));
       toggleButton.setAttribute(
-        "aria-label", show ? "Hide password" : "Show password"
+        "aria-label", show ? "Şifreyi gizle" : "Şifreyi göster"
       );
     });
 
@@ -606,7 +414,7 @@ permalink: /login.html
       event.preventDefault();
 
       loginButton.disabled = true;
-      loginButton.textContent = "Signing in…";
+      loginButton.textContent = "Giriş yapılıyor…";
       showMessage("");
 
       try {
@@ -621,25 +429,25 @@ permalink: /login.html
 
         if (error) {
           showMessage(
-            "Could not sign in. Please verify your email and password.",
+            "Giriş yapılamadı. E-posta veya şifrenizi kontrol edin.",
             "error"
           );
         } else {
           passwordInput.value = "";
-          showMessage("Welcome! Opening your learning portal…", "success");
+          showMessage("Giriş başarılı, yönlendiriliyorsunuz…", "success");
 
           setTimeout(() => {
             window.location.href = PORTAL_URL;
-          }, 800);
+          }, 650);
         }
       } catch (err) {
         showMessage(
-          "Unable to connect. Check your internet connection.",
+          "Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edin.",
           "error"
         );
       } finally {
         loginButton.disabled = false;
-        loginButton.textContent = "Sign in to Portal";
+        loginButton.textContent = "Giriş Yap";
       }
     });
   </script>
