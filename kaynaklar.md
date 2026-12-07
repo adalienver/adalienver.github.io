@@ -997,7 +997,6 @@ permalink: /kaynaklar/
             <option value="LGS & Okul İngilizce Takviyesi">LGS & Ortaokul-Lise İngilizce</option>
             <option value="Konuşma & Genel İngilizce">Konuşma & Genel İngilizce</option>
             <option value="Subtitle Edit / SDL Trados Studio Sunumu">Subtitle Edit / SDL Trados Studio Sunumu</option>
-            <option value="Diğer / Akademik Danışmanlık">Diğer / Akademik Danışmanlık</option>
           </select>
         </div>
 
