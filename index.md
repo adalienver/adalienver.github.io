@@ -1,4 +1,6 @@
-<!DOCTYPE html>
+---
+layout: none
+---
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
@@ -58,32 +60,21 @@
     }
 
     /* TÜM SAYFA ARKA PLAN KOLAJI (YEREL DOSYALARLA SABİT TAM EKRAN) */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      background-image:
-        linear-gradient(120deg, rgba(255, 255, 255, 0.72) 0%, rgba(244, 246, 249, 0.66) 50%, rgba(255, 255, 255, 0.75) 100%),
-        url('assets/translation-and-interpreting-scrabble-words.jpg'),
-        url('assets/Arts-humanities-and-social-sciences-hero_0.jpg');
-      background-position: center center, right top, left bottom;
-      background-size: cover, 62% auto, 62% auto;
-      background-repeat: no-repeat;
-      background-blend-mode: normal, multiply, normal;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background-image: url('assets/Picture2.webp');
-      background-size: 460px auto;
-      background-repeat: repeat;
-      opacity: 0.13;
-      pointer-events: none;
-    }
+   body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.68) 0%, rgba(244, 246, 249, 0.62) 50%, rgba(255, 255, 255, 0.72) 100%),
+    url('/assets/Picture2.webp'),
+    url('/assets/translation-and-interpreting-scrabble-words.jpg'),
+    url('/assets/Arts-humanities-and-social-sciences-hero_0.jpg');
+  background-position: center center, center center, right top, left bottom;
+  background-size: cover, 420px auto, 55% auto, 55% auto;
+  background-repeat: no-repeat, repeat, no-repeat, no-repeat;
+  background-blend-mode: normal, multiply, normal, normal;
+}
 
     /* NAVBAR */
     nav {
