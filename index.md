@@ -1,6 +1,4 @@
----
-layout: none
----
+<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
@@ -48,7 +46,7 @@ layout: none
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: linear-gradient(135deg, #ffffff 0%, var(--light) 100%);
+      background-color: #f4f6f9;
       color: var(--text);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
@@ -56,11 +54,42 @@ layout: none
       display: flex;
       flex-direction: column;
       min-height: 100vh;
+      position: relative;
+    }
+
+    /* TÜM SAYFA ARKA PLAN KOLAJI (YEREL DOSYALARLA SABİT TAM EKRAN) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(120deg, rgba(255, 255, 255, 0.72) 0%, rgba(244, 246, 249, 0.66) 50%, rgba(255, 255, 255, 0.75) 100%),
+        url('assets/translation-and-interpreting-scrabble-words.jpg'),
+        url('assets/Arts-humanities-and-social-sciences-hero_0.jpg');
+      background-position: center center, right top, left bottom;
+      background-size: cover, 62% auto, 62% auto;
+      background-repeat: no-repeat;
+      background-blend-mode: normal, multiply, normal;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: url('assets/Picture2.webp');
+      background-size: 460px auto;
+      background-repeat: repeat;
+      opacity: 0.13;
+      pointer-events: none;
     }
 
     /* NAVBAR */
     nav {
-      background: white;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
       position: sticky;
@@ -178,73 +207,98 @@ layout: none
       max-width: 900px;
       width: 100%;
       margin: 0 auto;
-      padding: 3rem 2rem;
+      padding: 2.5rem 2rem;
       flex: 1;
     }
 
-    /* HERO */
-    header {
-      text-align: center;
-      margin-bottom: 3.5rem;
-      padding-bottom: 2rem;
+    /* HERO KARTI (ŞEFFAF CAM GÖRÜNÜMLÜ) */
+    header.hero-collage {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 2.3rem 2rem;
+      margin-bottom: 2.3rem;
+      box-shadow: 0 4px 18px rgba(26, 43, 61, 0.08);
+      text-align: left;
+    }
+
+    .hero-inner {
+      max-width: 680px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--secondary);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
     }
 
     h1 {
       font-family: 'Lora', serif;
-      font-size: 2.35rem;
+      font-size: 1.75rem;
       font-weight: 700;
       color: var(--primary);
-      letter-spacing: -0.5px;
-      margin-bottom: 0.5rem;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.35rem;
+      line-height: 1.25;
     }
 
     .tagline {
       font-family: 'Lora', serif;
-      font-size: 1.12rem;
+      font-size: 1.04rem;
       font-weight: 400;
       color: var(--secondary);
       font-style: italic;
-      margin-bottom: 1.1rem;
+      margin-bottom: 0.65rem;
     }
 
     .credentials {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-      letter-spacing: 0.2px;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 1.35rem;
+      letter-spacing: 0.1px;
     }
 
     .social-links {
       display: flex;
-      justify-content: center;
-      gap: 1rem;
+      justify-content: flex-start;
+      gap: 0.8rem;
       flex-wrap: wrap;
-      margin-top: 1.5rem;
     }
 
     .social-links a {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.65rem 1.25rem;
+      gap: 0.45rem;
+      padding: 0.6rem 1.15rem;
       background: var(--primary);
       color: #fff;
       text-decoration: none;
-      border-radius: 4px;
-      font-size: 0.9rem;
+      border-radius: 5px;
+      font-size: 0.88rem;
       font-weight: 500;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
       border: 1px solid var(--primary);
     }
 
     .social-links a:hover {
-      background: transparent;
+      background: #ffffff;
       color: var(--primary);
       transform: translateY(-2px);
     }
 
     .social-links a.secondary {
-      background: transparent;
+      background: rgba(255, 255, 255, 0.92);
       color: var(--primary);
       border: 1px solid var(--border);
     }
@@ -268,11 +322,13 @@ layout: none
 
     /* SECTIONS & CARDS */
     .section {
-      background: #fff;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border-radius: 8px;
-      padding: 2.5rem;
-      margin-bottom: 2.5rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      padding: 2.3rem;
+      margin-bottom: 2.2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
       border-top: 3px solid var(--primary);
       transition: box-shadow 0.3s ease;
     }
@@ -305,10 +361,10 @@ layout: none
 
     h2 {
       font-family: 'Lora', serif;
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 600;
       color: var(--primary);
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.15rem;
       line-height: 1.3;
     }
 
@@ -331,43 +387,43 @@ layout: none
     .quote {
       background: var(--light);
       border-left: 4px solid var(--accent);
-      padding: 1.5rem;
-      margin: 1.5rem 0;
-      font-size: 1rem;
+      padding: 1.4rem;
+      margin: 1.4rem 0;
+      font-size: 0.98rem;
       font-style: italic;
       color: var(--primary);
-      line-height: 1.8;
+      line-height: 1.75;
     }
 
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.5rem;
-      margin-top: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.35rem;
+      margin-top: 1.4rem;
     }
 
     .feature-box {
       background: var(--light);
-      padding: 1.5rem;
+      padding: 1.35rem;
       border-radius: 6px;
       border-left: 3px solid var(--accent);
       transition: all 0.3s ease;
     }
 
     .feature-box:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       border-left-color: var(--primary);
     }
 
     .feature-box strong {
       display: block;
       color: var(--primary);
-      font-size: 1rem;
-      margin-bottom: 0.6rem;
+      font-size: 0.98rem;
+      margin-bottom: 0.5rem;
     }
 
     .feature-box p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
       line-height: 1.6;
       margin: 0;
@@ -378,8 +434,8 @@ layout: none
       gap: 1rem;
       flex-wrap: wrap;
       align-items: center;
-      margin-top: 1.8rem;
-      padding-top: 1.5rem;
+      margin-top: 1.6rem;
+      padding-top: 1.4rem;
       border-top: 1px solid var(--border);
     }
 
@@ -387,9 +443,9 @@ layout: none
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.7rem 1.5rem;
+      padding: 0.68rem 1.4rem;
       border-radius: 4px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       text-decoration: none;
       transition: all 0.3s ease;
@@ -458,13 +514,13 @@ layout: none
     .portal-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-      margin-top: 1.5rem;
+      gap: 1.4rem;
+      margin-top: 1.4rem;
     }
 
     .portal-card {
       display: block;
-      padding: 1.5rem;
+      padding: 1.4rem;
       border: 1px solid var(--border);
       border-radius: 6px;
       text-decoration: none;
@@ -476,21 +532,21 @@ layout: none
     .portal-card:hover {
       border-color: var(--accent);
       background: var(--light);
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
     .portal-card strong {
       display: block;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--primary);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
 
     .portal-card .description {
       font-size: 0.85rem;
       color: var(--muted);
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.75rem;
     }
 
     .portal-card .portal-tag {
@@ -506,7 +562,7 @@ layout: none
     footer {
       background: var(--primary);
       color: white;
-      padding: 3.5rem 2rem 2.5rem;
+      padding: 3.2rem 2rem 2.2rem;
       margin-top: auto;
     }
 
@@ -558,7 +614,7 @@ layout: none
 
     .footer-divider {
       border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding-top: 2rem;
+      padding-top: 1.8rem;
       text-align: center;
       color: #94a3b8;
       font-size: 0.85rem;
@@ -597,13 +653,36 @@ layout: none
         padding: 1.5rem 1.2rem;
       }
 
+      body::before {
+        background-size: cover, 95% auto, 95% auto;
+      }
+
+      header.hero-collage {
+        padding: 1.7rem 1.3rem;
+        text-align: center;
+      }
+
+      .hero-inner {
+        margin: 0 auto;
+      }
+
+      .social-links {
+        justify-content: center;
+        gap: 0.65rem;
+      }
+
+      .social-links a {
+        padding: 0.5rem 0.95rem;
+        font-size: 0.84rem;
+      }
+
       .features-grid,
       .portal-grid {
         grid-template-columns: 1fr;
       }
 
       h1 {
-        font-size: 1.85rem;
+        font-size: 1.55rem;
       }
 
       h2 {
@@ -612,15 +691,6 @@ layout: none
 
       .section {
         padding: 1.5rem;
-      }
-
-      .social-links {
-        gap: 0.8rem;
-      }
-
-      .social-links a {
-        padding: 0.5rem 1rem;
-        font-size: 0.85rem;
       }
 
       .footer-container {
@@ -659,40 +729,40 @@ layout: none
   <div class="container">
 
     <!-- HERO -->
-    <header id="ana-sayfa">
-      <h1>Enver Adalı</h1>
-      <p class="tagline">Çeviribilim • Çeviri Teknolojileri • İngiliz Dili Eğitimi</p>
-      <div class="credentials">
-        <span>İngilizce Mütercim Tercümanlık (Lisans) & İngiliz Dili ve Edebiyatı (Yüksek Lisans)</span>
-      </div>
-      <div class="social-links">
-        <a href="/kaynaklar/#name" class="accent-link">
-          ✉ Yüz Yüze & Online İletişim
-        </a>
-        <a href="mailto:enveradali195@gmail.com" class="secondary">
-          enveradali195@gmail.com
-        </a>
-        <a href="https://www.linkedin.com/in/enver-adalı/" target="_blank" rel="noopener noreferrer">
-          💼 LinkedIn
-        </a>
+    <header id="ana-sayfa" class="hero-collage">
+      <div class="hero-inner">
+        <span class="hero-kicker">Çeviribilim • Çeviri Teknolojileri • İngiliz Dili Eğitimi</span>
+        <h1>Enver Adalı</h1>
+        <p class="tagline">Metin, Kültür ve Teknoloji Ekseninde Çeviribilim & Dil Eğitimi</p>
+        <div class="credentials">
+          <span>İngilizce Mütercim Tercümanlık (Lisans) & İngiliz Dili ve Edebiyatı (Yüksek Lisans)</span>
+        </div>
+        <div class="social-links">
+          <a href="/kaynaklar/#name" class="accent-link">
+            ✉ Yüz Yüze & Online İletişim
+          </a>
+          <a href="mailto:enveradali195@gmail.com" class="secondary">
+            enveradali195@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/enver-adalı/" target="_blank" rel="noopener noreferrer">
+            💼 LinkedIn
+          </a>
+        </div>
       </div>
     </header>
 
-<!-- ÇEVİRİBİLİM, MÜTERCİM TERCÜMANLIK & YAPAY ZEKÂ PERSPEKTİFİ -->
+    <!-- ÇEVİRİBİLİM, MÜTERCİM TERCÜMANLIK & YAPAY ZEKÂ PERSPEKTİFİ -->
+    <section class="section" id="ceviribilim-perspektif">
+      <span class="section-label">Dil, Teknoloji ve Uzmanlık</span>
+      <h2>Yapay Zekâ Döneminde Çevirmenlik Neden Hâlâ Önemli?</h2>
 
-<section class="section" id="ceviribilim-perspektif">
-  <span class="section-label">Dil, Teknoloji ve Uzmanlık</span>
+      <p>Yapay zekâ ve makine çevirisi araçları işi gerçekten hızlandırdı. Ama çeviriyi tamamen insanın elinden almadı. Aksine, <strong>iyi çeviri yapan insanlara duyulan ihtiyaç arttı</strong>. Çünkü çeviri, kelimeleri rastgele yan yana koymakla bitmiyor. Metnin geçmişini, taşıdığı anlamları, kültürel göndermeleri ve bağlamı doğru şekilde yakalamak gerekiyor.</p>
 
-  <h2>Yapay Zekâ Döneminde Çevirmenlik Neden Hâlâ Önemli?</h2>
+      <p>İşte bu yüzden <strong>Mütercim Tercümanlık ve Çeviribilim bölümleri</strong> bugün daha fazla önem kazandı. Bu bölümler yalnızca yabancı dil öğretmiyor. Öğrencilere teknolojiyi akıllıca kullanmayı, ne zaman kendi kararlarını vermeleri gerektiğini ve kültürler arası iletişimin sorumluluğunu nasıl taşıyacaklarını öğretiyor.</p>
 
-  <p>Yapay zekâ ve makine çevirisi araçları işi gerçekten hızlandırdı. Ama çeviriyi tamamen insanın elinden almadı. Aksine, <strong>iyi çeviri yapan insanlara duyulan ihtiyaç arttı</strong>. Çünkü çeviri, kelimeleri rastgele yan yana koymakla bitmiyor. Metnin geçmişini, taşıdığı anlamları, kültürel göndermeleri ve bağlamı doğru şekilde yakalamak gerekiyor.</p>
-
-  <p>İşte bu yüzden <strong>Mütercim Tercümanlık ve Çeviribilim bölümleri</strong> bugün daha fazla önem kazandı. Bu bölümler yalnızca yabancı dil öğretmiyor. Öğrencilere teknolojiyi akıllıca kullanmayı, ne zaman kendi kararlarını vermeleri gerektiğini ve kültürler arası iletişimin sorumluluğunu nasıl taşıyacaklarını öğretiyor.</p>
-
-  <div class="quote">
-    “Yapay zekâ olası olanı üretir; çevirmen ise metnin <em>etik sorumluluğunu</em>, <em>kültürel sadakatini</em> ve <em>insani anlamını</em> kurar.”
-  </div>
-</section>
+      <div class="quote">
+        “Yapay zekâ olası olanı üretir; çevirmen ise metnin <em>etik sorumluluğunu</em>, <em>kültürel sadakatini</em> ve <em>insani anlamını</em> kurar.”
+      </div>
 
       <div class="features-grid">
         <div class="feature-box">
@@ -701,20 +771,20 @@ layout: none
         </div>
         <div class="feature-box">
           <strong>🧠 Kültürel & Yorumbilimsel Derinlik</strong>
-          <p>İroni, alt metin, yerel deyimler ve tarihsel hafıza algoritmik kalıplara sığmaz; yorumlayıcı insan bilinci gerektirir.</p>
+          <p>İroni, alt metin, deyimler ve tarihsel hafıza algoritmik kalıplara sığmaz; yorumlayıcı insan bilinci gerektirir.</p>
         </div>
         <div class="feature-box">
           <strong>⚙️ Teknolojiyi Yöneten Çevirmen</strong>
-          <p> Çeviribilim eğitimi, çevirmeni teknolojinin pasif bir kullanıcısı olmaktan çıkarıp CAT ve altyazı yazılımlarını etkin kullanan bir uzmana dönüştürür. </p>
+          <p>Çeviribilim eğitimi, çevirmeni teknolojinin pasif bir kullanıcısı olmaktan çıkarıp CAT ve altyazı yazılımlarını etkin kullanan bir uzmana dönüştürür.</p>
         </div>
       </div>
-
+    </section>
 
     <!-- SUBTITLE EDIT & SDL TRADOS STUDIO SUNUMLARI -->
     <section class="section success" id="ceviribilim-atolye">
       <span class="section-label success">Uygulamalı Sunumlar & Mesleki Dayanışma</span>
       <h2>Subtitle Edit & SDL Trados Studio Sunumları</h2>
-      <p>Mütercim Tercümanlık ve Çeviribilim öğrencilerinin sektör standartlarına hazırlıklı adım atmalarına katkı sunmak amacıyla; uygulamalı <strong>Subtitle Edit</strong> ve <strong>SDL Trados Studio</strong> sunumları ve atölye çalışmaları gerçekleştiriyorum.</p>
+      <p>Mütercim Tercümanlık ve Çeviribilim öğrencilerinin sektöre hazırlıklı adım atmalarına katkı sunmak amacıyla; uygulamalı <strong>Subtitle Edit</strong> ve <strong>SDL Trados Studio</strong> sunumları ve atölye çalışmaları gerçekleştiriyorum.</p>
       
       <div class="quote">
         <strong>Subtitle Edit</strong> sunumlarında zaman kodlama (time-coding), okuma hızı (CPS) dengesi, sahne geçişi senkronizasyonu ve görsel-işitsel çevirinin etik ilkeleri; <strong>SDL Trados Studio</strong> oturumlarında ise çeviri belleği (Translation Memory), terim yönetimi ve kalite güvencesi iş akışları uygulamalı olarak ele alınır.
@@ -781,11 +851,11 @@ layout: none
     </section>
 
     <!-- KAYNAKLAR MERKEZİ -->
-    <section class="section" style="text-align: center; background: linear-gradient(135deg, var(--light) 0%, #fff 100%);">
-      <h3 style="margin-top: 0;">📚 Kaynaklar Merkezi & İletişim Formu</h3>
-      <p style="color: var(--muted); margin-bottom: 1.5rem;">Derlem (korpus) veri tabanları, collocation sözlükleri, dinleme platformları, dikte alıştırmaları ve doğrudan yüz yüze / online iletişim formu.</p>
+    <section class="section" style="text-align: center; background: linear-gradient(135deg, rgba(245, 247, 250, 0.95) 0%, rgba(255, 255, 255, 0.95) 100%);">
+      <h3 style="margin-top: 0;">📚 Kaynaklar Merkezi & İnteraktif Testler</h3>
+      <p style="color: var(--muted); margin-bottom: 1.5rem;">Korpus veri tabanları, collocation sözlükleri, seviyeli bağlaç ve çeviri testleri ile doğrudan yüz yüze / online iletişim formu.</p>
       <a href="/kaynaklar/" class="btn btn-outline">
-        Kaynaklara & İletişim Formuna Git →
+        Kaynaklara & Testlere Git →
       </a>
     </section>
 
@@ -864,53 +934,53 @@ layout: none
   </script>
 
   <!-- ARKA PLAN YAPISAL VERİ SCHEMA.ORG (JSON-LD) -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": ["Person", "LocalBusiness"],
-      "@id": "https://adalienver.site/#person",
-      "name": "Enver Adalı",
-      "url": "https://adalienver.site/",
-      "email": "enveradali195@gmail.com",
-      "jobTitle": "Çeviribilimci, Mütercim Tercüman &amp; İngilizce Eğitmeni",
-      "description": "Silivri'de yüz yüze ve online İngilizce özel ders. Çeviribilim, çeviri etiği, Subtitle Edit ve SDL Trados Studio sunumları.",
-      "knowsAbout": ["Çeviribilim", "Mütercim Tercümanlık", "Çeviri Etiği", "Subtitle Edit", "SDL Trados Studio", "İngiliz Dili Eğitimi"],
-      "sameAs": ["https://www.linkedin.com/in/enver-adalı/"],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Silivri",
-        "addressRegion": "İstanbul",
-        "addressCountry": "TR"
-      },
-      "areaServed": ["Silivri", "İstanbul"],
-      "serviceArea": {
-        "@type": "GeoCircle",
-        "geoMidpoint": {
-          "@type": "GeoCoordinates",
-          "latitude": 41.073,
-          "longitude": 28.227
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["Person", "LocalBusiness"],
+        "@id": "https://adalienver.site/#person",
+        "name": "Enver Adalı",
+        "url": "https://adalienver.site/",
+        "email": "enveradali195@gmail.com",
+        "jobTitle": "Çeviribilimci, Mütercim Tercüman & İngilizce Eğitmeni",
+        "description": "Silivri'de yüz yüze ve online İngilizce özel ders. Çeviribilim, çeviri etiği, Subtitle Edit ve SDL Trados Studio sunumları.",
+        "knowsAbout": ["Çeviribilim", "Mütercim Tercümanlık", "Çeviri Etiği", "Subtitle Edit", "SDL Trados Studio", "İngiliz Dili Eğitimi"],
+        "sameAs": ["https://www.linkedin.com/in/enver-adalı/"],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Silivri",
+          "addressRegion": "İstanbul",
+          "addressCountry": "TR"
         },
-        "geoRadius": "25000"
-      }
-    },
-    {
-      "@type": "ItemList",
-      "name": "Sunum, Atölye ve Eğitim Alanları",
-      "itemListElement": [
-        {
-          "@type": "Course",
-          "position": 1,
-          "name": "Silivri İngilizce Özel Ders",
-          "description": "YDS, YÖKDİL, TOEFL, LGS ve konuşma pratiğine yönelik yüz yüze ve online İngilizce dersi.",
-          "provider": { "@id": "https://adalienver.site/#person" }
+        "areaServed": ["Silivri", "İstanbul"],
+        "serviceArea": {
+          "@type": "GeoCircle",
+          "geoMidpoint": {
+            "@type": "GeoCoordinates",
+            "latitude": 41.073,
+            "longitude": 28.227
+          },
+          "geoRadius": "25000"
         }
-      ]
-    }
-  ]
-}
-</script>
+      },
+      {
+        "@type": "ItemList",
+        "name": "Sunum, Atölye ve Eğitim Alanları",
+        "itemListElement": [
+          {
+            "@type": "Course",
+            "position": 1,
+            "name": "Silivri İngilizce Özel Ders",
+            "description": "YDS, YÖKDİL, TOEFL, LGS ve konuşma pratiğine yönelik yüz yüze ve online İngilizce dersi.",
+            "provider": { "@id": "https://adalienver.site/#person" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
 </body>
 </html>
