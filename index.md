@@ -644,50 +644,20 @@ layout: none
         padding: 1.5rem 1.2rem;
       }
 
-      body::before {
-        background-size: cover, 95% auto, 95% auto;
-      }
-
-      header.hero-collage {
-        padding: 1.7rem 1.3rem;
-        text-align: center;
-      }
-
-      .hero-inner {
-        margin: 0 auto;
-      }
-
-      .social-links {
-        justify-content: center;
-        gap: 0.65rem;
-      }
-
-      .social-links a {
-        padding: 0.5rem 0.95rem;
-        font-size: 0.84rem;
-      }
-
-      .features-grid,
-      .portal-grid {
-        grid-template-columns: 1fr;
-      }
-
-      h1 {
-        font-size: 1.55rem;
-      }
-
-      h2 {
-        font-size: 1.4rem;
-      }
-
-      .section {
-        padding: 1.5rem;
-      }
-
-      .footer-container {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
+body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(244, 246, 249, 0.72) 50%, rgba(255, 255, 255, 0.78) 100%),
+        url('/assets/Picture2.webp'),
+        url('/assets/translation-and-interpreting-scrabble-words.jpg'),
+        url('/assets/Arts-humanities-and-social-sciences-hero_0.jpg');
+      background-position: center center, center center, right top, center bottom;
+      background-size: cover, 420px auto, 60% auto, cover;
+      background-repeat: no-repeat, repeat, no-repeat, no-repeat;
+      background-blend-mode: normal, multiply, multiply, soft-light;
     }
   </style>
 </head>
