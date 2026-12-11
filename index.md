@@ -60,21 +60,20 @@ layout: none
     }
 
     /* TÜM SAYFA ARKA PLAN KOLAJI (YEREL DOSYALARLA SABİT TAM EKRAN) */
-   body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(125deg, rgba(255, 255, 255, 0.68) 0%, rgba(244, 246, 249, 0.62) 50%, rgba(255, 255, 255, 0.72) 100%),
-    url('/assets/Picture2.webp'),
-    url('/assets/translation-and-interpreting-scrabble-words.jpg'),
-    url('/assets/Arts-humanities-and-social-sciences-hero_0.jpg');
-  background-position: center center, center center, right top, left bottom;
-  background-size: cover, 420px auto, 55% auto, 55% auto;
-  background-repeat: no-repeat, repeat, no-repeat, no-repeat;
-  background-blend-mode: normal, multiply, normal, normal;
-}
+        body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(244, 246, 249, 0.66) 50%, rgba(255, 255, 255, 0.74) 100%),
+        url('/assets/Picture2.webp'),
+        url('/assets/translation-and-interpreting-scrabble-words.jpg');
+      background-position: center center, center center, right center;
+      background-size: cover, 420px auto, cover;
+      background-repeat: no-repeat, repeat, no-repeat;
+      background-blend-mode: normal, multiply, multiply;
+    }
 
     /* NAVBAR */
     nav {
