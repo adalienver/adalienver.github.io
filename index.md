@@ -649,14 +649,13 @@ body::before {
       inset: 0;
       z-index: -1;
       background-image:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(244, 246, 249, 0.72) 50%, rgba(255, 255, 255, 0.78) 100%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.84) 0%, rgba(244, 246, 249, 0.72) 55%, rgba(255, 255, 255, 0.36) 100%),
         url('/assets/Picture2.webp'),
-        url('/assets/translation-and-interpreting-scrabble-words.jpg'),
-        url('/assets/Arts-humanities-and-social-sciences-hero_0.jpg');
-      background-position: center center, center center, right top, center bottom;
-      background-size: cover, 420px auto, 60% auto, cover;
-      background-repeat: no-repeat, repeat, no-repeat, no-repeat;
-      background-blend-mode: normal, multiply, multiply, soft-light;
+        url('/assets/translation-and-interpreting-scrabble-words.jpg');
+      background-position: center center, left center, right center;
+      background-size: cover, 420px auto, auto 100%;
+      background-repeat: no-repeat, repeat, no-repeat;
+      background-blend-mode: normal, multiply, normal;
     }
   </style>
 </head>
