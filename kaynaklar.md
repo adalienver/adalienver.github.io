@@ -1258,37 +1258,62 @@ permalink: /kaynaklar/
 
     renderQuiz();
 
-    // 3. ÇEVİRİ TUZAKLARI & FALSE FRIENDS TESTİ
+   // 3. ÇEVİRİ TUZAKLARI & SAHTE EŞDEĞERLER (FALSE FRIENDS) TESTİ
     const trQuestions = [
       {
-        q: "\"After months of negotiation, the two sides eventually reached an agreement.\" cümlesindeki 'eventually' nasıl çevrilmelidir?",
-        options: ["Tesadüfen", "Nihayet / Sonunda", "Muhtemelen", "Aniden"],
+        q: "\"She was remarkably sympathetic when I explained why the manuscript was delayed.\" cümlesindeki 'sympathetic' bağlama en doğru nasıl aktarılır?",
+        options: [
+          "Son derece sempatik ve neşeli bir tavır sergiledi",
+          "Oldukça anlayışlı ve halden anlayan bir tavır gösterdi",
+          "Gecikmeye karşı oldukça mesafeli yaklaştı",
+          "Açıklamamı fazlasıyla duygusal buldu"
+        ],
         answer: 1,
-        note: "False Friend (Sahte Eşdeğer): 'Eventually' Türkçe 'eventüel / tesadüfi' demek değildir; uzun bir sürecin ardından 'nihayet, sonunda' anlamına gelir."
+        note: "Sahte Eşdeğer (False Friend): Türkçedeki Fransızca kökenli 'sempatik' (sevimli, cana yakın = likeable) ile İngilizce 'sympathetic' (anlayışlı, şefkatli, duygudaşlık gösteren) birbirine karıştırılmamalıdır."
       },
       {
-        q: "\"She was very sympathetic when I told her about my academic workload.\" cümlesindeki 'sympathetic' kelimesinin doğru karşılığı nedir?",
-        options: ["Çok sevimli ve cana yakındı", "Oldukça anlayışlı ve halden anlardı", "Biraz mesafeliydi", "Çok heyecanlıydı"],
-        answer: 1,
-        note: "Çeviri Tuzağı: 'Sympathetic' Türkçedeki 'sempatik (sevimli)' anlamında değil, 'anlayışlı, empati kuran, halden anlayan' anlamında kullanılır."
+        q: "\"The ethics committee refused to sanction the publication of the unverified archival letters.\" cümlesindeki 'to sanction' fiilinin doğru çevirisi hangisidir?",
+        options: [
+          "Yaptırım uygulamak / Cezalandırmak",
+          "Sansürlemek / Yayından kaldırmak",
+          "Onaylamak / Resmî izin vermek",
+          "Finanse etmek / Desteklemek"
+        ],
+        answer: 2,
+        note: "Çift Kutuplu Sözcük (Janus Word) Tuzağı: Çoğul isim olan 'sanctions' (yaptırımlar) nedeniyle sıkça yanlış çevrilir; oysa 'to sanction something' fiili 'resmî onay veya izin vermek' demektir."
       },
       {
-        q: "\"We need to make up for the lost time before the deadline.\" cümlesindeki 'make up for' ifadesinin en doğal çevirisi hangisidir?",
-        options: ["Kaybedilen zamanı telafi etmek", "Kaybedilen zamanı uydurmak", "Zamanı yeniden planlamak", "Süreyi uzatmak"],
+        q: "\"Relying solely on raw machine output can compromise the stylistic integrity of a literary text.\" cümlesindeki 'compromise' hangi anlamda kullanılmıştır?",
+        options: [
+          "Zedelemek / Tehlikeye atmak",
+          "Uzlaştırmak / Orta yolu bulmak",
+          "Yeniden kurgulamak",
+          "Dengede tutmak"
+        ],
         answer: 0,
-        note: "Phrasal Verb Çevirisi: 'Make up' tek başına 'uydurmak/makyaj yapmak' iken, 'make up for' bir eksiği veya kaybı 'telafi etmek' demektir."
+        note: "Çok Anlamlılık Tuzağı: 'Reach a compromise' (uzlaşmaya varmak) kalıbından farklı olarak, geçişli fiil olan 'compromise something' bir şeyin niteliğini, güvenliğini veya bütünlüğünü 'zedelemek, tehlikeye düşürmek' anlamına gelir."
       },
       {
-        q: "\"It was a sensible decision to double-check the terminology before submitting the translation.\" cümlesindeki 'sensible' ne anlama gelir?",
-        options: ["Hassas / Kırılgan", "Mantıklı / Sağduyulu", "Duygusal", "Aceleci"],
-        answer: 1,
-        note: "Klasik Çeviri Hatası: 'Sensitive' (hassas/duyarlı) ile 'sensible' (mantıklı/sağduyulu) sık karıştırılır. Burada doğru karşılık 'mantıklı'dır."
+        q: "\"Initial diplomatic dispatches reported heavy casualties along the border before the ceasefire.\" cümlesindeki 'casualties' teriminin tam karşılığı nedir?",
+        options: [
+          "Yalnızca hayatını kaybedenler (can kayıpları)",
+          "Tesadüfi sivil kayıplar",
+          "Maddi hasar ve yıkım",
+          "Ölü ve yaralılar (toplam zayiat)"
+        ],
+        answer: 3,
+        note: "Basın ve Diplomasi Çevirisi Tuzağı: 'Casualties' yalnızca ölüleri (fatalities) değil, bir çatışma veya kazadaki 'ölü ve yaralıların tamamını' ifade eder."
       },
       {
-        q: "\"Actually, the source text contains an ironic reference to 19th-century literature.\" cümlesinin başındaki 'Actually' bağlama en uygun nasıl aktarılır?",
-        options: ["Şu anda / Güncel olarak", "Aslında / Doğrusunu söylemek gerekirse", "Gerçekçi bir biçimde", "Tesadüfen"],
+        q: "\"Recent corpus studies have led to a dramatic shift in how translators approach dialect.\" cümlesindeki 'dramatic shift' ifadesinin en doğal karşılığı nedir?",
+        options: [
+          "Acıklı ve hüzünlü bir kırılma",
+          "Çarpıcı ve köklü bir değişim",
+          "Tiyatral bir anlatım geçişi",
+          "Kademeli ve yavaş bir dönüşüm"
+        ],
         answer: 1,
-        note: "False Friend: 'Actually' (aslında) kelimesi 'güncel' anlamına gelen 'current / topical' ile karıştırılmamalıdır."
+        note: "Sahte Eşdeğer: Günlük Türkçede 'dramatik' çoğunlukla 'üzücü, acıklı' anlamında kullanılırken, akademik İngilizcede 'dramatic' (change/shift/increase) 'çarpıcı, büyük ölçekli, dikkat çekici' demektir."
       }
     ];
 
