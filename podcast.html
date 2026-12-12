@@ -8,7 +8,7 @@ permalink: /podcast.html
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Akademik Portal · Seçki, Atölye & Seviye Tespit Merkezi</title>
+  <title>Öğrenci Portalı · Podcast & Seviye Tespit Merkezi</title>
 
   <style>
     :root {
@@ -44,13 +44,9 @@ permalink: /podcast.html
 
     button { font: inherit; }
 
-    @media print {
-      body { display: none !important; }
-    }
-
     .container {
       width: 100%;
-      max-width: 860px;
+      max-width: 800px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
@@ -144,11 +140,12 @@ permalink: /podcast.html
       color: var(--muted);
     }
 
+    /* 2'li Sekme Çubuğu */
     .tab-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding: 14px 24px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 14px 28px;
       background: #fafaf7;
       border-bottom: 1px solid var(--border);
     }
@@ -157,13 +154,13 @@ permalink: /podcast.html
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 11px 12px;
+      gap: 8px;
+      padding: 12px 16px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: white;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 650;
       cursor: pointer;
       transition: all 0.2s;
@@ -220,7 +217,7 @@ permalink: /podcast.html
       color: var(--muted);
     }
 
-    /* PODCAST */
+    /* PODCAST OYNATICI */
     .custom-player {
       display: none;
       background: #fbfbf9;
@@ -284,6 +281,12 @@ permalink: /podcast.html
       cursor: pointer;
       display: grid;
       place-items: center;
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    .play-pause-btn:hover {
+      background: var(--green-dark);
+      transform: scale(1.04);
     }
 
     .status-msg { text-align: center; font-size: 14px; margin: 18px 0; color: var(--muted); }
@@ -327,47 +330,7 @@ permalink: /podcast.html
       color: var(--muted);
     }
 
-    /* EDEBİ YAZILAR & KİTAP OKUYUCU */
-    .works-grid { display: grid; gap: 16px; }
-
-    .work-card {
-      background: #fbfbf9;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
-      transition: border-color 0.2s;
-    }
-
-    .work-card:hover { border-color: #b7cfc0; }
-
-    .work-meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .work-tag {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: var(--green-soft);
-      color: var(--green);
-    }
-
-    .work-tag.diary { background: #fef3c7; color: #92400e; }
-    .work-tag.poetry { background: #fce7f3; color: #9d174d; }
-    .work-tag.demo { background: #e0e7ff; color: #3730a3; }
-
-    .work-card h3 { font-size: 16.5px; margin: 0 0 6px; color: var(--ink); line-height: 1.4; }
-    .work-author { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
-    .work-desc { font-size: 13.5px; line-height: 1.62; color: #374151; margin: 0 0 16px; }
-    .work-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-
+    /* SEVİYE TESTİ & YANLIŞLAR */
     .primary-btn {
       display: inline-flex;
       align-items: center;
@@ -377,7 +340,7 @@ permalink: /podcast.html
       color: white;
       border: none;
       border-radius: 10px;
-      padding: 10px 18px;
+      padding: 11px 20px;
       font-size: 13.5px;
       font-weight: 650;
       text-decoration: none;
@@ -388,98 +351,6 @@ permalink: /podcast.html
     .primary-btn:hover { background: var(--green-dark); }
     .primary-btn:disabled { opacity: 0.6; cursor: wait; }
 
-    .reader-shell {
-      display: none;
-      margin-top: 22px;
-      background: #1e2421;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid #2e3833;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .reader-shell.open { display: block; }
-
-    .reader-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 12px 18px;
-      background: #141917;
-      color: #e5ebe7;
-      border-bottom: 1px solid #2c3530;
-    }
-
-    .reader-doc-title { font-size: 13.5px; font-weight: 650; color: #ffffff; }
-    .reader-doc-sub { font-size: 11.5px; color: #9ca9a1; display: block; }
-    .reader-controls { display: flex; align-items: center; gap: 8px; }
-
-    .reader-btn {
-      background: #252e2a;
-      color: #f1f5f2;
-      border: 1px solid #394640;
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .reader-btn:hover:not(:disabled) { background: #313d38; }
-    .reader-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .reader-close-btn { background: #7f1d1d; border-color: #991b1b; }
-    .reader-page-indicator { font-size: 12.5px; font-family: monospace; padding: 0 6px; color: #cfe0d6; }
-
-    .reader-stage {
-      position: relative;
-      min-height: 440px;
-      max-height: 78vh;
-      overflow-y: auto;
-      padding: 24px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-    }
-
-    .canvas-wrapper {
-      position: relative;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
-      background: #fcfbf7;
-      max-width: 100%;
-      border-radius: 4px;
-    }
-
-    #pdf-canvas { display: block; max-width: 100%; height: auto; pointer-events: none; }
-
-    .canvas-shield {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      background: transparent;
-      cursor: default;
-    }
-
-    .demo-limit-banner {
-      display: none;
-      margin-top: 16px;
-      max-width: 560px;
-      background: #2b2312;
-      border: 1px solid #785716;
-      color: #fde68a;
-      padding: 14px 18px;
-      border-radius: 12px;
-      font-size: 13px;
-      line-height: 1.55;
-      text-align: center;
-    }
-
-    .reader-status { color: #cbd5cf; font-size: 13.5px; padding: 40px 20px; text-align: center; }
-
-    /* SEVİYE TESTİ & YANLIŞLAR */
     .test-intro-card {
       background: #fbfbf9;
       border: 1px solid var(--border);
@@ -600,7 +471,7 @@ permalink: /podcast.html
     .history-item { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px; background: white; margin-bottom: 8px; font-size: 13px; }
     .history-cefr { display: inline-block; padding: 3px 9px; border-radius: 6px; background: var(--green-soft); color: var(--green); font-weight: 700; margin-right: 8px; }
 
-    @media (max-width: 720px) {
+    @media (max-width: 680px) {
       body { padding: 12px 8px; }
       .top-bar, .portal-hero, .tab-bar, .tab-panel { padding-left: 16px; padding-right: 16px; }
       .tab-bar { grid-template-columns: 1fr; }
@@ -622,16 +493,13 @@ permalink: /podcast.html
     </div>
 
     <div class="portal-hero">
-      <span class="portal-badge">Özel Okuma & Eğitim Portalı</span>
-      <h1>Yazılar, Atölye Kayıtları & Seviye Tespit Merkezi</h1>
-      <p>Üyelere özel okuma seçkisine, sesli eğitim kayıtlarına ve seviye belirleme sınavına buradan ulaşabilirsiniz.</p>
+      <span class="portal-badge">Öğrenci Eğitim Portalı</span>
+      <h1>Atölye Kayıtları & Seviye Tespit Merkezi</h1>
+      <p>Sesli eğitim kaydına ve akademik İngilizce seviye belirleme sınavına aşağıdaki sekmelerden ulaşabilirsiniz.</p>
     </div>
 
     <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" data-target="panel-works" role="tab" aria-selected="true">
-        📚 Yazılar & Kitap Önizleme
-      </button>
-      <button type="button" class="tab-btn" data-target="panel-podcast" role="tab" aria-selected="false">
+      <button type="button" class="tab-btn active" data-target="panel-podcast" role="tab" aria-selected="true">
         🎧 Podcast & Altyazı Eğitimi
       </button>
       <button type="button" class="tab-btn" data-target="panel-test" role="tab" aria-selected="false">
@@ -639,19 +507,8 @@ permalink: /podcast.html
       </button>
     </div>
 
-    <!-- 1. SEKME: ÖZGÜN YAZILAR & KİTAP ÖNİZLEME -->
-    <section id="panel-works" class="tab-panel active" role="tabpanel">
-      <div class="module-header">
-        <div class="icon-badge">📚</div>
-        <div>
-          <h2>Edebi Günlük, Şiir & Kitap Önizleme</h2>
-          <p>Üyelere ayrılmış özel okuma salonu</p>
-        </div>
-      </div>
-
-      
-    <!-- 2. SEKME: PODCAST -->
-    <section id="panel-podcast" class="tab-panel" role="tabpanel">
+    <!-- 1. SEKME: PODCAST & ALTYAZI EĞİTİMİ -->
+    <section id="panel-podcast" class="tab-panel active" role="tabpanel">
       <div class="module-header">
         <div class="icon-badge">♫</div>
         <div>
@@ -687,15 +544,19 @@ permalink: /podcast.html
             Bu podcast serimizde profesyonel çevirmenlerin ve yerelleştirme uzmanlarının temel araçlarından biri olan <strong>Subtitle Edit</strong> yazılımının kurulumunu, arayüz dinamiklerini ve altyazı senkronizasyon mantığını ele alıyoruz.
           </p>
           <ol class="step-list">
-            <li><strong>Yazılım Temini:</strong> Subtitle Edit tamamen ücretsiz ve açık kaynaklıdır. Resmî web sitesi üzerinden işletim sisteminize uygun sürümü indirip güncel tutabilirsiniz.</li>
-            <li><strong>Medya & Codec Hazırlığı:</strong> Ses dalgası (waveform) ve senkron hataları yaşamamak için VLC Media Player'ın yüklü olduğundan emin olunuz.</li>
-            <li><strong>Kaynak Metinler:</strong> Pratik yapmak için açık arşivlerden altyazı kaynaklarını araştırabilir ve çalışmaları <code>.srt</code> uzantısı ile aktarabilirsiniz.</li>
+            <li><strong>Yazılım Temini:</strong> Subtitle Edit tamamen ücretsiz ve açık kaynaklıdır. Resmî web sitesi üzerinden işletim sisteminize uygun sürümü (Windows, Linux, macOS) indirip güncel tutabilirsiniz.</li>
+            <li><strong>Medya & Codec Hazırlığı:</strong> Altyazı çalışırken video önizlemesinde ses dalgası (waveform) ve senkron hataları yaşamamak için bilgisayarınızda VLC Media Player'ın yüklü olduğundan emin olunuz.</li>
+            <li><strong>Kaynak Metinler:</strong> Pratik yapmak için açık arşivlerden altyazı kaynaklarını araştırabilir ve çalışmaları <code>.srt</code> uzantısı ile içe/dışa aktarabilirsiniz.</li>
           </ol>
 
           <div class="notice-box">
             <strong>Etik Kullanım ve Lisans Hatırlatması:</strong><br>
-            <strong>SDL Trados Studio</strong> eğitimleri için yazılımı resmî lisansıyla veya deneme sürümüyle temin ediniz. Etik ve yasal açıdan korsan yazılım kullanmaktan kaçınınız.
+            Sektör standardı bilgisayar destekli çeviri (CAT) araçlarından biri olan <strong>SDL Trados Studio</strong> eğitimleri için yazılımı resmî lisansıyla veya deneme sürümüyle temin ediniz. Etik ve yasal açıdan korsan yazılım kullanmaktan kaçınınız.
           </div>
+
+          <p>
+            Yakın zamanda yayınlanacak kapsamlı <strong>SDL Trados Studio Eğitimi</strong> serisi için portalı takipte kalabilirsiniz.
+          </p>
         </div>
 
         <div class="links-box">
@@ -715,7 +576,7 @@ permalink: /podcast.html
       </div>
     </section>
 
-    <!-- 3. SEKME: SEVİYE TESTİ -->
+    <!-- 2. SEKME: CEFR İNGİLİZCE SEVİYE BELİRLEME TESTİ -->
     <section id="panel-test" class="tab-panel" role="tabpanel">
       <div class="module-header">
         <div class="icon-badge">📊</div>
@@ -839,35 +700,15 @@ permalink: /podcast.html
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
   <script>
     const PROJECT_URL = "https://kigjblhzauhyagrckkwj.supabase.co";
     const PUBLISHABLE_KEY = "sb_publishable_LsuTpgVDAANBu1VB0Qh69Q_ENRCJKy0";
-
-    if (window.pdfjsLib) {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-    }
 
     const sbClient = window.supabase
       ? window.supabase.createClient(PROJECT_URL, PUBLISHABLE_KEY)
       : null;
 
-    let currentUserEmail = "";
-
-    document.addEventListener("keydown", function (e) {
-      const key = e.key.toLowerCase();
-      if ((e.ctrlKey || e.metaKey) && (key === "s" || key === "p" || key === "u")) {
-        e.preventDefault();
-      }
-      if (document.getElementById("reader-shell").classList.contains("open")) {
-        if ((e.ctrlKey || e.metaKey) && key === "c") {
-          e.preventDefault();
-        }
-      }
-    });
-
+    // Sekme Geçişleri
     const tabButtons = document.querySelectorAll(".tab-btn");
     const tabPanels = document.querySelectorAll(".tab-panel");
 
@@ -884,6 +725,7 @@ permalink: /podcast.html
       });
     });
 
+    // Podcast Elemanları
     const greeting = document.getElementById("user-greeting");
     const statusMsg = document.getElementById("status-msg");
     const customPlayer = document.getElementById("custom-player");
@@ -906,7 +748,12 @@ permalink: /podcast.html
 
     async function initPortal() {
       try {
-        if (!sbClient) return;
+        if (!sbClient) {
+          statusMsg.textContent = "Bağlantı kütüphanesi yüklenemedi.";
+          statusMsg.dataset.state = "error";
+          return;
+        }
+
         const { data: { session }, error: sessionError } = await sbClient.auth.getSession();
 
         if (sessionError || !session) {
@@ -914,8 +761,7 @@ permalink: /podcast.html
           return;
         }
 
-        currentUserEmail = session.user.email;
-        greeting.textContent = currentUserEmail;
+        greeting.textContent = "Öğrenci: " + session.user.email;
 
         loadAttemptHistory();
 
@@ -970,262 +816,7 @@ permalink: /podcast.html
     });
 
     // =====================================================
-    // KİTAP SAYFASI GÖRÜNÜMÜ (METİN + 10 SAYFA PDF ÖNİZLEME)
-    // =====================================================
-    const readerShell = document.getElementById("reader-shell");
-    const readerDocTitle = document.getElementById("reader-doc-title");
-    const readerDocSub = document.getElementById("reader-doc-sub");
-    const readerStatus = document.getElementById("reader-status");
-    const canvasWrapper = document.getElementById("canvas-wrapper");
-    const pdfCanvas = document.getElementById("pdf-canvas");
-    const pdfCtx = pdfCanvas.getContext("2d");
-    const pdfPrevBtn = document.getElementById("pdf-prev");
-    const pdfNextBtn = document.getElementById("pdf-next");
-    const pdfCloseBtn = document.getElementById("pdf-close");
-    const pdfPageInfo = document.getElementById("pdf-page-info");
-    const demoLimitBanner = document.getElementById("demo-limit-banner");
-
-    let readerMode = null;
-    let activePdf = null;
-    let textPages = [];
-    let activeWritingMeta = { title: "", isPoem: false };
-    let currentPage = 1;
-    let allowedPages = 1;
-    let isDemoLimited = false;
-
-    function paginateWritingToCanvas(bodyText, isPoem) {
-      const pageW = 680;
-      const marginX = 64;
-      const maxW = pageW - marginX * 2;
-      pdfCtx.font = isPoem ? "italic 18px Georgia, serif" : "17px Georgia, serif";
-
-      const rawParagraphs = bodyText.split("\n");
-      const allLines = [];
-
-      rawParagraphs.forEach((para) => {
-        if (para.trim() === "") {
-          allLines.push("");
-          return;
-        }
-        const words = para.split(" ");
-        let line = "";
-        words.forEach((word) => {
-          const testLine = line ? line + " " + word : word;
-          if (pdfCtx.measureText(testLine).width > maxW && line) {
-            allLines.push(line);
-            line = word;
-          } else {
-            line = testLine;
-          }
-        });
-        if (line) allLines.push(line);
-      });
-
-      const linesPerPage = isPoem ? 20 : 21;
-      const pages = [];
-      for (let i = 0; i < allLines.length; i += linesPerPage) {
-        pages.push(allLines.slice(i, i + linesPerPage));
-      }
-      return pages.length ? pages : [[""]];
-    }
-
-    function renderTextCanvasPage(pageNum) {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const logicalW = 680;
-      const logicalH = 840;
-
-      pdfCanvas.width = logicalW * dpr;
-      pdfCanvas.height = logicalH * dpr;
-      pdfCanvas.style.width = logicalW + "px";
-
-      pdfCtx.save();
-      pdfCtx.scale(dpr, dpr);
-
-      pdfCtx.fillStyle = "#fcfbf7";
-      pdfCtx.fillRect(0, 0, logicalW, logicalH);
-
-      pdfCtx.strokeStyle = "#dce3dd";
-      pdfCtx.lineWidth = 1;
-      pdfCtx.beginPath();
-      pdfCtx.moveTo(64, 62);
-      pdfCtx.lineTo(logicalW - 64, 62);
-      pdfCtx.stroke();
-
-      pdfCtx.fillStyle = "#6b7770";
-      pdfCtx.font = "600 11.5px Georgia, serif";
-      pdfCtx.fillText("ENVER ADALI · ÖZEL OKUMA SEÇKİSİ", 64, 46);
-
-      let startY = 104;
-      if (pageNum === 1) {
-        pdfCtx.fillStyle = "#192620";
-        pdfCtx.font = "bold 21px Georgia, serif";
-        pdfCtx.fillText(activeWritingMeta.title, 64, 104);
-        startY = 152;
-      }
-
-      pdfCtx.fillStyle = "#1f2d26";
-      pdfCtx.font = activeWritingMeta.isPoem ? "italic 18px Georgia, serif" : "17px Georgia, serif";
-
-      const lines = textPages[pageNum - 1] || [];
-      const lineHeight = activeWritingMeta.isPoem ? 31 : 30;
-
-      lines.forEach((ln, idx) => {
-        pdfCtx.fillText(ln, 64, startY + idx * lineHeight);
-      });
-
-      pdfCtx.fillStyle = "#7b8780";
-      pdfCtx.font = "12px Georgia, serif";
-      pdfCtx.textAlign = "center";
-      pdfCtx.fillText(`— ${pageNum} / ${allowedPages} —`, logicalW / 2, logicalH - 36);
-      pdfCtx.textAlign = "left";
-
-      pdfCtx.restore();
-
-      readerStatus.style.display = "none";
-      canvasWrapper.style.display = "block";
-      demoLimitBanner.style.display = "none";
-
-      pdfPageInfo.textContent = `${pageNum} / ${allowedPages}`;
-      pdfPrevBtn.disabled = pageNum <= 1;
-      pdfNextBtn.disabled = pageNum >= allowedPages;
-    }
-
-    document.querySelectorAll(".open-writing-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const slug = btn.dataset.slug;
-        readerMode = "text";
-        activePdf = null;
-        isDemoLimited = false;
-
-        readerShell.classList.add("open");
-        canvasWrapper.style.display = "none";
-        demoLimitBanner.style.display = "none";
-        readerStatus.style.display = "block";
-        readerStatus.textContent = "Sayfa hazırlanıyor…";
-        readerShell.scrollIntoView({ behavior: "smooth", block: "start" });
-
-        try {
-          const { data, error } = await sbClient
-            .from("portal_writings")
-            .select("title, body")
-            .eq("slug", slug)
-            .single();
-
-          if (error || !data) {
-            throw new Error("Metin şu anda yüklenemedi.");
-          }
-
-          const isPoem = slug === "love-poem";
-          const cleanTitle = isPoem
-            ? "Unrequited"
-            : "Notes from Marmara Penitentiary";
-
-          activeWritingMeta = { title: cleanTitle, isPoem: isPoem };
-          readerDocTitle.textContent = cleanTitle;
-          readerDocSub.textContent = "Enver Adalı · Okuma Görünümü";
-
-          textPages = paginateWritingToCanvas(data.body, isPoem);
-          allowedPages = textPages.length;
-          currentPage = 1;
-          renderTextCanvasPage(currentPage);
-        } catch (err) {
-          readerStatus.textContent = err.message;
-        }
-      });
-    });
-
-    document.querySelectorAll(".open-pdf-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const bucket = btn.dataset.bucket;
-        const file = btn.dataset.file;
-        const title = btn.dataset.title;
-        const maxLimit = parseInt(btn.dataset.maxPages || "10", 10);
-
-        readerMode = "pdf";
-        readerShell.classList.add("open");
-        readerDocTitle.textContent = title;
-        readerDocSub.textContent = `İlk ${maxLimit} Sayfa Önizleme`;
-
-        canvasWrapper.style.display = "none";
-        demoLimitBanner.style.display = "none";
-        readerStatus.style.display = "block";
-        readerStatus.textContent = "Kitap önizlemesi hazırlanıyor…";
-        readerShell.scrollIntoView({ behavior: "smooth", block: "start" });
-
-        try {
-          const { data, error } = await sbClient
-            .storage
-            .from(bucket)
-            .createSignedUrl(file, 900);
-
-          if (error || !data || !data.signedUrl) {
-            throw new Error("Önizleme nüshası henüz yüklenmemiş.");
-          }
-
-          const loadingTask = window.pdfjsLib.getDocument(data.signedUrl);
-          activePdf = await loadingTask.promise;
-
-          if (maxLimit > 0 && activePdf.numPages > maxLimit) {
-            allowedPages = maxLimit;
-            isDemoLimited = true;
-          } else {
-            allowedPages = activePdf.numPages;
-            isDemoLimited = maxLimit > 0;
-          }
-
-          currentPage = 1;
-          await renderPdfPage(currentPage);
-        } catch (err) {
-          readerStatus.textContent = err.message;
-        }
-      });
-    });
-
-    async function renderPdfPage(pageNum) {
-      if (!activePdf) return;
-      readerStatus.style.display = "block";
-      readerStatus.textContent = `Sayfa ${pageNum} açılıyor…`;
-
-      const page = await activePdf.getPage(pageNum);
-      const viewport = page.getViewport({ scale: 1.45 });
-
-      pdfCanvas.style.width = "";
-      pdfCanvas.width = viewport.width;
-      pdfCanvas.height = viewport.height;
-
-      await page.render({ canvasContext: pdfCtx, viewport: viewport }).promise;
-
-      readerStatus.style.display = "none";
-      canvasWrapper.style.display = "block";
-
-      pdfPageInfo.textContent = `${pageNum} / ${allowedPages}`;
-      pdfPrevBtn.disabled = pageNum <= 1;
-      pdfNextBtn.disabled = pageNum >= allowedPages;
-      demoLimitBanner.style.display = (isDemoLimited && pageNum === allowedPages) ? "block" : "none";
-    }
-
-    pdfPrevBtn.addEventListener("click", () => {
-      if (currentPage <= 1) return;
-      currentPage--;
-      if (readerMode === "text") renderTextCanvasPage(currentPage);
-      else renderPdfPage(currentPage);
-    });
-
-    pdfNextBtn.addEventListener("click", () => {
-      if (currentPage >= allowedPages) return;
-      currentPage++;
-      if (readerMode === "text") renderTextCanvasPage(currentPage);
-      else renderPdfPage(currentPage);
-    });
-
-    pdfCloseBtn.addEventListener("click", () => {
-      readerShell.classList.remove("open");
-      activePdf = null;
-      pdfCtx.clearRect(0, 0, pdfCanvas.width, pdfCanvas.height);
-    });
-
-    // =====================================================
-    // İNGİLİZCE SEVİYE TESTİ + YANLIŞ SORULAR
+    // CEFR İNGİLİZCE SEVİYE BELİRLEME TESTİ
     // =====================================================
     const startTestBtn = document.getElementById("start-test-btn");
     const testIntroCard = document.getElementById("test-intro-card");
@@ -1269,6 +860,11 @@ permalink: /podcast.html
     };
 
     startTestBtn.addEventListener("click", async () => {
+      if (!audio.paused) {
+        audio.pause();
+        playPauseBtn.textContent = "▶";
+      }
+
       startTestBtn.disabled = true;
       startTestBtn.textContent = "Sorular yükleniyor…";
       testErrorMsg.style.display = "none";
@@ -1371,12 +967,20 @@ permalink: /podcast.html
       submitTestBtn.textContent = "Değerlendiriliyor…";
 
       try {
-        const { data, error } = await sbClient.rpc("submit_placement_test_v2", {
+        let rpcResult = await sbClient.rpc("submit_placement_test_v2", {
           p_answers: userAnswers
         });
-        if (error) throw error;
 
-        showResult(data);
+        // Eğer _v2 fonksiyonu tanımlı değilse otomatik olarak ilk fonksiyona düşer
+        if (rpcResult.error) {
+          rpcResult = await sbClient.rpc("submit_placement_test", {
+            p_answers: userAnswers
+          });
+        }
+
+        if (rpcResult.error) throw rpcResult.error;
+
+        showResult(rpcResult.data);
         loadAttemptHistory();
       } catch (err) {
         window.alert("Değerlendirme hatası: " + err.message);
@@ -1391,7 +995,7 @@ permalink: /podcast.html
 
       if (!Array.isArray(mistakes)) {
         mistakesSection.classList.remove("all-correct");
-        mistakesTitle.textContent = "Bu eski kayıtta soru detayı bulunmuyor (Yeni test çözerek görebilirsiniz).";
+        mistakesTitle.textContent = "Bu kayıtta soru detayı bulunmuyor (Yeni test çözerek görebilirsiniz).";
         return;
       }
 
@@ -1483,7 +1087,7 @@ permalink: /podcast.html
       try {
         const { data, error } = await sbClient
           .from("placement_attempts")
-          .select("cefr_level, weighted_pct, raw_correct, total_questions, grammar_pct, lexis_pct, discourse_pct, band_breakdown, mistakes, created_at")
+          .select("*")
           .order("created_at", { ascending: false })
           .limit(5);
 
@@ -1516,18 +1120,20 @@ permalink: /podcast.html
           dateSpan.style.fontSize = "12px";
           dateSpan.textContent = dateStr;
 
-          const inspectBtn = document.createElement("button");
-          inspectBtn.type = "button";
-          inspectBtn.className = "ctrl-btn";
-          inspectBtn.style.padding = "5px 10px";
-          inspectBtn.style.fontSize = "12px";
-          inspectBtn.textContent = "Yanlışları Gör";
-          inspectBtn.addEventListener("click", () => {
-            showResult(item);
-          });
-
           right.appendChild(dateSpan);
-          right.appendChild(inspectBtn);
+
+          if (Array.isArray(item.mistakes)) {
+            const inspectBtn = document.createElement("button");
+            inspectBtn.type = "button";
+            inspectBtn.className = "ctrl-btn";
+            inspectBtn.style.padding = "5px 10px";
+            inspectBtn.style.fontSize = "12px";
+            inspectBtn.textContent = "Detay / Yanlışlar";
+            inspectBtn.addEventListener("click", () => {
+              showResult(item);
+            });
+            right.appendChild(inspectBtn);
+          }
 
           row.appendChild(left);
           row.appendChild(right);
