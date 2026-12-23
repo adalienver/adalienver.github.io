@@ -925,8 +925,8 @@ layout: none
     </section>
 
     <!-- KURUMSAL BAĞLANTILAR -->
-    <section class="section">
-      <h2>Akademik &amp; Kurumsal Bağlantılar</h2>
+  <section class="section" aria-labelledby="baslik-baglanti">
+      <h2 id="baslik-baglanti">Akademik Bağlantılar</h2>
       <div class="portal-grid">
         <a href="https://www.beykent.edu.tr/aday-ogrenci/bolumler-programlar/lisans/fen-edebiyat-fakultesi/ingilizce-mutercim-ve-tercumanlik" target="_blank" rel="noopener noreferrer" class="portal-card">
           <strong>İngilizce Mütercim ve Tercümanlık</strong>
@@ -939,7 +939,10 @@ layout: none
           <span class="portal-tag">Enstitü Portalı →</span>
         </a>
       </div>
+      <p class="portal-note">Bağımsız bir eğitmen olarak çalışmaktayım. Yukarıdaki bağlantılar yalnızca bilgi amaçlıdır ve üniversitelerin resmi sitelerine yöneliktir.</p>
     </section>
+
+
 <p class="portal-note">Bağımsız bir eğitmen olarak çalışmaktayım. Yukarıdaki bağlantılar yalnızca bilgi amaçlıdır ve üniversitelerin resmi sitelerine yöneliktir.</p>
     </section>
 
