@@ -961,7 +961,7 @@ layout: none
 
 
   
-    </section>
+  
 
     <!-- ÖZEL DERS -->
     <section class="section accent" id="dersler" aria-labelledby="baslik-ders">
