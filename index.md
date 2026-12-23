@@ -851,7 +851,7 @@
       </div>
 
       <h3 class="sub-heading">2. Tipik Hata Alanları</h3>
-      <div class="error-list">
+    <div class="error-list">
         <div class="error-item">
           <strong>Deyimler:</strong> “Elinden geleni yapmak” için <span class="wrong-text">do what comes out of one's hand</span> yerine <span class="right-text">do one's best</span>.
         </div>
@@ -863,6 +863,16 @@
           <span class="wrong-text">Türk'çenin</span>, <span class="wrong-text">Ankara'lılar</span>, <span class="wrong-text">Türk Dil Kurumu'nda</span> →
           <span class="right-text">Türkçenin</span>, <span class="right-text">Ankaralılar</span>, <span class="right-text">Türk Dil Kurumunda</span>.
         </div>
+        <div class="error-item">
+          <strong>Yalancı Eşdeğerler (False Friends):</strong> Bağlamdan kopuk çeviride <span class="wrong-text">actually</span> (“aslında”) yerine “şu anda”, <span class="wrong-text">eventually</span> (“sonunda”) yerine “muhtemelen” ya da <span class="wrong-text">sensible</span> (“mantıklı”) yerine “duygusal” gibi yanıltıcı karşılıklar üretilebilir. Doğru eşdeğerler bağlama göre <strong>currently</strong>, <strong>probably</strong> ve <strong>sensitive</strong> olarak ayrıştırılmalıdır.
+        </div>
+        <div class="error-item">
+          <strong>Hukuki Terimler:</strong> Sözleşmelerde geçen “shall” kipi basit bir gelecek zaman değil, bağlayıcı bir <em>yükümlülük</em> bildirir. “The party shall pay...” ifadesini <span class="wrong-text">Taraf ödeyecektir (düz gelecek)</span> yerine hukuki dile uygun biçimde <span class="right-text">Taraf ödemekle yükümlüdür / öder</span> şeklinde aktarmak gerekir.
+        </div>
+        <div class="error-item">
+          <strong>Tıbbi Terimler:</strong> Klinik metinlerdeki “positive test result” ifadesi gündelik dildeki gibi “olumlu haber” değil, <span class="right-text">hastalığın/durumun saptandığını gösteren pozitif sonuç</span> anlamına gelir. Ayrıca “benign” (iyi huylu) ile “malignant” (kötü huylu) arasındaki kritik farkın bağlam içinde hatasız korunması yaşamsal önem taşır.
+        </div>
+      </div>
       </div>
     </section>
 
