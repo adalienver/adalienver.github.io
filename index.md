@@ -22,60 +22,7 @@ layout: none
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-/* AKORDİYON (YAPAY ZEKÂ ÇEVİRİ HATALARI) */
-    details.ai-accordion {
-      background: var(--light);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      margin-bottom: 0.85rem;
-      overflow: hidden;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
 
-    details.ai-accordion[open] {
-      border-color: var(--secondary);
-      box-shadow: 0 3px 10px rgba(26, 43, 61, 0.06);
-      background: #ffffff;
-    }
-
-    details.ai-accordion summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 1rem 1.2rem;
-      font-weight: 600;
-      color: var(--primary);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: none;
-      font-size: 0.96rem;
-    }
-
-    details.ai-accordion summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.ai-accordion summary::after {
-      content: "+";
-      font-size: 1.25rem;
-      font-weight: 400;
-      color: var(--accent-text);
-      transition: transform 0.2s ease;
-      line-height: 1;
-    }
-
-    details.ai-accordion[open] summary::after {
-      content: "−";
-      color: var(--secondary);
-    }
-
-    .accordion-body {
-      padding: 0 1.2rem 1.15rem;
-      border-top: 1px solid var(--border);
-      padding-top: 0.95rem;
-      font-size: 0.91rem;
-      color: var(--text);
-    }
   <style>
     :root {
       --primary: #1a2b3d;
@@ -1034,8 +981,7 @@ layout: none
     </section>
 
 
-<p class="portal-note">Bağımsız bir eğitmen olarak çalışmaktayım. Yukarıdaki bağlantılar yalnızca bilgi amaçlıdır ve üniversitelerin resmi sitelerine yöneliktir.</p>
-    </section>
+
 
     <!-- KAYNAKLAR MERKEZİ -->
     <section class="section" style="text-align: center; background: linear-gradient(135deg, rgba(245, 247, 250, 0.95) 0%, rgba(255, 255, 255, 0.95) 100%);">
