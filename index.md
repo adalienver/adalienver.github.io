@@ -747,6 +747,36 @@ layout: none
       }
     }
   </style>
+  .pair-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.4rem;
+    }
+
+    .pair-row {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .pair-row .pair-title {
+      display: block;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+      font-size: 0.88rem;
+    }
+
+    .pair-row .pair-detail {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 0.2rem;
+    }
 </head>
 <body>
 
@@ -827,13 +857,12 @@ layout: none
         </div>
       </div>
     </section>
-
-<!-- YAPAY ZEKÂ ÇEVİRİ HATALARI (AKORDİYON) -->
+<!-- YAPAY ZEKÂ ÇEVİRİ HATALARI (AKORDİYON - TANE TANE) -->
     <section class="section" id="ai-hatalari">
       <span class="section-label">Uygulamalı Örnekler</span>
       <h2>Yapay Zekâ Çeviri Hataları ve İnsan Emeği</h2>
 
-      <p>Makine çevirisi doğru kelimeleri bulsa bile dilbilgisi, üslup, kurum adları ve Türkçe yazım kurallarında sık sık yanılır. Detayları görmek için başlıklara tıklayabilirsiniz:</p>
+      <p>Makine çevirisi doğru kelimeleri bulsa bile dilbilgisi, üslup, kurum adları ve Türkçe yazım kurallarında sık sık yanılır. Her bir hatayı ayrı ayrı görmek için başlıklara tıklayabilirsiniz:</p>
 
       <details class="ai-accordion">
         <summary>1. Örnek Cümle Karşılaştırması (Makine vs. İnsan)</summary>
@@ -859,12 +888,14 @@ layout: none
       <details class="ai-accordion">
         <summary>2. Deyimler &amp; Kurum Adları</summary>
         <div class="accordion-body">
-          <div class="error-list" style="margin-top: 0;">
-            <div class="error-item">
-              <strong>Deyimler:</strong> “Elinden geleni yapmak” için <span class="wrong-text">do what comes out of one's hand</span> yerine <span class="right-text">do one's best</span>.
+          <div class="pair-list">
+            <div class="pair-row">
+              <span class="pair-title">Deyim: “Elinden geleni yapmak”</span>
+              <span class="wrong-text">do what comes out of one's hand</span> → <span class="right-text">do one's best</span>
             </div>
-            <div class="error-item">
-              <strong>Kurum Adları:</strong> “Türk Dil Kurumu” için <span class="wrong-text">Turkish Language Institution</span> yerine resmi karşılığı <span class="right-text">Turkish Language Association</span>.
+            <div class="pair-row">
+              <span class="pair-title">Kurum Adı: “Türk Dil Kurumu”</span>
+              <span class="wrong-text">Turkish Language Institution</span> → <span class="right-text">Turkish Language Association</span>
             </div>
           </div>
         </div>
@@ -873,26 +904,65 @@ layout: none
       <details class="ai-accordion">
         <summary>3. Kesme İşareti Hataları (TDK Kuralı)</summary>
         <div class="accordion-body">
-          <div class="error-item">
-            <strong>TDK Kuralı:</strong> Yapım eki almış özel adlara gelen ekler ve kurum/kurul adlarına gelen ekler kesme işaretiyle ayrılmaz:
-            <span class="wrong-text">Türk'çenin</span>, <span class="wrong-text">Ankara'lılar</span>, <span class="wrong-text">Türk Dil Kurumu'nda</span> →
-            <span class="right-text">Türkçenin</span>, <span class="right-text">Ankaralılar</span>, <span class="right-text">Türk Dil Kurumunda</span>.
+          <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 0.7rem;">Yapım eki almış özel adlara ve kurum/kurul adlarına gelen ekler kesme işaretiyle ayrılmaz:</p>
+          <div class="pair-list">
+            <div class="pair-row">
+              <span class="wrong-text">Türk'çenin</span> → <span class="right-text">Türkçenin</span>
+              <span class="pair-detail">Yapım eki almış özel adlara gelen ek ayrılmaz.</span>
+            </div>
+            <div class="pair-row">
+              <span class="wrong-text">Ankara'lılar</span> → <span class="right-text">Ankaralılar</span>
+              <span class="pair-detail">Yapım eki almış özel adlara gelen çokluk eki ayrılmaz.</span>
+            </div>
+            <div class="pair-row">
+              <span class="wrong-text">Türk Dil Kurumu'nda</span> → <span class="right-text">Türk Dil Kurumunda</span>
+              <span class="pair-detail">Kurum ve kuruluş adlarına gelen ekler ayrılmaz.</span>
+            </div>
           </div>
         </div>
       </details>
 
       <details class="ai-accordion">
-        <summary>4. Yalancı Eşdeğerler (False Friends), Hukuki &amp; Tıbbi Terimler</summary>
+        <summary>4. Yalancı Eşdeğerler (False Friends)</summary>
         <div class="accordion-body">
-          <div class="error-list" style="margin-top: 0;">
-            <div class="error-item">
-              <strong>Yalancı Eşdeğerler (False Friends):</strong> Bağlamdan kopuk çeviride <span class="wrong-text">actually</span> (“aslında”) yerine “şu anda”, <span class="wrong-text">eventually</span> (“sonunda”) yerine “muhtemelen” ya da <span class="wrong-text">sensible</span> (“mantıklı”) yerine “duygusal” gibi yanıltıcı karşılıklar üretilebilir. Doğru eşdeğerler bağlama göre <strong>currently</strong>, <strong>probably</strong> ve <strong>sensitive</strong> olarak ayrıştırılmalıdır.
+          <div class="pair-list">
+            <div class="pair-row">
+              <span class="pair-title">actually</span>
+              <span class="wrong-text">şu anda</span> → <span class="right-text">aslında / gerçekte</span>
+              <span class="pair-detail">“Şu anda” için İngilizcede <strong>currently</strong> kullanılır.</span>
             </div>
-            <div class="error-item">
-              <strong>Hukuki Terimler:</strong> Sözleşmelerde geçen “shall” kipi basit bir gelecek zaman değil, bağlayıcı bir <em>yükümlülük</em> bildirir. “The party shall pay...” ifadesini <span class="wrong-text">Taraf ödeyecektir (düz gelecek)</span> yerine hukuki dile uygun biçimde <span class="right-text">Taraf ödemekle yükümlüdür / öder</span> şeklinde aktarmak gerekir.
+            <div class="pair-row">
+              <span class="pair-title">eventually</span>
+              <span class="wrong-text">muhtemelen</span> → <span class="right-text">sonunda / nihayetinde</span>
+              <span class="pair-detail">“Muhtemelen” için İngilizcede <strong>probably</strong> kullanılır.</span>
             </div>
-            <div class="error-item">
-              <strong>Tıbbi Terimler:</strong> Klinik metinlerdeki “positive test result” ifadesi gündelik dildeki gibi “olumlu haber” değil, <span class="right-text">hastalığın/durumun saptandığını gösteren pozitif sonuç</span> anlamına gelir. Ayrıca “benign” (iyi huylu) ile “malignant” (kötü huylu) arasındaki kritik farkın bağlam içinde hatasız korunması yaşamsal önem taşır.
+            <div class="pair-row">
+              <span class="pair-title">sensible</span>
+              <span class="wrong-text">duygusal / hassas</span> → <span class="right-text">mantıklı / sağduyulu</span>
+              <span class="pair-detail">“Hassas / duygusal” için İngilizcede <strong>sensitive</strong> kullanılır.</span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="ai-accordion">
+        <summary>5. Hukuki &amp; Tıbbi Terim Hataları</summary>
+        <div class="accordion-body">
+          <div class="pair-list">
+            <div class="pair-row">
+              <span class="pair-title">Hukuki: “The party shall pay...”</span>
+              <span class="wrong-text">Taraf ödeyecektir (düz gelecek)</span> → <span class="right-text">Taraf ödemekle yükümlüdür / öder</span>
+              <span class="pair-detail">Sözleşmelerde “shall” kipi basit gelecek zaman değil, bağlayıcı yükümlülük bildirir.</span>
+            </div>
+            <div class="pair-row">
+              <span class="pair-title">Tıbbi: “positive test result”</span>
+              <span class="wrong-text">olumlu / iyi haber</span> → <span class="right-text">bulgu/hastalık saptanan pozitif sonuç</span>
+              <span class="pair-detail">Klinik bağlamda “pozitif” kelimesi iyiye işaret etmez.</span>
+            </div>
+            <div class="pair-row">
+              <span class="pair-title">Tıbbi: “benign” / “malignant”</span>
+              <span class="right-text">benign = iyi huylu</span> &nbsp;|&nbsp; <span class="right-text">malignant = kötü huylu</span>
+              <span class="pair-detail">İki terimin bağlam içinde hatasız ayrılması yaşamsal önem taşır.</span>
             </div>
           </div>
         </div>
@@ -919,45 +989,43 @@ layout: none
 
 
 
-      <div class="cta-group">
-        <p style="flex: 1; color: var(--muted); font-size: 0.9rem;">Öğrenci toplulukları, bölüm etkinlikleri veya birebir yazılım danışmanlığı için yüz yüze ve online iletişime geçebilirsiniz.</p>
-        <a href="/kaynaklar/#name" class="btn btn-success">
-          🎬 Sunum &amp; Atölye İletişimi
-        </a>
-      </div>
+  
     </section>
 
     <!-- ÖZEL DERS -->
-    <section class="section accent" id="dersler">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+    <section class="section accent" id="dersler" aria-labelledby="baslik-ders">
+      <div class="section-head">
         <div>
           <span class="section-label">Birebir Dil Eğitimi</span>
-          <h2>Yüz Yüze &amp; Online İngilizce Özel Ders</h2>
+          <h2 id="baslik-ders">Yüz Yüze ve Online İngilizce Özel Ders</h2>
         </div>
-        <span class="badge">Yüz Yüze &amp; Online</span>
+        <span class="badge">Yüz Yüze / Online</span>
       </div>
 
-      <p>Akademik ve dilbilimsel altyapımla; öğrencinin hedefine ve mevcut seviyesine göre yapılandırılmış <strong>yüz yüze ve online İngilizce özel ders</strong> desteği de sunuyorum.</p>
+      <p>Akademik ve dilbilimsel altyapımla; öğrencinin hedefine ve mevcut seviyesine göre yapılandırılmış <strong>yüz yüze ve online İngilizce özel ders</strong> desteği sunuyorum.</p>
 
       <div class="features-grid">
         <div class="feature-box">
-          <strong>📚 Akademik Sınavlar (YDS, YÖKDİL, TOEFL)</strong>
-          <p>Akademik okuma stratejileri, ileri sözcük bilgisi, bağlaç analizi ve çeviri odaklı sınav hazırlığı.</p>
+          <strong><span aria-hidden="true">📚</span> Sınav Hazırlığı (YDS, YÖKDİL, TOEFL)</strong>
+          <p>Akademik okuma stratejileri, ileri sözcük bilgisi, bağlaç analizi ve sınav odaklı kelime çalışmaları.</p>
         </div>
         <div class="feature-box">
-          <strong>🎯 Okul Takviyesi &amp; LGS İngilizce</strong>
+          <strong><span aria-hidden="true">🎯</span> Okul Takviyesi ve LGS</strong>
           <p>Müfredata uyumlu kazanım pekiştirme, soru çözüm teknikleri ve temelden kalıcı dil becerisi.</p>
         </div>
         <div class="feature-box">
-          <strong>🗣️ Konuşma &amp; Telaffuz Pratiği</strong>
-          <p>Akıcı sözlü ifade, fonetik telaffuz düzeltme ve akademik/günlük iletişim becerisi.</p>
+          <strong><span aria-hidden="true">🗣️</span> Konuşma ve Telaffuz</strong>
+          <p>Akıcı sözlü ifade, telaffuz çalışması ve akademik ya da günlük iletişim becerisi.</p>
         </div>
       </div>
 
+      <h3>Yazma Becerisi</h3>
+      <p>Konuşma akıcılığı ile yazılı anlatım aynı şey değildir. Akademik başarıda, sınav performansında ve çeviri mesleğinde düzgün, mantıklı ve bağlama uygun yazmak belirleyici bir beceridir. Paragraf kurma, fikirleri bağlaçlarla birbirine bağlama ve tutarlı bir argüman geliştirme bu becerinin temelini oluşturur. Derslerimde yazmayı ayrı bir çalışma alanı olarak ele alıyorum; amaç, öğrencinin yalnızca doğru cümle kurması değil, düşüncesini okuyucuya açık ve ikna edici biçimde aktarmasıdır.</p>
+
       <div class="cta-group">
-        <p style="flex: 1; color: var(--muted); font-size: 0.9rem;">Yüz yüze veya online ders planlaması ve ön görüşme için iletişim formunu kullanabilirsiniz.</p>
-        <a href="/kaynaklar/#name" class="btn btn-secondary">
-          ✉ Yüz Yüze &amp; Online İletişim
+        <p style="flex: 1; color: var(--muted); font-size: 0.9rem;">Ders ücreti, süresi ve ön görüşme için e-posta ile yazabilirsiniz.</p>
+        <a href="mailto:enveradali195@gmail.com?subject=Ders%20Talebi" class="btn btn-secondary">
+          <span aria-hidden="true">✉</span> Ders Talebi
         </a>
       </div>
     </section>
