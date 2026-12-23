@@ -1,8 +1,7 @@
 ---
 layout: none
 ---
-<!DOCTYPE html>
-<!DOCTYPE html>
+
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
@@ -880,15 +879,7 @@ layout: none
       </div>
     </section>
 
-    <!-- SUBTITLE EDIT & SDL TRADOS STUDIO SUNUMLARI -->
-    <section class="section success" id="ceviribilim-atolye">
-      <span class="section-label success">Uygulamalı Sunumlar &amp; Mesleki Dayanışma</span>
-      <h2>Subtitle Edit &amp; SDL Trados Studio Sunumları</h2>
-      <p>Mütercim Tercümanlık ve Çeviribilim öğrencilerinin sektöre hazırlıklı adım atmalarına katkı sunmak amacıyla; uygulamalı <strong>Subtitle Edit</strong> ve <strong>SDL Trados Studio</strong> sunumları ve atölye çalışmaları gerçekleştiriyorum.</p>
-      
-      <div class="quote">
-        <strong>Subtitle Edit</strong> sunumlarında zaman kodlama (time-coding), okuma hızı (CPS) dengesi, sahne geçişi senkronizasyonu ve görsel-işitsel çevirinin etik ilkeleri; <strong>SDL Trados Studio</strong> oturumlarında ise çeviri belleği (Translation Memory), terim yönetimi ve kalite güvencesi iş akışları uygulamalı olarak ele alınır.
-      </div>
+
 
       <div class="cta-group">
         <p style="flex: 1; color: var(--muted); font-size: 0.9rem;">Öğrenci toplulukları, bölüm etkinlikleri veya birebir yazılım danışmanlığı için yüz yüze ve online iletişime geçebilirsiniz.</p>
@@ -948,6 +939,8 @@ layout: none
           <span class="portal-tag">Enstitü Portalı →</span>
         </a>
       </div>
+    </section>
+<p class="portal-note">Bağımsız bir eğitmen olarak çalışmaktayım. Yukarıdaki bağlantılar yalnızca bilgi amaçlıdır ve üniversitelerin resmi sitelerine yöneliktir.</p>
     </section>
 
     <!-- KAYNAKLAR MERKEZİ -->
