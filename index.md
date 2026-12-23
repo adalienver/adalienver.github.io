@@ -1,20 +1,18 @@
----
-layout: none
----
+<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Enver Adalı — Çeviribilim, Çeviri Teknolojileri & İngilizce Özel Ders</title>
-  <meta name="description" content="Çeviribilim, Mütercim Tercümanlık perspektifi, yapay zekâ çağında çevirinin etik değeri, Subtitle Edit & SDL Trados Studio sunumları ve yüz yüze / online İngilizce özel ders.">
+  <title>Enver Adalı — Çeviribilim, Çeviri Teknolojileri &amp; İngilizce Özel Ders</title>
+  <meta name="description" content="Çeviribilim, Mütercim Tercümanlık perspektifi, yapay zekâ çağında çevirinin etik değeri, Subtitle Edit &amp; SDL Trados Studio sunumları ve yüz yüze / online İngilizce özel ders.">
   <meta name="keywords" content="Enver Adalı, Çeviribilim, Mütercim Tercümanlık, Subtitle Edit sunumu, SDL Trados Studio eğitimi, yapay zeka ve çeviri, yüz yüze İngilizce özel ders, online İngilizce özel ders, YDS, YÖKDİL, TOEFL">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://adalienver.site/">
 
   <!-- Open Graph / Sosyal Medya Önizleme -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Enver Adalı — Çeviribilim, Çeviri Teknolojileri & Dil Eğitimi">
-  <meta property="og:description" content="Mütercim Tercümanlık ve Çeviribilim perspektifi, Subtitle Edit & SDL Trados Studio atölyeleri ve yüz yüze / online İngilizce özel ders.">
+  <meta property="og:title" content="Enver Adalı — Çeviribilim, Çeviri Teknolojileri &amp; Dil Eğitimi">
+  <meta property="og:description" content="Mütercim Tercümanlık ve Çeviribilim perspektifi, Subtitle Edit &amp; SDL Trados Studio atölyeleri ve yüz yüze / online İngilizce özel ders.">
   <meta property="og:url" content="https://adalienver.site/">
 
   <!-- FONTS -->
@@ -27,10 +25,13 @@ layout: none
       --primary: #1a2b3d;
       --secondary: #2d5a6e;
       --accent: #d4a574;
+      --accent-text: #9a6b3a;
       --muted: #5a6c7d;
       --light: #f5f7fa;
       --border: #dde3e8;
       --success: #2a7f62;
+      --danger: #9b2c2c;
+      --danger-bg: #fdf2f2;
       --text: #1f2937;
     }
 
@@ -39,6 +40,8 @@ layout: none
       padding: 0;
       box-sizing: border-box;
     }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
     html, body {
       height: 100%;
@@ -59,8 +62,8 @@ layout: none
       position: relative;
     }
 
-    /* TÜM SAYFA ARKA PLAN KOLAJI (YEREL DOSYALARLA SABİT TAM EKRAN) */
-        body::before {
+    /* TÜM SAYFA ARKA PLAN KOLAJI */
+    body::before {
       content: "";
       position: fixed;
       inset: 0;
@@ -111,7 +114,7 @@ layout: none
       display: block;
       font-size: 0.65rem;
       font-weight: 400;
-      color: var(--accent);
+      color: var(--accent-text);
       letter-spacing: 1px;
       text-transform: uppercase;
     }
@@ -134,7 +137,7 @@ layout: none
 
     .nav-menu a:hover,
     .nav-menu a.active {
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     .nav-menu a::after {
@@ -179,6 +182,8 @@ layout: none
       margin-right: -10px;
       z-index: 1001;
       position: relative;
+      background: none;
+      border: 0;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
@@ -201,7 +206,7 @@ layout: none
       flex: 1;
     }
 
-    /* HERO KARTI (ŞEFFAF CAM GÖRÜNÜMLÜ) */
+    /* HERO KARTI */
     header.hero-collage {
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(8px);
@@ -341,7 +346,7 @@ layout: none
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: var(--accent);
+      color: var(--accent-text);
       margin-bottom: 0.8rem;
     }
 
@@ -418,6 +423,86 @@ layout: none
       line-height: 1.6;
       margin: 0;
     }
+
+    /* YAPAY ZEKÂ ÇEVİRİ HATALARI */
+    #ai-hatalari {
+      border-top-color: var(--secondary);
+    }
+
+    .sub-heading {
+      font-family: 'Lora', serif;
+      font-size: 1.12rem;
+      color: var(--secondary);
+      margin: 1.5rem 0 0.75rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+    }
+
+    .source-box {
+      background: var(--light);
+      border: 1px dashed var(--border);
+      padding: 0.9rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.93rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.4rem;
+    }
+
+    .compare-card {
+      padding: 1.2rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .compare-card.bad {
+      background: var(--danger-bg);
+      border-left: 4px solid var(--danger);
+    }
+
+    .compare-card.good {
+      background: #eef6f3;
+      border-left: 4px solid var(--success);
+    }
+
+    .compare-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .compare-card.bad .compare-tag { color: var(--danger); }
+    .compare-card.good .compare-tag { color: var(--success); }
+
+    .error-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 0.8rem;
+    }
+
+    .error-item {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .error-item strong { color: var(--primary); }
+    .wrong-text { color: var(--danger); text-decoration: line-through; font-weight: 500; }
+    .right-text { color: var(--success); font-weight: 600; }
 
     .cta-group {
       display: flex;
@@ -542,7 +627,7 @@ layout: none
     .portal-card .portal-tag {
       display: inline-block;
       font-size: 0.75rem;
-      color: var(--accent);
+      color: var(--accent-text);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -643,32 +728,33 @@ layout: none
         padding: 1.5rem 1.2rem;
       }
 
-body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.84) 0%, rgba(244, 246, 249, 0.72) 55%, rgba(255, 255, 255, 0.36) 100%),
-        url('/assets/Picture2.webp'),
-        url('/assets/translation-and-interpreting-scrabble-words.jpg');
-      background-position: center center, left center, right center;
-      background-size: cover, 420px auto, auto 100%;
-      background-repeat: no-repeat, repeat, no-repeat;
-      background-blend-mode: normal, multiply, normal;
+      .section {
+        padding: 1.6rem;
+      }
+
+      body::before {
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.84) 0%, rgba(244, 246, 249, 0.72) 55%, rgba(255, 255, 255, 0.36) 100%),
+          url('/assets/Picture2.webp'),
+          url('/assets/translation-and-interpreting-scrabble-words.jpg');
+        background-position: center center, left center, right center;
+        background-size: cover, 420px auto, auto 100%;
+        background-repeat: no-repeat, repeat, no-repeat;
+        background-blend-mode: normal, multiply, normal;
+      }
     }
   </style>
 </head>
 <body>
 
   <!-- NAVBAR -->
-  <nav>
+  <nav aria-label="Ana gezinme">
     <div class="nav-container">
       <a href="/" class="nav-brand">
         <small>Enver Adalı</small>
-        Çeviribilim & Dil
+        Çeviribilim &amp; Dil
       </a>
-      <ul class="nav-menu">
+      <ul class="nav-menu" id="site-menu">
         <li><a href="/" class="active" aria-current="page">Ana Sayfa</a></li>
         <li><a href="/edebiyat/">Edebî Seçki</a></li>
         <li><a href="/kaynaklar/">Kaynaklar</a></li>
@@ -676,11 +762,11 @@ body::before {
         <li><a href="#iletisim">İletişim</a></li>
         <li><a href="/login.html" class="nav-login-btn">Öğrenci Girişi</a></li>
       </ul>
-      <div class="hamburger" role="button" aria-label="Menüyü Aç/Kapat" tabindex="0">
+      <button type="button" class="hamburger" id="menu-toggle" aria-label="Menüyü Aç/Kapat" aria-expanded="false" aria-controls="site-menu">
         <span></span>
         <span></span>
         <span></span>
-      </div>
+      </button>
     </div>
   </nav>
 
@@ -692,13 +778,13 @@ body::before {
       <div class="hero-inner">
         <span class="hero-kicker">Çeviribilim • Çeviri Teknolojileri • İngiliz Dili Eğitimi</span>
         <h1>Enver Adalı</h1>
-        <p class="tagline">Metin, Kültür ve Teknoloji Ekseninde Çeviribilim & Dil Eğitimi</p>
+        <p class="tagline">Metin, Kültür ve Teknoloji Ekseninde Çeviribilim &amp; Dil Eğitimi</p>
         <div class="credentials">
-          <span>İngilizce Mütercim Tercümanlık (Lisans) & İngiliz Dili ve Edebiyatı (Yüksek Lisans)</span>
+          <span>İngilizce Mütercim Tercümanlık (Lisans) &amp; İngiliz Dili ve Edebiyatı (Yüksek Lisans)</span>
         </div>
         <div class="social-links">
           <a href="/kaynaklar/#name" class="accent-link">
-            ✉ Yüz Yüze & Online İletişim
+            ✉ Yüz Yüze &amp; Online İletişim
           </a>
           <a href="mailto:enveradali195@gmail.com" class="secondary">
             enveradali195@gmail.com
@@ -725,11 +811,11 @@ body::before {
 
       <div class="features-grid">
         <div class="feature-box">
-          <strong>⚖️ Etik Sorumluluk & Güven</strong>
+          <strong>⚖️ Etik Sorumluluk &amp; Güven</strong>
           <p>Hukuki, tıbbi, akademik ve edebî metinlerde makine halüsinasyonlarını ve anlam kaymalarını denetleyecek etik özne yalnızca çevirmendir.</p>
         </div>
         <div class="feature-box">
-          <strong>🧠 Kültürel & Yorumbilimsel Derinlik</strong>
+          <strong>🧠 Kültürel &amp; Yorumbilimsel Derinlik</strong>
           <p>İroni, alt metin, deyimler ve tarihsel hafıza algoritmik kalıplara sığmaz; yorumlayıcı insan bilinci gerektirir.</p>
         </div>
         <div class="feature-box">
@@ -739,10 +825,51 @@ body::before {
       </div>
     </section>
 
+    <!-- YAPAY ZEKÂ ÇEVİRİ HATALARI -->
+    <section class="section" id="ai-hatalari">
+      <span class="section-label">Uygulamalı Örnekler</span>
+      <h2>Yapay Zekâ Çeviri Hataları ve İnsan Emeği</h2>
+
+      <p>Makine çevirisi doğru kelimeleri bulsa bile dilbilgisi, üslup, kurum adları ve Türkçe yazım kurallarında sık sık yanılır. Aşağıda tipik bir karşılaştırma ve sık yapılan hata örnekleri yer alıyor:</p>
+
+      <h3 class="sub-heading">1. Örnek Cümle Karşılaştırması</h3>
+      <div class="source-box">
+        <strong>Kaynak cümle:</strong> “Yapay zekâ böyle çeviriyor, bu hatalı. İşte görüldüğü üzere insan emeğine ihtiyaç vardır.”
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card bad">
+          <span class="compare-tag">✗ Makine Çevirisi (Hatalı)</span>
+          <p><em>“AI translates like this, it is wrong. Here as it is seen, there is need of human labor.”</em></p>
+          <p style="font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem;">“need of” yerine <strong>need for</strong> gerekir; “as it is seen” ise İngilizcede doğal değildir.</p>
+        </div>
+        <div class="compare-card good">
+          <span class="compare-tag">✓ İnsan Çevirisi (Doğal)</span>
+          <p><em>“AI translates it this way, and this is wrong. As is evident, human labor is still indispensable.”</em></p>
+          <p style="font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem;">Bağlama, doğal sözdizimine ve hedef dilin üslubuna uygun aktarım.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">2. Tipik Hata Alanları</h3>
+      <div class="error-list">
+        <div class="error-item">
+          <strong>Deyimler:</strong> “Elinden geleni yapmak” için <span class="wrong-text">do what comes out of one's hand</span> yerine <span class="right-text">do one's best</span>.
+        </div>
+        <div class="error-item">
+          <strong>Kurum Adları:</strong> “Türk Dil Kurumu” için <span class="wrong-text">Turkish Language Institution</span> yerine resmi karşılığı <span class="right-text">Turkish Language Association</span>.
+        </div>
+        <div class="error-item">
+          <strong>Kesme İşareti (TDK Kuralı):</strong> Yapım eki almış özel adlara gelen ekler ve kurum/kurul adlarına gelen ekler kesme işaretiyle ayrılmaz:
+          <span class="wrong-text">Türk'çenin</span>, <span class="wrong-text">Ankara'lılar</span>, <span class="wrong-text">Türk Dil Kurumu'nda</span> →
+          <span class="right-text">Türkçenin</span>, <span class="right-text">Ankaralılar</span>, <span class="right-text">Türk Dil Kurumunda</span>.
+        </div>
+      </div>
+    </section>
+
     <!-- SUBTITLE EDIT & SDL TRADOS STUDIO SUNUMLARI -->
     <section class="section success" id="ceviribilim-atolye">
-      <span class="section-label success">Uygulamalı Sunumlar & Mesleki Dayanışma</span>
-      <h2>Subtitle Edit & SDL Trados Studio Sunumları</h2>
+      <span class="section-label success">Uygulamalı Sunumlar &amp; Mesleki Dayanışma</span>
+      <h2>Subtitle Edit &amp; SDL Trados Studio Sunumları</h2>
       <p>Mütercim Tercümanlık ve Çeviribilim öğrencilerinin sektöre hazırlıklı adım atmalarına katkı sunmak amacıyla; uygulamalı <strong>Subtitle Edit</strong> ve <strong>SDL Trados Studio</strong> sunumları ve atölye çalışmaları gerçekleştiriyorum.</p>
       
       <div class="quote">
@@ -752,19 +879,19 @@ body::before {
       <div class="cta-group">
         <p style="flex: 1; color: var(--muted); font-size: 0.9rem;">Öğrenci toplulukları, bölüm etkinlikleri veya birebir yazılım danışmanlığı için yüz yüze ve online iletişime geçebilirsiniz.</p>
         <a href="/kaynaklar/#name" class="btn btn-success">
-          🎬 Sunum & Atölye İletişimi
+          🎬 Sunum &amp; Atölye İletişimi
         </a>
       </div>
     </section>
 
-    <!-- ÖZEL DERS (ÖZET & DENGELİ) -->
+    <!-- ÖZEL DERS -->
     <section class="section accent" id="dersler">
       <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
         <div>
           <span class="section-label">Birebir Dil Eğitimi</span>
-          <h2>Yüz Yüze & Online İngilizce Özel Ders</h2>
+          <h2>Yüz Yüze &amp; Online İngilizce Özel Ders</h2>
         </div>
-        <span class="badge">Yüz Yüze & Online</span>
+        <span class="badge">Yüz Yüze &amp; Online</span>
       </div>
 
       <p>Akademik ve dilbilimsel altyapımla; öğrencinin hedefine ve mevcut seviyesine göre yapılandırılmış <strong>yüz yüze ve online İngilizce özel ders</strong> desteği de sunuyorum.</p>
@@ -775,11 +902,11 @@ body::before {
           <p>Akademik okuma stratejileri, ileri sözcük bilgisi, bağlaç analizi ve çeviri odaklı sınav hazırlığı.</p>
         </div>
         <div class="feature-box">
-          <strong>🎯 Okul Takviyesi & LGS İngilizce</strong>
+          <strong>🎯 Okul Takviyesi &amp; LGS İngilizce</strong>
           <p>Müfredata uyumlu kazanım pekiştirme, soru çözüm teknikleri ve temelden kalıcı dil becerisi.</p>
         </div>
         <div class="feature-box">
-          <strong>🗣️ Konuşma & Telaffuz Pratiği</strong>
+          <strong>🗣️ Konuşma &amp; Telaffuz Pratiği</strong>
           <p>Akıcı sözlü ifade, fonetik telaffuz düzeltme ve akademik/günlük iletişim becerisi.</p>
         </div>
       </div>
@@ -787,14 +914,14 @@ body::before {
       <div class="cta-group">
         <p style="flex: 1; color: var(--muted); font-size: 0.9rem;">Yüz yüze veya online ders planlaması ve ön görüşme için iletişim formunu kullanabilirsiniz.</p>
         <a href="/kaynaklar/#name" class="btn btn-secondary">
-          ✉ Yüz Yüze & Online İletişim
+          ✉ Yüz Yüze &amp; Online İletişim
         </a>
       </div>
     </section>
 
     <!-- KURUMSAL BAĞLANTILAR -->
     <section class="section">
-      <h2>Akademik & Kurumsal Bağlantılar</h2>
+      <h2>Akademik &amp; Kurumsal Bağlantılar</h2>
       <div class="portal-grid">
         <a href="https://www.beykent.edu.tr/aday-ogrenci/bolumler-programlar/lisans/fen-edebiyat-fakultesi/ingilizce-mutercim-ve-tercumanlik" target="_blank" rel="noopener noreferrer" class="portal-card">
           <strong>İngilizce Mütercim ve Tercümanlık</strong>
@@ -811,10 +938,10 @@ body::before {
 
     <!-- KAYNAKLAR MERKEZİ -->
     <section class="section" style="text-align: center; background: linear-gradient(135deg, rgba(245, 247, 250, 0.95) 0%, rgba(255, 255, 255, 0.95) 100%);">
-      <h3 style="margin-top: 0;">📚 Kaynaklar Merkezi & İnteraktif Testler</h3>
+      <h3 style="margin-top: 0;">📚 Kaynaklar Merkezi &amp; İnteraktif Testler</h3>
       <p style="color: var(--muted); margin-bottom: 1.5rem;">Korpus veri tabanları, collocation sözlükleri, seviyeli bağlaç ve çeviri testleri ile doğrudan yüz yüze / online iletişim formu.</p>
       <a href="/kaynaklar/" class="btn btn-outline">
-        Kaynaklara & Testlere Git →
+        Kaynaklara &amp; Testlere Git →
       </a>
     </section>
 
@@ -824,13 +951,13 @@ body::before {
   <footer id="iletisim">
     <div class="footer-container">
       <div class="footer-section">
-        <h4>Yüz Yüze & Online İletişim</h4>
+        <h4>Yüz Yüze &amp; Online İletişim</h4>
         <div class="footer-contact">
           <strong>E-posta:</strong>
           <a href="mailto:enveradali195@gmail.com">enveradali195@gmail.com</a>
           <br><br>
           <strong>İletişim Formu:</strong>
-          <a href="/kaynaklar/#name">Yüz Yüze & Online İletişim Formu →</a>
+          <a href="/kaynaklar/#name">Yüz Yüze &amp; Online İletişim Formu →</a>
           <br><br>
           <strong>Profesyonel Ağ:</strong>
           <a href="https://www.linkedin.com/in/enver-adalı/" target="_blank" rel="noopener noreferrer">LinkedIn Profili</a>
@@ -842,19 +969,20 @@ body::before {
         <ul>
           <li><a href="/">Ana Sayfa</a></li>
           <li><a href="/edebiyat/">Edebî Seçki</a></li>
-          <li><a href="/kaynaklar/">Kaynaklar & İletişim Formu</a></li>
+          <li><a href="/kaynaklar/">Kaynaklar &amp; İletişim Formu</a></li>
           <li><a href="/podcast.html">Podcast</a></li>
           <li><a href="/login.html">Öğrenci Girişi</a></li>
         </ul>
       </div>
 
       <div class="footer-section">
-        <h4>Çalışma & Uzmanlık Alanları</h4>
+        <h4>Çalışma &amp; Uzmanlık Alanları</h4>
         <ul>
-          <li><a href="#ceviribilim-perspektif">Çeviribilim & Çeviri Etiği</a></li>
+          <li><a href="#ceviribilim-perspektif">Çeviribilim &amp; Çeviri Etiği</a></li>
+          <li><a href="#ai-hatalari">Yapay Zekâ Çeviri Hataları</a></li>
           <li><a href="#ceviribilim-atolye">Subtitle Edit Uygulamalı Sunumu</a></li>
           <li><a href="#ceviribilim-atolye">SDL Trados Studio Atölyesi</a></li>
-          <li><a href="#dersler">Yüz Yüze & Online İngilizce Özel Ders</a></li>
+          <li><a href="#dersler">Yüz Yüze &amp; Online İngilizce Özel Ders</a></li>
         </ul>
       </div>
     </div>
@@ -868,24 +996,34 @@ body::before {
   <!-- MOBİL MENÜ TETİKLEYİCİ -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      const hamburger = document.querySelector('.hamburger');
-      const navMenu = document.querySelector('.nav-menu');
+      var hamburger = document.getElementById('menu-toggle');
+      var navMenu = document.getElementById('site-menu');
+
+      function setMenu(open) {
+        navMenu.classList.toggle('active', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+      }
 
       if (hamburger && navMenu) {
         hamburger.addEventListener('click', function (e) {
           e.stopPropagation();
-          navMenu.classList.toggle('active');
+          setMenu(!navMenu.classList.contains('active'));
         });
 
         document.querySelectorAll('.nav-menu a').forEach(function (link) {
-          link.addEventListener('click', function () {
-            navMenu.classList.remove('active');
-          });
+          link.addEventListener('click', function () { setMenu(false); });
         });
 
         document.addEventListener('click', function (e) {
           if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
-            navMenu.classList.remove('active');
+            setMenu(false);
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            setMenu(false);
+            hamburger.focus();
           }
         });
       }
