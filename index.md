@@ -22,7 +22,60 @@ layout: none
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+/* AKORDİYON (YAPAY ZEKÂ ÇEVİRİ HATALARI) */
+    details.ai-accordion {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
 
+    details.ai-accordion[open] {
+      border-color: var(--secondary);
+      box-shadow: 0 3px 10px rgba(26, 43, 61, 0.06);
+      background: #ffffff;
+    }
+
+    details.ai-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1rem 1.2rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      font-size: 0.96rem;
+    }
+
+    details.ai-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.ai-accordion summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--accent-text);
+      transition: transform 0.2s ease;
+      line-height: 1;
+    }
+
+    details.ai-accordion[open] summary::after {
+      content: "−";
+      color: var(--secondary);
+    }
+
+    .accordion-body {
+      padding: 0 1.2rem 1.15rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.95rem;
+      font-size: 0.91rem;
+      color: var(--text);
+    }
   <style>
     :root {
       --primary: #1a2b3d;
@@ -828,54 +881,92 @@ layout: none
       </div>
     </section>
 
-    <!-- YAPAY ZEKÂ ÇEVİRİ HATALARI -->
+<!-- YAPAY ZEKÂ ÇEVİRİ HATALARI (AKORDİYON) -->
     <section class="section" id="ai-hatalari">
       <span class="section-label">Uygulamalı Örnekler</span>
       <h2>Yapay Zekâ Çeviri Hataları ve İnsan Emeği</h2>
 
-      <p>Makine çevirisi doğru kelimeleri bulsa bile dilbilgisi, üslup, kurum adları ve Türkçe yazım kurallarında sık sık yanılır. Aşağıda tipik bir karşılaştırma ve sık yapılan hata örnekleri yer alıyor:</p>
+      <p>Makine çevirisi doğru kelimeleri bulsa bile dilbilgisi, üslup, kurum adları ve Türkçe yazım kurallarında sık sık yanılır. Detayları görmek için başlıklara tıklayabilirsiniz:</p>
 
-      <h3 class="sub-heading">1. Örnek Cümle Karşılaştırması</h3>
-      <div class="source-box">
-        <strong>Kaynak cümle:</strong> “Yapay zekâ böyle çeviriyor, bu hatalı. İşte görüldüğü üzere insan emeğine ihtiyaç vardır.”
+      <details class="ai-accordion">
+        <summary>1. Örnek Cümle Karşılaştırması (Makine vs. İnsan)</summary>
+        <div class="accordion-body">
+          <div class="source-box">
+            <strong>Kaynak cümle:</strong> “Yapay zekâ böyle çeviriyor, bu hatalı. İşte görüldüğü üzere insan emeğine ihtiyaç vardır.”
+          </div>
+          <div class="compare-grid">
+            <div class="compare-card bad">
+              <span class="compare-tag">✗ Makine Çevirisi (Hatalı)</span>
+              <p><em>“AI translates like this, it is wrong. Here as it is seen, there is need of human labor.”</em></p>
+              <p style="font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem;">“need of” yerine <strong>need for</strong> gerekir; “as it is seen” ise İngilizcede doğal değildir.</p>
+            </div>
+            <div class="compare-card good">
+              <span class="compare-tag">✓ İnsan Çevirisi (Doğal)</span>
+              <p><em>“AI translates it this way, and this is wrong. As is evident, human labor is still indispensable.”</em></p>
+              <p style="font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem;">Bağlama, doğal sözdizimine ve hedef dilin üslubuna uygun aktarım.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="ai-accordion">
+        <summary>2. Deyimler &amp; Kurum Adları</summary>
+        <div class="accordion-body">
+          <div class="error-list" style="margin-top: 0;">
+            <div class="error-item">
+              <strong>Deyimler:</strong> “Elinden geleni yapmak” için <span class="wrong-text">do what comes out of one's hand</span> yerine <span class="right-text">do one's best</span>.
+            </div>
+            <div class="error-item">
+              <strong>Kurum Adları:</strong> “Türk Dil Kurumu” için <span class="wrong-text">Turkish Language Institution</span> yerine resmi karşılığı <span class="right-text">Turkish Language Association</span>.
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="ai-accordion">
+        <summary>3. Kesme İşareti Hataları (TDK Kuralı)</summary>
+        <div class="accordion-body">
+          <div class="error-item">
+            <strong>TDK Kuralı:</strong> Yapım eki almış özel adlara gelen ekler ve kurum/kurul adlarına gelen ekler kesme işaretiyle ayrılmaz:
+            <span class="wrong-text">Türk'çenin</span>, <span class="wrong-text">Ankara'lılar</span>, <span class="wrong-text">Türk Dil Kurumu'nda</span> →
+            <span class="right-text">Türkçenin</span>, <span class="right-text">Ankaralılar</span>, <span class="right-text">Türk Dil Kurumunda</span>.
+          </div>
+        </div>
+      </details>
+
+      <details class="ai-accordion">
+        <summary>4. Yalancı Eşdeğerler (False Friends), Hukuki &amp; Tıbbi Terimler</summary>
+        <div class="accordion-body">
+          <div class="error-list" style="margin-top: 0;">
+            <div class="error-item">
+              <strong>Yalancı Eşdeğerler (False Friends):</strong> Bağlamdan kopuk çeviride <span class="wrong-text">actually</span> (“aslında”) yerine “şu anda”, <span class="wrong-text">eventually</span> (“sonunda”) yerine “muhtemelen” ya da <span class="wrong-text">sensible</span> (“mantıklı”) yerine “duygusal” gibi yanıltıcı karşılıklar üretilebilir. Doğru eşdeğerler bağlama göre <strong>currently</strong>, <strong>probably</strong> ve <strong>sensitive</strong> olarak ayrıştırılmalıdır.
+            </div>
+            <div class="error-item">
+              <strong>Hukuki Terimler:</strong> Sözleşmelerde geçen “shall” kipi basit bir gelecek zaman değil, bağlayıcı bir <em>yükümlülük</em> bildirir. “The party shall pay...” ifadesini <span class="wrong-text">Taraf ödeyecektir (düz gelecek)</span> yerine hukuki dile uygun biçimde <span class="right-text">Taraf ödemekle yükümlüdür / öder</span> şeklinde aktarmak gerekir.
+            </div>
+            <div class="error-item">
+              <strong>Tıbbi Terimler:</strong> Klinik metinlerdeki “positive test result” ifadesi gündelik dildeki gibi “olumlu haber” değil, <span class="right-text">hastalığın/durumun saptandığını gösteren pozitif sonuç</span> anlamına gelir. Ayrıca “benign” (iyi huylu) ile “malignant” (kötü huylu) arasındaki kritik farkın bağlam içinde hatasız korunması yaşamsal önem taşır.
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SUBTITLE EDIT & SDL TRADOS STUDIO SUNUMLARI -->
+    <section class="section success" id="ceviribilim-atolye">
+      <span class="section-label success">Uygulamalı Sunumlar &amp; Mesleki Dayanışma</span>
+      <h2>Subtitle Edit &amp; SDL Trados Studio Sunumları</h2>
+      <p>Mütercim Tercümanlık ve Çeviribilim öğrencilerinin sektöre hazırlıklı adım atmalarına katkı sunmak amacıyla; uygulamalı <strong>Subtitle Edit</strong> ve <strong>SDL Trados Studio</strong> sunumları ve atölye çalışmaları gerçekleştiriyorum.</p>
+
+      <div class="quote">
+        <strong>Subtitle Edit</strong> sunumlarında zaman kodlama (time-coding), okuma hızı (CPS) dengesi, sahne geçişi senkronizasyonu ve görsel-işitsel çevirinin etik ilkeleri; <strong>SDL Trados Studio</strong> oturumlarında ise çeviri belleği (Translation Memory), terim yönetimi ve kalite güvencesi iş akışları uygulamalı olarak ele alınır.
       </div>
 
-      <div class="compare-grid">
-        <div class="compare-card bad">
-          <span class="compare-tag">✗ Makine Çevirisi (Hatalı)</span>
-          <p><em>“AI translates like this, it is wrong. Here as it is seen, there is need of human labor.”</em></p>
-          <p style="font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem;">“need of” yerine <strong>need for</strong> gerekir; “as it is seen” ise İngilizcede doğal değildir.</p>
-        </div>
-        <div class="compare-card good">
-          <span class="compare-tag">✓ İnsan Çevirisi (Doğal)</span>
-          <p><em>“AI translates it this way, and this is wrong. As is evident, human labor is still indispensable.”</em></p>
-          <p style="font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem;">Bağlama, doğal sözdizimine ve hedef dilin üslubuna uygun aktarım.</p>
-        </div>
-      </div>
-
-      <h3 class="sub-heading">2. Tipik Hata Alanları</h3>
-    <div class="error-list">
-        <div class="error-item">
-          <strong>Deyimler:</strong> “Elinden geleni yapmak” için <span class="wrong-text">do what comes out of one's hand</span> yerine <span class="right-text">do one's best</span>.
-        </div>
-        <div class="error-item">
-          <strong>Kurum Adları:</strong> “Türk Dil Kurumu” için <span class="wrong-text">Turkish Language Institution</span> yerine resmi karşılığı <span class="right-text">Turkish Language Association</span>.
-        </div>
-        <div class="error-item">
-          <strong>Kesme İşareti (TDK Kuralı):</strong> Yapım eki almış özel adlara gelen ekler ve kurum/kurul adlarına gelen ekler kesme işaretiyle ayrılmaz:
-          <span class="wrong-text">Türk'çenin</span>, <span class="wrong-text">Ankara'lılar</span>, <span class="wrong-text">Türk Dil Kurumu'nda</span> →
-          <span class="right-text">Türkçenin</span>, <span class="right-text">Ankaralılar</span>, <span class="right-text">Türk Dil Kurumunda</span>.
-        </div>
-        <div class="error-item">
-          <strong>Yalancı Eşdeğerler (False Friends):</strong> Bağlamdan kopuk çeviride <span class="wrong-text">actually</span> (“aslında”) yerine “şu anda”, <span class="wrong-text">eventually</span> (“sonunda”) yerine “muhtemelen” ya da <span class="wrong-text">sensible</span> (“mantıklı”) yerine “duygusal” gibi yanıltıcı karşılıklar üretilebilir. Doğru eşdeğerler bağlama göre <strong>currently</strong>, <strong>probably</strong> ve <strong>sensitive</strong> olarak ayrıştırılmalıdır.
-        </div>
-        <div class="error-item">
-          <strong>Hukuki Terimler:</strong> Sözleşmelerde geçen “shall” kipi basit bir gelecek zaman değil, bağlayıcı bir <em>yükümlülük</em> bildirir. “The party shall pay...” ifadesini <span class="wrong-text">Taraf ödeyecektir (düz gelecek)</span> yerine hukuki dile uygun biçimde <span class="right-text">Taraf ödemekle yükümlüdür / öder</span> şeklinde aktarmak gerekir.
-        </div>
-        <div class="error-item">
-          <strong>Tıbbi Terimler:</strong> Klinik metinlerdeki “positive test result” ifadesi gündelik dildeki gibi “olumlu haber” değil, <span class="right-text">hastalığın/durumun saptandığını gösteren pozitif sonuç</span> anlamına gelir. Ayrıca “benign” (iyi huylu) ile “malignant” (kötü huylu) arasındaki kritik farkın bağlam içinde hatasız korunması yaşamsal önem taşır.
-        </div>
-      </div>
+      <div class="cta-group">
+        <p style="flex: 1; color: var(--text); font-size: 0.92rem; margin: 0;">Öğrenci toplulukları, bölüm etkinlikleri veya birebir yazılım danışmanlığı için yüz yüze ve online iletişime geçebilirsiniz.</p>
+        <a href="/kaynaklar/#name" class="btn btn-success">
+          🎬 Sunum &amp; Atölye İletişimi
+        </a>
       </div>
     </section>
 
