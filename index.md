@@ -747,36 +747,7 @@ layout: none
       }
     }
   </style>
-  .pair-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      margin-top: 0.4rem;
-    }
-
-    .pair-row {
-      background: var(--light);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.75rem 1rem;
-      font-size: 0.9rem;
-      line-height: 1.55;
-    }
-
-    .pair-row .pair-title {
-      display: block;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 0.25rem;
-      font-size: 0.88rem;
-    }
-
-    .pair-row .pair-detail {
-      display: block;
-      color: var(--muted);
-      font-size: 0.82rem;
-      margin-top: 0.2rem;
-    }
+ 
 </head>
 <body>
 
